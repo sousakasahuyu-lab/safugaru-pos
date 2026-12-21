@@ -760,7 +760,6 @@ async function openProductModal(productId = null) {
 }
 
 async function saveProduct() {
-  var _keptFields = (typeof old !== "undefined" && old) ? { ...(old || {}) } : {};
   const name = document.getElementById("product-name").value.trim();
   const code = document.getElementById("product-code").value.trim();
   const price = Number(document.getElementById("product-price").value || 0);
