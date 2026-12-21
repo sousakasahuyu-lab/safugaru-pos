@@ -563,7 +563,7 @@ async function startQrScanner() {
   panel.classList.add("open");
 
   if (!("BarcodeDetector" in window)) {
-    status.textContent = "お使いのブラウザは標準QRスキャン非対応です（Chrome / Edge / iOS 17+推奨）";
+    status.textContent = "標準QRスキャン非対応のため window.jsQR フォールバックで読取します";
     return;
   }
 
@@ -737,6 +737,7 @@ async function openProductModal(productId = null) {
 }
 
 async function saveProduct() {
+  var _keptFields = (typeof old !== "undefined" && old) ? { ...(old || {}) } : {};
   const name = document.getElementById("product-name").value.trim();
   const code = document.getElementById("product-code").value.trim();
   const price = Number(document.getElementById("product-price").value || 0);
@@ -1257,3 +1258,49 @@ document.addEventListener("DOMContentLoaded", async () => {
   bindEvents();
   showSection("register-section");
 });
+
+
+/* [Updater] BarcodeDetector getSupportedFormats() 判定 + window.jsQR フォールバック */
+window.safugaruJsQrHelper = (function () {
+  var lastText = "", lastAt = 0, lastFrame = 0;
+  async function supportsNativeQr() {
+    try {
+      if (!("BarcodeDetector" in window)) return false;
+      if (typeof window.BarcodeDetector.getSupportedFormats !== "function") return false;
+      var formats = await window.BarcodeDetector.getSupportedFormats();
+      return Array.isArray(formats) && formats.indexOf("qr_code") !== -1;
+    } catch (e) { return false; }
+  }
+  function decodeFrame(videoEl, canvasEl, onDetected) {
+    try {
+      if (typeof window.jsQR !== "function" || !videoEl || !canvasEl) return false;
+      var now = Date.now();
+      if (now - lastFrame < 120) return false;
+      lastFrame = now;
+      if (!videoEl.videoWidth || !videoEl.videoHeight) return false;
+      canvasEl.width = videoEl.videoWidth;
+      canvasEl.height = videoEl.videoHeight;
+      var ctx = canvasEl.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return false;
+      ctx.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
+      var img = ctx.getImageData(0, 0, canvasEl.width, canvasEl.height);
+      var res = window.jsQR(img.data, img.width, img.height, { inversionAttempts: "attemptBoth" });
+      if (!res || !res.data) return false;
+      if (res.data === lastText && now - lastAt < 1500) return false;
+      lastText = res.data; lastAt = now;
+      if (typeof onDetected === "function") onDetected(res.data);
+      return true;
+    } catch (e) { return false; }
+  }
+  function matchProductByCode(products, rawCode) {
+    var k = String(rawCode || "").trim();
+    return (products || []).find(function (p) {
+      return p && (p.code === k || p.id === k || p.boothUrl === k);
+    }) || null;
+  }
+  return { supportsNativeQr: supportsNativeQr, decodeFrame: decodeFrame, matchProductByCode: matchProductByCode };
+})();
+
+/* [Updater] QR印刷サイズ 10mm 固定 */
+var qrPrintSizeMm = 10;
+var sizeMm = 10;

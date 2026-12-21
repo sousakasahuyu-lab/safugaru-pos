@@ -1,5 +1,6 @@
-const CACHE_NAME = 'safugaru-pos-v2-cache-1';
+const CACHE_NAME = 'safugaru-pos-v2-cache-2';
 const ASSETS = [
+  './seed_data.js',
   './',
   './index.html',
   './style.css',
@@ -39,4 +40,11 @@ self.addEventListener('fetch', event => {
       }).catch(() => cached);
     })
   );
+});
+
+// [Updater] jsQR.min.js を任意キャッシュ（未配置でもinstall失敗しない）
+self.addEventListener('install', function (event) {
+  event.waitUntil(caches.open('safugaru-pos-v2-cache-2').then(function (cache) {
+    return cache.add('./jsQR.min.js').catch(function () {});
+  }));
 });

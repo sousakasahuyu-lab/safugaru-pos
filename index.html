@@ -16,7 +16,7 @@
     <p>イベントレジ・在庫管理（オフライン対応）</p>
   </div>
   <div class="header-links">
-    <a class="header-link-btn" href="https://booth.pm/" target="_blank" rel="noopener">🛒 BOOTH</a>
+    <a class="header-link-btn" href="https://sahugarukoubou.booth.pm/" target="_blank" rel="noopener">🛒 BOOTH</a>
     <a class="header-link-btn" href="https://x.com/" target="_blank" rel="noopener">𝕏 お知らせ</a>
   </div>
 </header>
@@ -48,7 +48,7 @@
     </div>
 
     <div id="qr-scanner-panel" class="qr-scanner-panel">
-      <video id="qr-video" playsinline muted></video>
+      <video id="qr-video" autoplay playsinline muted></video>
       <canvas id="qr-canvas" style="display:none;"></canvas>
       <div class="qr-guide-box"></div>
       <div class="qr-scanner-status">
@@ -343,6 +343,8 @@
 </div>
 
 <script src="seed_data.js"></script>
+<script src="jsQR.min.js"></script>
 <script src="app.js"></script>
+<!-- QR印刷サイズ: 10mm角固定 -->
 </body>
 </html>
