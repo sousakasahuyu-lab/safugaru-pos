@@ -2,7 +2,7 @@
 // さふがる工房 イベントレジ・在庫管理 v2 (完全オフライン対応)
 // 既存DB (safugaruManager) との互換性を維持しつつ
 // ・ボトムナビ / 下部固定会計バー / クイック預かり金
-// ・オフラインQRコードスキャン (BarcodeDetector + 1.5秒誤連打防止 + 効果音)
+// ・オフラインQRコードスキャン (jsQR + 1.5秒誤連打防止 + 効果音 / iPhone Safari対応)
 // ・商品コード(code) & BOOTHリンク(boothUrl) 対応
 // ・直前の会計取り消し(アンドゥ)
 // ・Service Workerによる完全オフラインキャッシュ
@@ -562,23 +562,24 @@ async function startQrScanner() {
   const status = document.getElementById("qr-status-text");
   panel.classList.add("open");
 
-  if (!("BarcodeDetector" in window)) {
-    status.textContent = "お使いのブラウザは標準QRスキャン非対応です（Chrome / Edge / iOS 17+推奨）";
+  if (typeof jsQR === "undefined") {
+    status.textContent = "jsQR.min.js が読み込めません。GitHubの同じフォルダに配置してください。";
     return;
   }
 
   try {
     qrStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "environment" },
+      video: { facingMode: { ideal: "environment" } },
       audio: false
     });
     video.srcObject = qrStream;
+    video.setAttribute("playsinline", "true");
     await video.play();
     qrScanActive = true;
     status.textContent = "QRコードを枠に合わせてください…";
     scanLoop();
   } catch (err) {
-    status.textContent = "カメラを起動できませんでした（HTTPS環境・許可設定を確認してください）";
+    status.textContent = "カメラを起動できませんでした（HTTPS環境・カメラ許可を確認してください）";
   }
 }
 
@@ -595,12 +596,21 @@ function stopQrScanner() {
 async function scanLoop() {
   if (!qrScanActive) return;
   const video = document.getElementById("qr-video");
-  if (video.readyState === video.HAVE_ENOUGH_DATA) {
+  const canvas = document.getElementById("qr-canvas");
+  if (video.readyState === video.HAVE_ENOUGH_DATA && canvas) {
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+    }
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     try {
-      const detector = new BarcodeDetector({ formats: ["qr_code"] });
-      const codes = await detector.detect(video);
-      if (codes.length > 0) {
-        const raw = String(codes[0].rawValue || "").trim();
+      const code = jsQR(imageData.data, imageData.width, imageData.height, {
+        inversionAttempts: "dontInvert"
+      });
+      if (code && code.data) {
+        const raw = String(code.data).trim();
         const now = Date.now();
         if (raw && (raw !== lastScannedCode || now - lastScannedTime > 1500)) {
           lastScannedCode = raw;
