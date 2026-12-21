@@ -596,8 +596,8 @@ async function handleScannedCode(raw) {
     let added = false;
     let method = "";
     // 1) 手動タップと全く同じ処理を通すため、該当商品のDOMボタンがあればクリックを発火
-    const safeId = String(target.id || "").replace(/"/g, "\\"");
-    const safeCode = String(target.code || "").replace(/"/g, "\\"");
+    const safeId = String(target.id || "").replace(/["\\]/g, "");
+    const safeCode = String(target.code || "").replace(/["\\]/g, "");
     const btn = document.querySelector(`[data-product-id="${safeId}"], [data-id="${safeId}"], [data-code="${safeCode}"]`);
     if (btn && typeof btn.click === "function") {
       btn.click();
