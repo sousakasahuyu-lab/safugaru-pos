@@ -548,8 +548,29 @@ async function completeSale() {
 // ============================================================
 // オフラインQRスキャナー (BarcodeDetector + jsQR.min.js 対応)
 // ============================================================
-let nativeBarcodeDetector = null;
-let qrEngine = "none";
+var nativeBarcodeDetector = null;
+var qrEngine = "none";
+
+function playRegisterBeep() {
+  try {
+    if (typeof playBeep === "function") { playBeep(); return; }
+    if (typeof playAddSound === "function") { playAddSound(); return; }
+    if (typeof playScanSound === "function") { playScanSound(); return; }
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(1046.5, ctx.currentTime);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.15);
+  } catch (e) {}
+}
 
 async function handleScannedCode(raw) {
   const status = document.getElementById("qr-status-text");
@@ -574,8 +595,10 @@ async function handleScannedCode(raw) {
     }
     if (typeof addToCart === "function") {
       addToCart(target.id);
-      if (status) status.textContent = `カートに追加: ${target.name || target.code || target.id}`;
+      playRegisterBeep();
+      if (status) status.textContent = `カートに追加: ${target.name || target.code || target.id}（3秒後に再スキャン可）`;
     } else {
+      playRegisterBeep();
       if (status) status.textContent = `商品発見: ${target.name || target.code || target.id}`;
     }
   } catch (err) {
@@ -673,7 +696,7 @@ async function scanLoop() {
 
       if (raw) {
         const now = Date.now();
-        if (raw !== lastScannedCode || now - lastScannedTime > 1500) {
+        if (raw !== lastScannedCode || now - lastScannedTime > 3000) {
           lastScannedCode = raw;
           lastScannedTime = now;
           const status = document.getElementById("qr-status-text");
