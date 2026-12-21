@@ -634,7 +634,7 @@ async function scanLoop() {
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
         const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const res = window.jsQR(imgData.data, imgData.width, imgData.height, {
-          inversionAttempts: "dontInvert"
+          inversionAttempts: "attemptBoth"
         });
         if (res && res.data) raw = String(res.data).trim();
       }
@@ -644,10 +644,15 @@ async function scanLoop() {
         if (raw !== lastScannedCode || now - lastScannedTime > 1500) {
           lastScannedCode = raw;
           lastScannedTime = now;
+          const status = document.getElementById("qr-status-text");
+          if (status) status.textContent = `読取成功: ${raw}（照合中…）`;
           await handleScannedCode(raw);
         }
       }
-    } catch (e) {}
+    } catch (e) {
+      const status = document.getElementById("qr-status-text");
+      if (status) status.textContent = `読取エラー: ${e && e.message ? e.message : e}`;
+    }
   }
   requestAnimationFrame(scanLoop);
 }
