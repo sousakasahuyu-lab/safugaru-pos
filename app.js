@@ -2,7 +2,7 @@
 // さふがる工房 イベントレジ・在庫管理 v2 (完全オフライン対応)
 // 既存DB (safugaruManager) との互換性を維持しつつ
 // ・ボトムナビ / 下部固定会計バー / クイック預かり金
-// ・オフラインQRコードスキャン (jsQR + 1.5秒誤連打防止 + 効果音 / iPhone Safari対応)
+// ・オフラインQRコードスキャン (BarcodeDetector + 1.5秒誤連打防止 + 効果音)
 // ・商品コード(code) & BOOTHリンク(boothUrl) 対応
 // ・直前の会計取り消し(アンドゥ)
 // ・Service Workerによる完全オフラインキャッシュ
@@ -15,7 +15,7 @@ const categoryData = {
   "キーホルダー": ["Vキーホルダー", "ケモぶらりん", "その他キーホルダー"],
   "缶バッジ": ["V缶バッジ", "その他缶バッジ"],
   "フィギュア": ["Vフィギュア", "その他フィギュア"],
-  "その他": ["その他"]
+  "その他": ["おもしろいもんコレクション", "がおがおアイコンシリーズ", "その他"]
 };
 
 let currentSection = "register-section";
@@ -562,24 +562,23 @@ async function startQrScanner() {
   const status = document.getElementById("qr-status-text");
   panel.classList.add("open");
 
-  if (typeof jsQR === "undefined") {
-    status.textContent = "jsQR.min.js が読み込めません。GitHubの同じフォルダに配置してください。";
+  if (!("BarcodeDetector" in window)) {
+    status.textContent = "お使いのブラウザは標準QRスキャン非対応です（Chrome / Edge / iOS 17+推奨）";
     return;
   }
 
   try {
     qrStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: "environment" } },
+      video: { facingMode: "environment" },
       audio: false
     });
     video.srcObject = qrStream;
-    video.setAttribute("playsinline", "true");
     await video.play();
     qrScanActive = true;
     status.textContent = "QRコードを枠に合わせてください…";
     scanLoop();
   } catch (err) {
-    status.textContent = "カメラを起動できませんでした（HTTPS環境・カメラ許可を確認してください）";
+    status.textContent = "カメラを起動できませんでした（HTTPS環境・許可設定を確認してください）";
   }
 }
 
@@ -596,21 +595,12 @@ function stopQrScanner() {
 async function scanLoop() {
   if (!qrScanActive) return;
   const video = document.getElementById("qr-video");
-  const canvas = document.getElementById("qr-canvas");
-  if (video.readyState === video.HAVE_ENOUGH_DATA && canvas) {
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-    }
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  if (video.readyState === video.HAVE_ENOUGH_DATA) {
     try {
-      const code = jsQR(imageData.data, imageData.width, imageData.height, {
-        inversionAttempts: "dontInvert"
-      });
-      if (code && code.data) {
-        const raw = String(code.data).trim();
+      const detector = new BarcodeDetector({ formats: ["qr_code"] });
+      const codes = await detector.detect(video);
+      if (codes.length > 0) {
+        const raw = String(codes[0].rawValue || "").trim();
         const now = Date.now();
         if (raw && (raw !== lastScannedCode || now - lastScannedTime > 1500)) {
           lastScannedCode = raw;
@@ -1210,9 +1200,60 @@ function renderReservationCart() {
   document.getElementById("reservation-total").textContent = formatYen(total);
 }
 
+
+// ============================================================
+// 初期データ自動投入（202点・軽量WebP画像付き）
+// ============================================================
+async function dataUrlToBlob(dataUrl) {
+  const res = await fetch(dataUrl);
+  return await res.blob();
+}
+
+async function seedInitialDataIfEmpty() {
+  if (!window.SEED_PRODUCTS || !Array.isArray(window.SEED_PRODUCTS)) return;
+  const existing = await getAllFromStore("products");
+  if (existing.length > 0) return;
+
+  // 商品データ登録
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction("products", "readwrite");
+    const store = tx.objectStore("products");
+    window.SEED_PRODUCTS.forEach(p => store.put(p));
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+
+  // 画像データ登録（軽量WebPサムネイル）
+  if (window.SEED_IMAGES && typeof window.SEED_IMAGES === "object") {
+    const entries = Object.entries(window.SEED_IMAGES);
+    for (let i = 0; i < entries.length; i += 25) {
+      const chunk = entries.slice(i, i + 25);
+      const blobs = await Promise.all(
+        chunk.map(async ([productId, dataUrl]) => {
+          try {
+            const blob = await dataUrlToBlob(dataUrl);
+            return { productId, image: blob };
+          } catch (e) {
+            return null;
+          }
+        })
+      );
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction("productImages", "readwrite");
+        const store = tx.objectStore("productImages");
+        blobs.forEach(b => { if (b) store.put(b); });
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+  }
+  showToast(`初期商品 ${window.SEED_PRODUCTS.length}点 を読み込みました`);
+}
+
 // Start
 document.addEventListener("DOMContentLoaded", async () => {
   await openDatabase();
+  await seedInitialDataIfEmpty();
   bindEvents();
   showSection("register-section");
 });

@@ -1,10 +1,9 @@
-const CACHE_NAME = 'safugaru-pos-v2-cache-2';
+const CACHE_NAME = 'safugaru-pos-v2-cache-1';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
-  './jsQR.min.js',
   './manifest.json'
 ];
 
