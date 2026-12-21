@@ -1,0 +1,17 @@
+{
+  "name": "さふがる工房 イベントレジ・在庫管理",
+  "short_name": "さふがるレジ",
+  "description": "イベント会場でオフライン動作するPOSレジ・QRスキャン・在庫管理アプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fffaf5",
+  "theme_color": "#e67e22",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23e67e22'/%3E%3Ctext x='96' y='118' font-size='88' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3Eさ%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

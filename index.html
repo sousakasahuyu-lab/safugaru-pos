@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>さふがる工房 / イベントレジ・在庫管理</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#e67e22">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header no-print">
+  <div class="app-header-title">
+    <h1>さふがる工房</h1>
+    <p>イベントレジ・在庫管理（オフライン対応）</p>
+  </div>
+  <div class="header-links">
+    <a class="header-link-btn" href="https://booth.pm/" target="_blank" rel="noopener">🛒 BOOTH</a>
+    <a class="header-link-btn" href="https://x.com/" target="_blank" rel="noopener">𝕏 お知らせ</a>
+  </div>
+</header>
+
+<div id="toast" class="toast"></div>
+
+<main>
+  <!-- レジ画面 -->
+  <section id="register-section" class="app-section">
+    <div class="register-event-bar">
+      <div>
+        <strong style="font-size:13px;">🎪 販売イベント：</strong>
+        <select id="register-event-select">
+          <option value="">通常販売（イベントなし）</option>
+        </select>
+      </div>
+      <span id="register-event-note" style="font-size:11px; color:var(--text-muted);">通常在庫から販売</span>
+    </div>
+
+    <div class="register-tools-row">
+      <button type="button" id="toggle-qr-scanner-btn" class="qr-scan-toggle-btn">
+        📷 QRスキャン
+      </button>
+      <input type="search" id="register-product-search" placeholder="商品名・コードで検索" style="flex:1; min-width:140px;">
+      <label class="toggle-label">
+        <input type="checkbox" id="hide-sold-out-toggle">
+        売切を隠す
+      </label>
+    </div>
+
+    <div id="qr-scanner-panel" class="qr-scanner-panel">
+      <video id="qr-video" playsinline muted></video>
+      <canvas id="qr-canvas" style="display:none;"></canvas>
+      <div class="qr-guide-box"></div>
+      <div class="qr-scanner-status">
+        <span id="qr-status-text">カメラ準備中…</span>
+        <button type="button" id="close-qr-scanner-btn" class="secondary-button" style="padding:4px 10px; font-size:12px;">閉じる</button>
+      </div>
+    </div>
+
+    <div id="register-category-nav" class="category-navigation"></div>
+    <div id="register-sub-category-nav" class="sub-category-navigation"></div>
+    <div id="register-product-list" class="register-product-grid"></div>
+  </section>
+
+  <!-- 商品管理画面 -->
+  <section id="products-section" class="app-section" style="display:none;">
+    <div class="section-header">
+      <div>
+        <h2>商品管理</h2>
+        <p class="section-description">登録・編集・BOOTHリンク・QRコード確認</p>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button id="open-qr-print-btn" class="secondary-button" type="button">🖨 QR印刷シート</button>
+        <button id="add-product-button" class="primary-button" type="button">＋ 商品追加</button>
+      </div>
+    </div>
+
+    <div class="product-search-area">
+      <input type="search" id="product-search" placeholder="商品名・コードを検索" autocomplete="off">
+    </div>
+    <div id="category-navigation" class="category-navigation"></div>
+    <div id="product-list" class="product-grid"></div>
+  </section>
+
+  <!-- QR印刷シート画面 -->
+  <section id="qr-print-section" class="app-section" style="display:none;">
+    <div class="section-header no-print">
+      <div>
+        <h2>QRコードシール印刷シート</h2>
+        <p class="section-description">ブラウザの印刷機能からA4ラベル紙などにそのまま印刷できます</p>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button id="back-from-qr-print" class="secondary-button" type="button">← 戻る</button>
+        <button onclick="window.print()" class="primary-button" type="button">🖨 印刷する</button>
+      </div>
+    </div>
+    <div class="card-box no-print" style="font-size:12px; color:var(--text-muted);">
+      ※外部通信をせずオフラインでQRコードを生成するため、軽量な内蔵SVG/Canvasジェネレーターまたは同封の <code>qrcode.min.js</code> を使用します。印刷倍率100%でそのまま袋の裏に貼れるサイズです。
+    </div>
+    <div id="qr-print-grid" class="qr-print-grid"></div>
+  </section>
+
+  <!-- 在庫管理画面 -->
+  <section id="inventory-section" class="app-section" style="display:none;">
+    <div class="section-header">
+      <div>
+        <h2>在庫管理</h2>
+        <p class="section-description">現在の実在庫・予約確保・販売可能数</p>
+      </div>
+    </div>
+
+    <div class="inventory-summary">
+      <div class="inventory-summary-card"><span>商品種類</span><strong id="inventory-product-count">0</strong></div>
+      <div class="inventory-summary-card"><span>総在庫</span><strong id="inventory-total-stock">0</strong></div>
+      <div class="inventory-summary-card"><span>予約確保</span><strong id="inventory-total-reserved">0</strong></div>
+      <div class="inventory-summary-card"><span>販売可能</span><strong id="inventory-total-sellable">0</strong></div>
+    </div>
+
+    <div id="inventory-list"></div>
+  </section>
+
+  <!-- 予約管理画面 -->
+  <section id="reservation-section" class="app-section" style="display:none;">
+    <div class="section-header">
+      <div>
+        <h2>予約・取り置き</h2>
+        <p class="section-description">受け渡し完了で自動反映</p>
+      </div>
+      <button id="add-reservation-button" class="primary-button" type="button">＋ 予約追加</button>
+    </div>
+    <div id="reservation-list"></div>
+  </section>
+
+  <!-- イベント・売上・バックアップ -->
+  <section id="events-section" class="app-section" style="display:none;">
+    <div class="section-header">
+      <div>
+        <h2>イベント・売上・データ管理</h2>
+        <p class="section-description">イベント管理とバックアップ（JSON）</p>
+      </div>
+      <button id="add-event-button" class="primary-button" type="button">＋ イベント追加</button>
+    </div>
+
+    <div id="event-list"></div>
+    <div id="event-detail" style="display:none;"></div>
+
+    <div class="card-box" style="margin-top:16px;">
+      <h3 style="margin:0 0 8px;">売上履歴（直近の会計）</h3>
+      <div id="history-summary" style="font-weight:800; color:var(--primary); margin-bottom:10px;"></div>
+      <div id="history-list" style="max-height:240px; overflow-y:auto;"></div>
+      <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="undo-last-sale-btn" class="secondary-button" type="button">↩ 直前の会計を取り消す</button>
+        <button id="clear-sales-history-button" class="danger-button" type="button">売上履歴を全削除</button>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <h3 style="margin:0 0 6px;">データバックアップ（オフライン安全保存）</h3>
+      <p style="margin:0 0 12px; font-size:12px; color:var(--text-muted);">
+        商品・在庫・予約・売上・イベントのデータをJSONファイルで書き出し・復元できます。
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="primary-button" id="export-backup-button">⬇ バックアップ保存</button>
+        <button type="button" class="secondary-button" id="import-backup-button">⬆ データ復元</button>
+        <input type="file" id="import-backup-file" accept=".json,application/json" style="display:none;">
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 下部固定会計バー（レジ画面のみ表示） -->
+<div id="sticky-cart-bar" class="sticky-cart-bar hidden no-print">
+  <div class="sticky-cart-info">
+    <span class="sticky-cart-count" id="sticky-cart-count">0点</span>
+    <span class="sticky-cart-total" id="sticky-cart-total">¥0</span>
+  </div>
+  <button type="button" id="open-checkout-modal-btn" class="sticky-cart-btn">
+    会計へ進む →
+  </button>
+</div>
+
+<!-- ボトムナビゲーション -->
+<nav class="bottom-nav no-print">
+  <button type="button" class="nav-item active" data-section="register-section">
+    <span class="nav-icon">🧾</span><span>レジ</span>
+  </button>
+  <button type="button" class="nav-item" data-section="products-section">
+    <span class="nav-icon">📦</span><span>商品</span>
+  </button>
+  <button type="button" class="nav-item" data-section="inventory-section">
+    <span class="nav-icon">📊</span><span>在庫</span>
+  </button>
+  <button type="button" class="nav-item" data-section="reservation-section">
+    <span class="nav-icon">🔖</span><span>予約</span>
+  </button>
+  <button type="button" class="nav-item" data-section="events-section">
+    <span class="nav-icon">🎪</span><span>イベント</span>
+  </button>
+</nav>
+
+<!-- 会計モーダル -->
+<div id="checkout-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>お会計</h2>
+      <button type="button" class="close-button" id="close-checkout-modal">×</button>
+    </div>
+    <div id="register-cart"></div>
+    <div class="register-total-row">
+      <span>合計</span>
+      <strong id="register-total">¥0</strong>
+    </div>
+    <div class="form-group">
+      <label for="cash-received">預かり金</label>
+      <input type="number" id="cash-received" min="0" inputmode="numeric" placeholder="0">
+      <div class="cash-quick-buttons">
+        <button type="button" class="cash-quick-button exact" id="cash-exact-btn">ちょうど</button>
+        <button type="button" class="cash-quick-button" data-cash-set="1000">1,000円</button>
+        <button type="button" class="cash-quick-button" data-cash-set="5000">5,000円</button>
+        <button type="button" class="cash-quick-button" data-cash-set="10000">10,000円</button>
+      </div>
+    </div>
+    <div class="register-change-row">
+      <span>お釣り</span>
+      <strong id="cash-change">¥0</strong>
+    </div>
+    <div class="modal-buttons">
+      <button type="button" id="clear-cart-btn" class="danger-button" style="margin-right:auto;">カート空にする</button>
+      <button type="button" id="complete-sale" class="primary-button" disabled>販売確定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 商品追加・編集モーダル -->
+<div id="product-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="product-modal-title">商品を追加</h2>
+      <button id="close-product-modal" class="close-button" type="button">×</button>
+    </div>
+    <div class="form-group">
+      <label>商品画像（端末内保存）</label>
+      <div class="image-upload-area">
+        <div id="image-preview" class="image-preview"><span>画像なし</span></div>
+        <label for="product-image" class="image-select-button">画像を選択</label>
+        <input type="file" id="product-image" accept="image/*">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="product-code">商品コード（QRシール用・自動生成可）</label>
+      <input type="text" id="product-code" placeholder="例：SG-001">
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label for="product-parent-category">大カテゴリ</label>
+        <select id="product-parent-category"></select>
+      </div>
+      <div class="form-group">
+        <label for="product-sub-category">小カテゴリ</label>
+        <select id="product-sub-category"></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="product-name">商品名</label>
+      <input type="text" id="product-name" placeholder="例：蒼逆さふゆ キーホルダー">
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label for="product-price">価格（円）</label>
+        <input type="number" id="product-price" min="0" inputmode="numeric" placeholder="700">
+      </div>
+      <div class="form-group">
+        <label for="product-stock">実在庫数</label>
+        <input type="number" id="product-stock" min="0" inputmode="numeric" placeholder="10">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="product-booth-url">BOOTH商品ページURL（任意）</label>
+      <input type="url" id="product-booth-url" placeholder="https://booth.pm/ja/items/...">
+    </div>
+    <div class="modal-buttons">
+      <button id="delete-product" class="danger-button" type="button" style="margin-right:auto;">削除</button>
+      <button id="cancel-product" class="secondary-button" type="button">キャンセル</button>
+      <button id="save-product" class="primary-button" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 予約追加モーダル -->
+<div id="reservation-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>予約を追加</h2>
+      <button id="close-reservation-modal" class="close-button" type="button">×</button>
+    </div>
+    <div class="form-group">
+      <label for="reservation-name">お名前（ハンドルネーム）</label>
+      <input type="text" id="reservation-name" placeholder="例：がるふさん">
+    </div>
+    <div class="form-group">
+      <label for="reservation-product-select">商品を追加</label>
+      <div style="display:flex; gap:6px;">
+        <select id="reservation-product-select" style="flex:1;"></select>
+        <button type="button" id="reservation-add-item-btn" class="secondary-button">追加</button>
+      </div>
+    </div>
+    <div id="reservation-cart" style="margin-bottom:10px;"></div>
+    <div class="register-total-row">
+      <span>予約合計</span>
+      <strong id="reservation-total">¥0</strong>
+    </div>
+    <div class="modal-buttons">
+      <button id="cancel-reservation" class="secondary-button" type="button">キャンセル</button>
+      <button id="save-reservation" class="primary-button" type="button">予約を保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- イベント追加モーダル -->
+<div id="event-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>イベントを追加</h2>
+      <button id="close-event-modal" class="close-button" type="button">×</button>
+    </div>
+    <div class="form-group">
+      <label for="event-name">イベント名</label>
+      <input type="text" id="event-name" placeholder="例：新春けもケット結">
+    </div>
+    <div class="form-group">
+      <label for="event-date">開催日</label>
+      <input type="date" id="event-date">
+    </div>
+    <div class="form-group">
+      <label for="event-memo">メモ（スペース番号など）</label>
+      <textarea id="event-memo" rows="2"></textarea>
+    </div>
+    <div class="modal-buttons">
+      <button id="cancel-event" class="secondary-button" type="button">キャンセル</button>
+      <button id="save-event" class="primary-button" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
