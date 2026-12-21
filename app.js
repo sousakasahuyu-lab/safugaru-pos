@@ -774,6 +774,7 @@ async function saveProduct() {
   const old = currentProductId ? await getOneFromStore("products", currentProductId) : null;
   const id = currentProductId || createId();
   const product = {
+    ...(old || {}),
     id,
     code,
     name,
