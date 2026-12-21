@@ -572,72 +572,7 @@ function playRegisterBeep() {
   } catch (e) {}
 }
 
-async function handleScannedCode(raw) {
-  const status = document.getElementById("qr-status-text");
-  const val = String(raw || "").trim();
-  if (!val) return;
-  try {
-    // 既存の商品データ配列・IndexedDBのどちらからでも検索できるようにする
-    let list = [];
-    if (typeof products !== "undefined" && Array.isArray(products)) {
-      list = products;
-    } else if (typeof allProducts !== "undefined" && Array.isArray(allProducts)) {
-      list = allProducts;
-    } else if (typeof getAllFromStore === "function") {
-      list = await getAllFromStore("products");
-    }
-    const target = list.find(p =>
-      p && (String(p.id || "") === val || String(p.code || "") === val || (p.boothUrl && String(p.boothUrl).includes(val)))
-    );
-    if (!target) {
-      if (status) status.textContent = `未登録コード: ${val}`;
-      return;
-    }
-    let added = false;
-    let method = "";
-    // 1) 手動タップと全く同じ処理を通すため、該当商品のDOMボタンがあればクリックを発火
-    const safeId = String(target.id || "").replace(/["\\]/g, "");
-    const safeCode = String(target.code || "").replace(/["\\]/g, "");
-    const btn = document.querySelector(`[data-product-id="${safeId}"], [data-id="${safeId}"], [data-code="${safeCode}"]`);
-    if (btn && typeof btn.click === "function") {
-      btn.click();
-      added = true;
-      method = "DOM";
-    } else if (typeof addToCart === "function") {
-      addToCart(target.id);
-      added = true;
-      method = "addToCart";
-    } else if (typeof addItemToCart === "function") {
-      addItemToCart(target.id);
-      added = true;
-      method = "addItemToCart";
-    } else if (typeof addProductToCart === "function") {
-      addProductToCart(target);
-      added = true;
-      method = "addProductToCart";
-    } else if (typeof cart !== "undefined" && Array.isArray(cart)) {
-      const currentStock = Number(target.stock || 0);
-      if (currentStock <= 0) {
-        if (status) status.textContent = `在庫切れ: ${target.name || target.code || target.id}`;
-        return;
-      }
-      const existing = cart.find(c => c && (c.id === target.id || c.productId === target.id));
-      if (existing) { existing.qty = (Number(existing.qty || existing.quantity || 1) + 1); }
-      else { cart.push({ id: target.id, productId: target.id, name: target.name, price: Number(target.price || 0), qty: 1 }); }
-      target.stock = currentStock - 1;
-      if (typeof saveToStore === "function") await saveToStore("products", target);
-      if (typeof renderCart === "function") renderCart();
-      if (typeof updateCartUI === "function") updateCartUI();
-      if (typeof renderProducts === "function") renderProducts();
-      added = true;
-      method = "cart";
-    }
-    if (added && method !== "DOM") playRegisterBeep();
-    if (status) status.textContent = added ? `カート追加済(${method}): ${target.name || target.code || target.id}（3秒後に再スキャン可）` : `商品発見(カート関数未検出): ${target.name || target.code || target.id}`;
-  } catch (err) {
-    if (status) status.textContent = `照合エラー: ${err && err.message ? err.message : err}`;
-  }
-}
+
 
 async function detectQrEngine() {
   if ("BarcodeDetector" in window) {
@@ -1420,3 +1355,468 @@ window.safugaruJsQrHelper = (function () {
 /* [Updater] QR印刷サイズ 10mm 固定 */
 var qrPrintSizeMm = 10;
 var sizeMm = 10;
+
+/* === SAFUGARU_QR_PATCH_START === */
+(function () {
+  var SG_CFG = {"cartFn":"addToRegisterCart","soundFn":"playBeep","renderFn":"updateStickyCartBar","saveFn":"saveProduct","cooldownMs":3000,"forceBeep":false};
+
+  // 1) SEED_IMAGES の旧ID / 新ID / code の相互エイリアスを作成（画像消失を防止）
+  window.__sgSyncImageAliases = function () {
+    try {
+      var imgs = (typeof SEED_IMAGES !== "undefined" && SEED_IMAGES && typeof SEED_IMAGES === "object")
+        ? SEED_IMAGES
+        : (window.SEED_IMAGES && typeof window.SEED_IMAGES === "object" ? window.SEED_IMAGES : null);
+      if (!imgs) return;
+
+      var sources = [];
+      if (typeof SEED_PRODUCTS !== "undefined" && Array.isArray(SEED_PRODUCTS)) sources.push(SEED_PRODUCTS);
+      if (Array.isArray(window.SEED_PRODUCTS) && window.SEED_PRODUCTS !== sources[0]) sources.push(window.SEED_PRODUCTS);
+      if (typeof products !== "undefined" && Array.isArray(products)) sources.push(products);
+      if (Array.isArray(window.products)) sources.push(window.products);
+
+      sources.forEach(function (list) {
+        list.forEach(function (p) {
+          if (!p) return;
+          var keys = [p.id, p.code, p.oldId, p.legacyId, p.oldCode].filter(Boolean).map(String);
+          var imgVal = null;
+          for (var i = 0; i < keys.length; i++) {
+            if (imgs[keys[i]]) {
+              imgVal = imgs[keys[i]];
+              break;
+            }
+          }
+          if (imgVal) {
+            keys.forEach(function (k) {
+              if (!imgs[k]) imgs[k] = imgVal;
+            });
+          }
+        });
+      });
+    } catch (e) {
+      console.warn("[Safugaru Image Alias]", e);
+    }
+  };
+  window.__sgSyncImageAliases();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", window.__sgSyncImageAliases);
+  }
+
+  // 2) Web Audio API レジ音（アプリ側に既存音関数が無い場合のフォールバック）
+  window.__sgPlayRegisterBeep = function () {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!window.__sgAudioCtx) window.__sgAudioCtx = new AC();
+      var ctx = window.__sgAudioCtx;
+      if (ctx.state === "suspended") ctx.resume().catch(function () {});
+      var t = ctx.currentTime;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1480, t);
+      osc.frequency.setValueAtTime(1960, t + 0.055);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.exponentialRampToValueAtTime(0.22, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.15);
+    } catch (e) {
+      console.warn("[Safugaru Beep]", e);
+    }
+  };
+
+  function __sgPlaySound() {
+    var tried = [];
+    if (SG_CFG.soundFn) tried.push(SG_CFG.soundFn);
+    ["playRegisterSound", "playAddSound", "playCartSound", "playScanSound", "playBeep", "playSound", "playSE", "playSe"].forEach(function (n) {
+      if (tried.indexOf(n) === -1) tried.push(n);
+    });
+    for (var i = 0; i < tried.length; i++) {
+      var fn = __sgGetFnByName(tried[i]);
+      if (fn) {
+        try {
+          fn();
+          return tried[i];
+        } catch (e) {}
+      }
+    }
+    window.__sgPlayRegisterBeep();
+    return "WebAudio";
+  }
+
+  function __sgSetStatus(msg) {
+    var el = document.getElementById("qr-status-text");
+    if (el) el.textContent = msg;
+  }
+
+  function __sgGetFnByName(name) {
+    if (!name) return null;
+    try {
+      if (typeof window[name] === "function") return window[name];
+      var ref = (0, eval)("typeof " + name + " === 'function' ? " + name + " : null");
+      return ref;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function __sgGetVarByName(name) {
+    if (!name) return undefined;
+    try {
+      if (window[name] !== undefined) return window[name];
+      return (0, eval)("typeof " + name + " !== 'undefined' ? " + name + " : undefined");
+    } catch (e) {
+      return undefined;
+    }
+  }
+
+  function __sgNormalizeCode(s) {
+    return String(s || "").trim().toUpperCase().replace(/[_\-\s]+/g, "");
+  }
+
+  function __sgExtractRawKey(raw) {
+    var text = String(raw || "").trim();
+    if (!text) return { raw: "", codeParam: "", isUrl: false };
+    if (/^https?:\/\//i.test(text)) {
+      try {
+        var u = new URL(text);
+        var p = u.searchParams.get("code") || u.searchParams.get("id") || u.searchParams.get("item") || "";
+        return { raw: text, codeParam: p.trim(), isUrl: true };
+      } catch (e) {
+        return { raw: text, codeParam: "", isUrl: true };
+      }
+    }
+    return { raw: text, codeParam: text, isUrl: false };
+  }
+
+  async function __sgLoadProducts() {
+    window.__sgSyncImageAliases();
+    var candidates = [
+      __sgGetVarByName("products"),
+      __sgGetVarByName("allProducts"),
+      __sgGetVarByName("productsCache"),
+      (typeof state !== "undefined" && state ? state.products : undefined),
+      (window.state ? window.state.products : undefined),
+      __sgGetVarByName("SEED_PRODUCTS")
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      if (Array.isArray(candidates[i]) && candidates[i].length > 0) {
+        return candidates[i];
+      }
+    }
+    var getAllFn = __sgGetFnByName("getAllFromStore");
+    if (getAllFn) {
+      try {
+        var rows = await getAllFn("products");
+        if (Array.isArray(rows) && rows.length > 0) return rows;
+      } catch (e) {}
+    }
+    return [];
+  }
+
+  function __sgMatchProduct(list, parsed) {
+    var key = parsed.codeParam || parsed.raw;
+    var keyLow = key.toLowerCase();
+    var keyNorm = __sgNormalizeCode(key);
+
+    // 1) 完全一致（code / id / oldId / legacyId / oldCode / boothUrl）
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (!p) continue;
+      var exactFields = [p.code, p.id, p.oldId, p.legacyId, p.oldCode];
+      for (var j = 0; j < exactFields.length; j++) {
+        if (exactFields[j] != null && String(exactFields[j]).trim() === key) return p;
+      }
+      if (parsed.isUrl && p.boothUrl && String(p.boothUrl).trim() === parsed.raw) return p;
+    }
+
+    // 2) 大文字小文字を無視した一致
+    for (var i2 = 0; i2 < list.length; i2++) {
+      var p2 = list[i2];
+      if (!p2) continue;
+      var ciFields = [p2.code, p2.id, p2.oldId, p2.legacyId, p2.oldCode];
+      for (var j2 = 0; j2 < ciFields.length; j2++) {
+        if (ciFields[j2] != null && String(ciFields[j2]).trim().toLowerCase() === keyLow) return p2;
+      }
+    }
+
+    // 3) 区切り記号（_ や -）を無視した一致（例: V_2 <-> V2）
+    if (keyNorm) {
+      for (var i3 = 0; i3 < list.length; i3++) {
+        var p3 = list[i3];
+        if (!p3) continue;
+        var nFields = [p3.code, p3.id, p3.oldId, p3.legacyId, p3.oldCode];
+        for (var j3 = 0; j3 < nFields.length; j3++) {
+          if (nFields[j3] != null && __sgNormalizeCode(nFields[j3]) === keyNorm) return p3;
+        }
+      }
+    }
+
+    // 4) BOOTH URL のアイテムID部分一致 / 商品名完全一致
+    for (var i4 = 0; i4 < list.length; i4++) {
+      var p4 = list[i4];
+      if (!p4) continue;
+      if (parsed.isUrl && p4.boothUrl) {
+        var m1 = String(parsed.raw).match(/items\/(\d+)/);
+        var m2 = String(p4.boothUrl).match(/items\/(\d+)/);
+        if (m1 && m2 && m1[1] === m2[1]) return p4;
+      }
+      if (p4.name && String(p4.name).trim() === parsed.raw) return p4;
+    }
+    return null;
+  }
+
+  function __sgSafeAttrVal(v) {
+    return String(v || "").replace(/["\\]/g, "");
+  }
+
+  function __sgFindRegisterDomButton(target) {
+    function isSafeRegisterEl(el) {
+      if (!el) return false;
+      if (el.closest("#inventory-view, #view-inventory, #tab-inventory, [id*='inventory' i], [id*='modal' i], [id*='Modal'], .modal, .modal-content")) {
+        return false;
+      }
+      var txt = (el.textContent || "").trim();
+      var action = (el.getAttribute("data-action") || "").toLowerCase();
+      if (action === "edit" || action === "delete" || txt === "編集" || txt === "削除") return false;
+      return true;
+    }
+
+    var ids = [target.id, target.code, target.oldId, target.legacyId].filter(Boolean);
+    var attrs = ["data-product-id", "data-id", "data-code", "data-sku", "data-item-id"];
+
+    for (var i = 0; i < ids.length; i++) {
+      var safe = __sgSafeAttrVal(ids[i]);
+      if (!safe) continue;
+      var selectors = attrs.map(function (a) { return "[" + a + '="' + safe + '"]'; }).join(", ");
+      var matches = document.querySelectorAll(selectors);
+      for (var m = 0; m < matches.length; m++) {
+        if (isSafeRegisterEl(matches[m])) return matches[m];
+      }
+    }
+
+    var onclickEls = document.querySelectorAll("[onclick]");
+    for (var k = 0; k < onclickEls.length; k++) {
+      var oc = onclickEls[k].getAttribute("onclick") || "";
+      if (!/cart|add|select|pos|item/i.test(oc)) continue;
+      if (!isSafeRegisterEl(onclickEls[k])) continue;
+      for (var ii = 0; ii < ids.length; ii++) {
+        if (ids[ii] && oc.indexOf(String(ids[ii])) !== -1) {
+          return onclickEls[k];
+        }
+      }
+    }
+
+    var targetName = String(target.name || "").trim();
+    if (targetName) {
+      var regRoots = document.querySelectorAll("#register-view, #view-register, #tab-register, #pos-view, #pos-grid, #product-grid, #register-grid, .register-grid, .pos-grid, main");
+      for (var r = 0; r < regRoots.length; r++) {
+        var cards = regRoots[r].querySelectorAll(".product-card, .item-card, .reg-item, .pos-item, .card, button");
+        for (var c = 0; c < cards.length; c++) {
+          if (!isSafeRegisterEl(cards[c])) continue;
+          var text = cards[c].textContent || "";
+          if (text.indexOf(targetName) !== -1) return cards[c];
+        }
+      }
+    }
+    return null;
+  }
+
+  function __sgGetCartArray() {
+    var candidates = [
+      __sgGetVarByName("cart"),
+      __sgGetVarByName("cartItems"),
+      (typeof state !== "undefined" && state ? state.cart : undefined),
+      (window.state ? window.state.cart : undefined)
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      if (Array.isArray(candidates[i])) return candidates[i];
+    }
+    return null;
+  }
+
+  function __sgCountCartQty(cartArr) {
+    if (!Array.isArray(cartArr)) return 0;
+    return cartArr.reduce(function (sum, item) {
+      if (!item) return sum;
+      var q = Number(item.qty != null ? item.qty : (item.quantity != null ? item.quantity : (item.count != null ? item.count : 1)));
+      return sum + (isNaN(q) ? 1 : q);
+    }, 0);
+  }
+
+  function __sgCallByParamHint(fn, target) {
+    var src = "";
+    try { src = Function.prototype.toString.call(fn); } catch (e) {}
+    var m = src.match(/\(([^)]*)\)/);
+    var firstParam = m && m[1] ? m[1].split(",")[0].trim() : "";
+    if (/id|code|key/i.test(firstParam)) {
+      return fn(target.id);
+    }
+    return fn(target);
+  }
+
+  async function __sgHandleScannedCodeImpl(raw) {
+    if (window.__sgQrInFlight) return;
+    window.__sgQrInFlight = true;
+    try {
+      var parsed = __sgExtractRawKey(raw);
+      if (!parsed.raw) {
+        __sgSetStatus("QRコードが空です");
+        return;
+      }
+
+      var cooldownMs = Number(SG_CFG.cooldownMs || 3000);
+      var now = Date.now();
+      if (window.__sgLastCode === parsed.raw && now - (window.__sgLastTime || 0) < cooldownMs) {
+        return;
+      }
+
+      var list = await __sgLoadProducts();
+      var target = __sgMatchProduct(list, parsed);
+      if (!target) {
+        __sgSetStatus("未登録コード: " + (parsed.codeParam || parsed.raw));
+        return;
+      }
+
+      var cartRef = __sgGetCartArray();
+      var beforeQty = __sgCountCartQty(cartRef);
+      var beforeStock = Number(target.stock != null ? target.stock : 0);
+      var added = false;
+      var method = "";
+      var outOfStock = false;
+
+      if (target.stock !== undefined && target.stock !== null && !isNaN(beforeStock) && beforeStock <= 0) {
+        outOfStock = true;
+        __sgSetStatus("在庫切れ: " + (target.name || target.id) + "（在庫 0）");
+        return;
+      }
+
+      var preferredFns = [];
+      if (SG_CFG.cartFn) preferredFns.push(SG_CFG.cartFn);
+
+      if (preferredFns.length > 0) {
+        var pfn = __sgGetFnByName(preferredFns[0]);
+        if (pfn) {
+          try {
+            await __sgCallByParamHint(pfn, target);
+            var afterQty1 = __sgCountCartQty(__sgGetCartArray());
+            if (cartRef === null || afterQty1 > beforeQty) {
+              added = true;
+              method = preferredFns[0];
+            }
+          } catch (e) {
+            console.warn("[Safugaru preferredFn]", e);
+          }
+        }
+      }
+
+      if (!added) {
+        var btn = __sgFindRegisterDomButton(target);
+        if (btn && typeof btn.click === "function") {
+          btn.click();
+          await new Promise(function (r) { setTimeout(r, 60); });
+          var afterQty2 = __sgCountCartQty(__sgGetCartArray());
+          if (cartRef === null || afterQty2 > beforeQty || Number(target.stock) < beforeStock) {
+            added = true;
+            method = "DOM";
+          }
+        }
+      }
+
+      if (!added) {
+        var commonCartFns = [
+          "addToCart", "addItemToCart", "addProductToCart", "addCartItem",
+          "pushToCart", "incrementCartItem", "addToOrder", "selectProductForCart",
+          "handleAddToCart", "registerAddItem", "addItem"
+        ];
+        for (var fi = 0; fi < commonCartFns.length; fi++) {
+          var fname = commonCartFns[fi];
+          if (preferredFns.indexOf(fname) !== -1) continue;
+          var fn = __sgGetFnByName(fname);
+          if (!fn) continue;
+          try {
+            await __sgCallByParamHint(fn, target);
+            var afterQty3 = __sgCountCartQty(__sgGetCartArray());
+            if (cartRef === null || afterQty3 > beforeQty) {
+              added = true;
+              method = fname;
+              break;
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (!added && Array.isArray(cartRef)) {
+        var existing = null;
+        for (var ci = 0; ci < cartRef.length; ci++) {
+          var it = cartRef[ci];
+          if (it && (String(it.id) === String(target.id) || String(it.productId) === String(target.id))) {
+            existing = it;
+            break;
+          }
+        }
+        if (existing) {
+          if (existing.qty != null) existing.qty = Number(existing.qty) + 1;
+          else if (existing.quantity != null) existing.quantity = Number(existing.quantity) + 1;
+          else if (existing.count != null) existing.count = Number(existing.count) + 1;
+          else existing.qty = 2;
+        } else {
+          cartRef.push({
+            id: target.id,
+            productId: target.id,
+            code: target.code || target.id,
+            name: target.name || target.id,
+            price: Number(target.price || 0),
+            qty: 1,
+            quantity: 1
+          });
+        }
+        if (target.stock !== undefined && target.stock !== null && !isNaN(beforeStock)) {
+          target.stock = Math.max(0, beforeStock - 1);
+          var saveFn = __sgGetFnByName(SG_CFG.saveFn) || __sgGetFnByName("putToStore") || __sgGetFnByName("saveToStore");
+          if (saveFn) {
+            try { await saveFn("products", target); } catch (e) {
+              try { await saveFn(target); } catch (e2) {}
+            }
+          }
+        }
+        added = true;
+        method = "cart";
+      }
+
+      if (added) {
+        window.__sgLastCode = parsed.raw;
+        window.__sgLastTime = now;
+
+        if (method === "cart") {
+          var renderFns = [];
+          if (SG_CFG.renderFn) renderFns.push(SG_CFG.renderFn);
+          ["renderCart", "updateCartUI", "updateCart", "renderRegister", "renderProducts", "renderInventory", "updateTotals", "saveCart"].forEach(function (rn) {
+            if (renderFns.indexOf(rn) === -1) renderFns.push(rn);
+          });
+          renderFns.forEach(function (rn) {
+            var rf = __sgGetFnByName(rn);
+            if (rf) { try { rf(); } catch (e) {} }
+          });
+        }
+
+        __sgPlaySound();
+
+        var secLabel = (cooldownMs / 1000).toFixed(cooldownMs % 1000 === 0 ? 0 : 1);
+        __sgSetStatus("カート追加済(" + method + "): " + (target.name || target.id) + "（" + secLabel + "秒後に再スキャン可）");
+      } else if (!outOfStock) {
+        __sgSetStatus("商品発見(カート関数未検出): " + (target.name || target.id) + " — アップデーターでカート関数を指定してください");
+      }
+    } catch (err) {
+      console.error("[Safugaru handleScannedCode]", err);
+      __sgSetStatus("読取エラー: " + (err && err.message ? err.message : err));
+    } finally {
+      window.__sgQrInFlight = false;
+    }
+  }
+
+  window.handleScannedCode = __sgHandleScannedCodeImpl;
+})();
+/* === SAFUGARU_QR_PATCH_END === */

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'safugaru-pos-v2-cache-2';
+const CACHE_NAME = 'safugaru-pos-v20261222-073741';
 const ASSETS = [
   './seed_data.js',
   './',
