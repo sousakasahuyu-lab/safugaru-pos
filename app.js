@@ -593,14 +593,26 @@ async function handleScannedCode(raw) {
       if (status) status.textContent = `未登録コード: ${val}`;
       return;
     }
+    let added = false;
     if (typeof addToCart === "function") {
       addToCart(target.id);
-      playRegisterBeep();
-      if (status) status.textContent = `カートに追加: ${target.name || target.code || target.id}（3秒後に再スキャン可）`;
-    } else {
-      playRegisterBeep();
-      if (status) status.textContent = `商品発見: ${target.name || target.code || target.id}`;
+      added = true;
+    } else if (typeof addItemToCart === "function") {
+      addItemToCart(target.id);
+      added = true;
+    } else if (typeof addProductToCart === "function") {
+      addProductToCart(target);
+      added = true;
+    } else if (typeof cart !== "undefined" && Array.isArray(cart)) {
+      const existing = cart.find(c => c && (c.id === target.id || c.productId === target.id));
+      if (existing) { existing.qty = (Number(existing.qty || existing.quantity || 1) + 1); }
+      else { cart.push({ id: target.id, productId: target.id, name: target.name, price: Number(target.price || 0), qty: 1 }); }
+      if (typeof renderCart === "function") renderCart();
+      if (typeof updateCartUI === "function") updateCartUI();
+      added = true;
     }
+    playRegisterBeep();
+    if (status) status.textContent = added ? `カート追加済: ${target.name || target.code || target.id}（3秒後に再スキャン可）` : `商品発見(カート関数未検出): ${target.name || target.code || target.id}`;
   } catch (err) {
     if (status) status.textContent = `照合エラー: ${err && err.message ? err.message : err}`;
   }
