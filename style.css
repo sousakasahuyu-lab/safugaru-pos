@@ -913,7 +913,7 @@ input:focus, select:focus, textarea:focus {
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
-.modal button, .modal-content button, .modal-footer button, .modal-actions button, [id*="save" i], [id*="Save"] {
+.modal button, .modal-content button, .modal-footer button, .modal-actions button, [id*="modal" i] button, [id*="Modal"] button {
   position: relative;
   z-index: 9020;
   pointer-events: auto;

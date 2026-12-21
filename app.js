@@ -1365,19 +1365,24 @@ var sizeMm = 10;
     try {
       var imgs = (typeof SEED_IMAGES !== "undefined" && SEED_IMAGES && typeof SEED_IMAGES === "object")
         ? SEED_IMAGES
-        : (window.SEED_IMAGES && typeof window.SEED_IMAGES === "object" ? window.SEED_IMAGES : null);
+        : ((typeof SEED_DATA !== "undefined" && SEED_DATA && SEED_DATA.images && typeof SEED_DATA.images === "object")
+          ? SEED_DATA.images
+          : (window.SEED_IMAGES && typeof window.SEED_IMAGES === "object"
+            ? window.SEED_IMAGES
+            : (window.SEED_DATA && window.SEED_DATA.images && typeof window.SEED_DATA.images === "object" ? window.SEED_DATA.images : null)));
       if (!imgs) return;
 
       var sources = [];
       if (typeof SEED_PRODUCTS !== "undefined" && Array.isArray(SEED_PRODUCTS)) sources.push(SEED_PRODUCTS);
       if (Array.isArray(window.SEED_PRODUCTS) && window.SEED_PRODUCTS !== sources[0]) sources.push(window.SEED_PRODUCTS);
+      if (typeof SEED_DATA !== "undefined" && SEED_DATA && Array.isArray(SEED_DATA.products)) sources.push(SEED_DATA.products);
       if (typeof products !== "undefined" && Array.isArray(products)) sources.push(products);
       if (Array.isArray(window.products)) sources.push(window.products);
 
       sources.forEach(function (list) {
         list.forEach(function (p) {
           if (!p) return;
-          var keys = [p.id, p.code, p.oldId, p.legacyId, p.oldCode].filter(Boolean).map(String);
+          var keys = [p.id, p.code, p.oldId, p.legacyId, p.oldCode, p.imageKey].filter(Boolean).map(String);
           var imgVal = null;
           for (var i = 0; i < keys.length; i++) {
             if (imgs[keys[i]]) {
@@ -1452,7 +1457,7 @@ var sizeMm = 10;
   }
 
   function __sgGetFnByName(name) {
-    if (!name) return null;
+    if (!name || !/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(name)) return null;
     try {
       if (typeof window[name] === "function") return window[name];
       var ref = (0, eval)("typeof " + name + " === 'function' ? " + name + " : null");
@@ -1463,7 +1468,7 @@ var sizeMm = 10;
   }
 
   function __sgGetVarByName(name) {
-    if (!name) return undefined;
+    if (!name || !/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(name)) return undefined;
     try {
       if (window[name] !== undefined) return window[name];
       return (0, eval)("typeof " + name + " !== 'undefined' ? " + name + " : undefined");
