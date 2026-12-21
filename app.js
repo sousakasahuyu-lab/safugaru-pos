@@ -594,25 +594,46 @@ async function handleScannedCode(raw) {
       return;
     }
     let added = false;
-    if (typeof addToCart === "function") {
+    let method = "";
+    // 1) 手動タップと全く同じ処理を通すため、該当商品のDOMボタンがあればクリックを発火
+    const safeId = String(target.id || "").replace(/"/g, "\\"");
+    const safeCode = String(target.code || "").replace(/"/g, "\\"");
+    const btn = document.querySelector(`[data-product-id="${safeId}"], [data-id="${safeId}"], [data-code="${safeCode}"]`);
+    if (btn && typeof btn.click === "function") {
+      btn.click();
+      added = true;
+      method = "DOM";
+    } else if (typeof addToCart === "function") {
       addToCart(target.id);
       added = true;
+      method = "addToCart";
     } else if (typeof addItemToCart === "function") {
       addItemToCart(target.id);
       added = true;
+      method = "addItemToCart";
     } else if (typeof addProductToCart === "function") {
       addProductToCart(target);
       added = true;
+      method = "addProductToCart";
     } else if (typeof cart !== "undefined" && Array.isArray(cart)) {
+      const currentStock = Number(target.stock || 0);
+      if (currentStock <= 0) {
+        if (status) status.textContent = `在庫切れ: ${target.name || target.code || target.id}`;
+        return;
+      }
       const existing = cart.find(c => c && (c.id === target.id || c.productId === target.id));
       if (existing) { existing.qty = (Number(existing.qty || existing.quantity || 1) + 1); }
       else { cart.push({ id: target.id, productId: target.id, name: target.name, price: Number(target.price || 0), qty: 1 }); }
+      target.stock = currentStock - 1;
+      if (typeof saveToStore === "function") await saveToStore("products", target);
       if (typeof renderCart === "function") renderCart();
       if (typeof updateCartUI === "function") updateCartUI();
+      if (typeof renderProducts === "function") renderProducts();
       added = true;
+      method = "cart";
     }
-    playRegisterBeep();
-    if (status) status.textContent = added ? `カート追加済: ${target.name || target.code || target.id}（3秒後に再スキャン可）` : `商品発見(カート関数未検出): ${target.name || target.code || target.id}`;
+    if (added && method !== "DOM") playRegisterBeep();
+    if (status) status.textContent = added ? `カート追加済(${method}): ${target.name || target.code || target.id}（3秒後に再スキャン可）` : `商品発見(カート関数未検出): ${target.name || target.code || target.id}`;
   } catch (err) {
     if (status) status.textContent = `照合エラー: ${err && err.message ? err.message : err}`;
   }
