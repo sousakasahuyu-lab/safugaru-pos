@@ -546,8 +546,31 @@ async function completeSale() {
 }
 
 // ============================================================
-// オフラインQRスキャナー
+// オフラインQRスキャナー (BarcodeDetector + jsQR.min.js 対応)
 // ============================================================
+let nativeBarcodeDetector = null;
+let qrEngine = "none";
+
+async function detectQrEngine() {
+  if ("BarcodeDetector" in window) {
+    try {
+      if (typeof BarcodeDetector.getSupportedFormats === "function") {
+        const fmts = await BarcodeDetector.getSupportedFormats();
+        if (Array.isArray(fmts) && fmts.includes("qr_code")) {
+          if (!nativeBarcodeDetector) {
+            nativeBarcodeDetector = new BarcodeDetector({ formats: ["qr_code"] });
+          }
+          return "native";
+        }
+      }
+    } catch (e) {}
+  }
+  if (typeof window.jsQR === "function") {
+    return "jsqr";
+  }
+  return "none";
+}
+
 async function toggleQrScanner() {
   if (qrScanActive) {
     stopQrScanner();
@@ -562,20 +585,21 @@ async function startQrScanner() {
   const status = document.getElementById("qr-status-text");
   panel.classList.add("open");
 
-  if (!("BarcodeDetector" in window)) {
-    status.textContent = "標準QRスキャン非対応のため window.jsQR フォールバックで読取します";
+  qrEngine = await detectQrEngine();
+  if (qrEngine === "none") {
+    status.textContent = "QR読取エンジンが見つかりません（jsQR.min.js の読込を確認してください）";
     return;
   }
 
   try {
     qrStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "environment" },
+      video: { facingMode: { ideal: "environment" } },
       audio: false
     });
     video.srcObject = qrStream;
     await video.play();
     qrScanActive = true;
-    status.textContent = "QRコードを枠に合わせてください…";
+    status.textContent = `QRコードを枠に合わせてください…（${qrEngine === "native" ? "標準" : "jsQR"}読取）`;
     scanLoop();
   } catch (err) {
     status.textContent = "カメラを起動できませんでした（HTTPS環境・許可設定を確認してください）";
@@ -595,14 +619,29 @@ function stopQrScanner() {
 async function scanLoop() {
   if (!qrScanActive) return;
   const video = document.getElementById("qr-video");
-  if (video.readyState === video.HAVE_ENOUGH_DATA) {
+  if (video && video.readyState >= video.HAVE_CURRENT_DATA && video.videoWidth > 0) {
     try {
-      const detector = new BarcodeDetector({ formats: ["qr_code"] });
-      const codes = await detector.detect(video);
-      if (codes.length > 0) {
-        const raw = String(codes[0].rawValue || "").trim();
+      let raw = "";
+      if (qrEngine === "native" && nativeBarcodeDetector) {
+        const codes = await nativeBarcodeDetector.detect(video);
+        if (codes.length > 0) raw = String(codes[0].rawValue || "").trim();
+      } else if (qrEngine === "jsqr" && typeof window.jsQR === "function") {
+        const canvas = document.getElementById("qr-canvas");
+        const scale = Math.min(1, 640 / video.videoWidth);
+        canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+        canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const res = window.jsQR(imgData.data, imgData.width, imgData.height, {
+          inversionAttempts: "dontInvert"
+        });
+        if (res && res.data) raw = String(res.data).trim();
+      }
+
+      if (raw) {
         const now = Date.now();
-        if (raw && (raw !== lastScannedCode || now - lastScannedTime > 1500)) {
+        if (raw !== lastScannedCode || now - lastScannedTime > 1500) {
           lastScannedCode = raw;
           lastScannedTime = now;
           await handleScannedCode(raw);
@@ -611,22 +650,6 @@ async function scanLoop() {
     } catch (e) {}
   }
   requestAnimationFrame(scanLoop);
-}
-
-async function handleScannedCode(code) {
-  const products = await getAllFromStore("products");
-  const found = products.find(p => String(p.code || "").toLowerCase() === code.toLowerCase() || String(p.id) === code);
-  if (!found) {
-    showToast(`未登録コード: ${code}`);
-    return;
-  }
-  let maxSellable = getSellableStock(found);
-  if (selectedRegisterEventId) {
-    const invMap = await getEventInventoryMap(selectedRegisterEventId);
-    const inv = invMap.get(String(found.id));
-    maxSellable = inv ? Math.max(0, Number(inv.quantity || 0) - Number(inv.soldQuantity || 0)) : 0;
-  }
-  addToRegisterCart(found, maxSellable);
 }
 
 // ============================================================
