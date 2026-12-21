@@ -1496,80 +1496,410 @@ var sizeMm = 10;
     return { raw: text, codeParam: text, isUrl: false };
   }
 
-  async function __sgLoadProducts() {
-    window.__sgSyncImageAliases();
+  // 在庫数などの数値を安全にパース（全角数字・カンマ・空文字に対応）
+  function __sgParseNum(val) {
+    if (val === undefined || val === null) return null;
+    var s = String(val).trim();
+    if (s === "") return null;
+    s = s.replace(/[０-９]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    }).replace(/－/g, "-").replace(/．/g, ".").replace(/,/g, "");
+    var n = Number(s);
+    return isNaN(n) ? null : n;
+  }
+
+  function __sgReadStock(p) {
+    if (!p || typeof p !== "object") return null;
+    var keys = ["stock", "stockQty", "stockCount", "inventory", "qty", "quantity", "count", "zaiko"];
+    for (var i = 0; i < keys.length; i++) {
+      if (Object.prototype.hasOwnProperty.call(p, keys[i])) {
+        var v = __sgParseNum(p[keys[i]]);
+        if (v !== null) return v;
+      }
+    }
+    return null;
+  }
+
+  function __sgParseTime(val) {
+    if (!val) return 0;
+    var t = Date.parse(String(val));
+    return isNaN(t) ? 0 : t;
+  }
+
+  function __sgGetSeedArray() {
+    var s1 = __sgGetVarByName("SEED_PRODUCTS");
+    if (Array.isArray(s1)) return s1;
+    var sd = __sgGetVarByName("SEED_DATA");
+    if (sd && Array.isArray(sd.products)) return sd.products;
+    return [];
+  }
+
+  function __sgGetProductArrays() {
+    var seedArr = __sgGetSeedArray();
     var candidates = [
       __sgGetVarByName("products"),
       __sgGetVarByName("allProducts"),
       __sgGetVarByName("productsCache"),
       (typeof state !== "undefined" && state ? state.products : undefined),
-      (window.state ? window.state.products : undefined),
-      __sgGetVarByName("SEED_PRODUCTS")
+      (window.state ? window.state.products : undefined)
     ];
+    var out = [];
     for (var i = 0; i < candidates.length; i++) {
-      if (Array.isArray(candidates[i]) && candidates[i].length > 0) {
-        return candidates[i];
-      }
+      var arr = candidates[i];
+      if (!Array.isArray(arr)) continue;
+      if (seedArr.length > 0 && arr === seedArr) continue;
+      if (out.indexOf(arr) === -1) out.push(arr);
     }
+    return out;
+  }
+
+  // IndexedDB の最新在庫データを取得（メモリ配列や SEED_PRODUCTS より最優先）
+  async function __sgReadDbProducts() {
+    // 1) アプリ標準の getAllFromStore("products")
     var getAllFn = __sgGetFnByName("getAllFromStore");
     if (getAllFn) {
       try {
         var rows = await getAllFn("products");
-        if (Array.isArray(rows) && rows.length > 0) return rows;
+        if (Array.isArray(rows) && rows.length > 0) {
+          return { rows: rows, source: "IndexedDB" };
+        }
+      } catch (e) {
+        console.warn("[Safugaru getAllFromStore]", e);
+      }
+    }
+
+    // 2) グローバルの IDBDatabase 変数（db / database）から読み取り専用取得
+    var dbVar = __sgGetVarByName("db") || __sgGetVarByName("database");
+    if (dbVar && dbVar.objectStoreNames && typeof dbVar.objectStoreNames.contains === "function" && dbVar.objectStoreNames.contains("products")) {
+      var directRows = await new Promise(function (resolve) {
+        var done = false;
+        var timer = setTimeout(function () { if (!done) { done = true; resolve([]); } }, 1500);
+        try {
+          var tx = dbVar.transaction("products", "readonly");
+          var req = tx.objectStore("products").getAll();
+          req.onsuccess = function () {
+            if (!done) { done = true; clearTimeout(timer); resolve(Array.isArray(req.result) ? req.result : []); }
+          };
+          req.onerror = function () {
+            if (!done) { done = true; clearTimeout(timer); resolve([]); }
+          };
+        } catch (e) {
+          if (!done) { done = true; clearTimeout(timer); resolve([]); }
+        }
+      });
+      if (directRows.length > 0) return { rows: directRows, source: "IDB直読" };
+    }
+
+    // 3) 最終フォールバック: indexedDB.databases() から readonly 取得（ストア作成・変更は行わない）
+    if (window.indexedDB && typeof window.indexedDB.databases === "function") {
+      try {
+        var dbInfos = await new Promise(function (resolve) {
+          var done = false;
+          var timer = setTimeout(function () { if (!done) { done = true; resolve([]); } }, 1500);
+          window.indexedDB.databases().then(function (list) {
+            if (!done) { done = true; clearTimeout(timer); resolve(Array.isArray(list) ? list : []); }
+          }).catch(function () {
+            if (!done) { done = true; clearTimeout(timer); resolve([]); }
+          });
+        });
+        for (var i = 0; i < dbInfos.length; i++) {
+          var info = dbInfos[i];
+          if (!info || !info.name) continue;
+          var foundRows = await new Promise(function (resolve) {
+            var done = false;
+            var timer = setTimeout(function () { if (!done) { done = true; resolve([]); } }, 1500);
+            try {
+              var req = info.version ? window.indexedDB.open(info.name, info.version) : window.indexedDB.open(info.name);
+              req.onupgradeneeded = function (ev) {
+                try { ev.target.transaction.abort(); } catch (e) {}
+              };
+              req.onerror = function () {
+                if (!done) { done = true; clearTimeout(timer); resolve([]); }
+              };
+              req.onblocked = function () {
+                if (!done) { done = true; clearTimeout(timer); resolve([]); }
+              };
+              req.onsuccess = function () {
+                var d = req.result;
+                try {
+                  if (!d.objectStoreNames || !d.objectStoreNames.contains("products")) {
+                    d.close();
+                    if (!done) { done = true; clearTimeout(timer); resolve([]); }
+                    return;
+                  }
+                  var tx = d.transaction("products", "readonly");
+                  var gReq = tx.objectStore("products").getAll();
+                  gReq.onsuccess = function () {
+                    var res = Array.isArray(gReq.result) ? gReq.result : [];
+                    try { d.close(); } catch (e) {}
+                    if (!done) { done = true; clearTimeout(timer); resolve(res); }
+                  };
+                  gReq.onerror = function () {
+                    try { d.close(); } catch (e) {}
+                    if (!done) { done = true; clearTimeout(timer); resolve([]); }
+                  };
+                } catch (e) {
+                  try { d.close(); } catch (e2) {}
+                  if (!done) { done = true; clearTimeout(timer); resolve([]); }
+                }
+              };
+            } catch (e) {
+              if (!done) { done = true; clearTimeout(timer); resolve([]); }
+            }
+          });
+          if (foundRows.length > 0) {
+            return { rows: foundRows, source: "IDB:" + info.name };
+          }
+        }
       } catch (e) {}
     }
-    return [];
+
+    return { rows: [], source: "" };
   }
 
-  function __sgMatchProduct(list, parsed) {
+  async function __sgLoadProductSources() {
+    window.__sgSyncImageAliases();
+    var dbInfo = await __sgReadDbProducts();
+    var memArrays = __sgGetProductArrays();
+    var memList = [];
+    for (var m = 0; m < memArrays.length; m++) {
+      if (memArrays[m].length > 0) { memList = memArrays[m]; break; }
+    }
+    var seedList = __sgGetSeedArray();
+
+    // IndexedDB を最優先にしつつ、未登録のメモリ項目・より新しい updatedAt を持つメモリ項目を統合
+    var master = [];
+    var idxById = Object.create(null);
+
+    dbInfo.rows.forEach(function (p) {
+      if (!p) return;
+      var entry = { p: p, source: dbInfo.source, isLive: true };
+      var key = p.id != null ? String(p.id) : "";
+      if (key) idxById[key] = master.length;
+      master.push(entry);
+    });
+
+    memList.forEach(function (p) {
+      if (!p) return;
+      var key = p.id != null ? String(p.id) : "";
+      if (key && idxById[key] !== undefined) {
+        var existing = master[idxById[key]];
+        if (__sgParseTime(p.updatedAt) > __sgParseTime(existing.p.updatedAt)) {
+          master[idxById[key]] = { p: p, source: "メモリ(最新)", isLive: true };
+        }
+        return;
+      }
+      var entry = { p: p, source: "メモリ", isLive: true };
+      if (key) idxById[key] = master.length;
+      master.push(entry);
+    });
+
+    return { master: master, seedList: seedList };
+  }
+
+  function __sgCollectIds(p) {
+    if (!p) return [];
+    return [p.id, p.code, p.oldId, p.legacyId, p.oldCode]
+      .filter(function (v) { return v !== undefined && v !== null && String(v).trim() !== ""; })
+      .map(function (v) { return String(v).trim(); });
+  }
+
+  // DOMクリック / 既存カート追加関数を呼ぶ前にメモリ配列側へ最新在庫を反映
+  function __sgSyncProductToMemory(target, extraIds) {
+    if (!target) return;
+    var matchIds = __sgCollectIds(target).concat(extraIds || []);
+    var matchSet = Object.create(null);
+    matchIds.forEach(function (id) { matchSet[String(id)] = true; });
+    var latestStock = __sgReadStock(target);
+
+    var arrays = __sgGetProductArrays();
+    arrays.forEach(function (arr) {
+      for (var i = 0; i < arr.length; i++) {
+        var item = arr[i];
+        if (!item) continue;
+        var itemIds = __sgCollectIds(item);
+        var hit = false;
+        for (var j = 0; j < itemIds.length; j++) {
+          if (matchSet[itemIds[j]]) { hit = true; break; }
+        }
+        if (hit) {
+          if (latestStock !== null) item.stock = latestStock;
+          if (target.reserved !== undefined) item.reserved = target.reserved;
+          if (target.price !== undefined) item.price = target.price;
+          if (target.name) item.name = target.name;
+          if (target.updatedAt) item.updatedAt = target.updatedAt;
+        }
+      }
+    });
+  }
+
+  function __sgScoreMatch(p, parsed) {
+    if (!p) return 0;
     var key = parsed.codeParam || parsed.raw;
     var keyLow = key.toLowerCase();
     var keyNorm = __sgNormalizeCode(key);
+    var fields = [p.code, p.id, p.oldId, p.legacyId, p.oldCode];
 
-    // 1) 完全一致（code / id / oldId / legacyId / oldCode / boothUrl）
-    for (var i = 0; i < list.length; i++) {
-      var p = list[i];
-      if (!p) continue;
-      var exactFields = [p.code, p.id, p.oldId, p.legacyId, p.oldCode];
-      for (var j = 0; j < exactFields.length; j++) {
-        if (exactFields[j] != null && String(exactFields[j]).trim() === key) return p;
-      }
-      if (parsed.isUrl && p.boothUrl && String(p.boothUrl).trim() === parsed.raw) return p;
+    // 1) 完全一致 / URL完全一致
+    for (var j = 0; j < fields.length; j++) {
+      if (fields[j] != null && String(fields[j]).trim() === key) return 1;
     }
+    if (parsed.isUrl && p.boothUrl && String(p.boothUrl).trim() === parsed.raw) return 1;
 
-    // 2) 大文字小文字を無視した一致
-    for (var i2 = 0; i2 < list.length; i2++) {
-      var p2 = list[i2];
-      if (!p2) continue;
-      var ciFields = [p2.code, p2.id, p2.oldId, p2.legacyId, p2.oldCode];
-      for (var j2 = 0; j2 < ciFields.length; j2++) {
-        if (ciFields[j2] != null && String(ciFields[j2]).trim().toLowerCase() === keyLow) return p2;
-      }
+    // 2) 大文字小文字無視一致
+    for (var j2 = 0; j2 < fields.length; j2++) {
+      if (fields[j2] != null && String(fields[j2]).trim().toLowerCase() === keyLow) return 2;
     }
 
     // 3) 区切り記号（_ や -）を無視した一致（例: V_2 <-> V2）
     if (keyNorm) {
-      for (var i3 = 0; i3 < list.length; i3++) {
-        var p3 = list[i3];
-        if (!p3) continue;
-        var nFields = [p3.code, p3.id, p3.oldId, p3.legacyId, p3.oldCode];
-        for (var j3 = 0; j3 < nFields.length; j3++) {
-          if (nFields[j3] != null && __sgNormalizeCode(nFields[j3]) === keyNorm) return p3;
-        }
+      for (var j3 = 0; j3 < fields.length; j3++) {
+        if (fields[j3] != null && __sgNormalizeCode(fields[j3]) === keyNorm) return 3;
       }
     }
 
     // 4) BOOTH URL のアイテムID部分一致 / 商品名完全一致
-    for (var i4 = 0; i4 < list.length; i4++) {
-      var p4 = list[i4];
-      if (!p4) continue;
-      if (parsed.isUrl && p4.boothUrl) {
-        var m1 = String(parsed.raw).match(/items\/(\d+)/);
-        var m2 = String(p4.boothUrl).match(/items\/(\d+)/);
-        if (m1 && m2 && m1[1] === m2[1]) return p4;
-      }
-      if (p4.name && String(p4.name).trim() === parsed.raw) return p4;
+    if (parsed.isUrl && p.boothUrl) {
+      var m1 = String(parsed.raw).match(/items\/(\d+)/);
+      var m2 = String(p.boothUrl).match(/items\/(\d+)/);
+      if (m1 && m2 && m1[1] === m2[1]) return 4;
     }
+    if (p.name && String(p.name).trim() === parsed.raw) return 4;
+    return 0;
+  }
+
+  function __sgIsSameProductLoose(a, b) {
+    if (!a || !b) return false;
+    var aIds = __sgCollectIds(a);
+    var bIds = __sgCollectIds(b);
+    for (var i = 0; i < aIds.length; i++) {
+      if (bIds.indexOf(aIds[i]) !== -1) return true;
+    }
+    var aName = String(a.name || "").trim();
+    var bName = String(b.name || "").trim();
+    if (aName && bName && aName === bName) {
+      var aPrice = __sgParseNum(a.price);
+      var bPrice = __sgParseNum(b.price);
+      if (aPrice === null || bPrice === null || aPrice === bPrice) return true;
+    }
+    return false;
+  }
+
+  // 全候補を集めて「実データ・在庫あり・強一致・最新updatedAt」を最優先で採用
+  async function __sgMatchProductBest(sources, parsed) {
+    var master = sources.master || [];
+    var seedList = sources.seedList || [];
+    var cands = [];
+    var candIdx = Object.create(null);
+
+    function pushCand(entry, score, extraIds) {
+      var key = (entry.p && entry.p.id != null) ? String(entry.p.id) : ("__idx_" + cands.length);
+      if (candIdx[key] !== undefined) {
+        var cur = cands[candIdx[key]];
+        if (score < cur.score) cur.score = score;
+        if (extraIds) {
+          extraIds.forEach(function (eid) {
+            if (cur.extraIds.indexOf(eid) === -1) cur.extraIds.push(eid);
+          });
+        }
+        return;
+      }
+      candIdx[key] = cands.length;
+      cands.push({
+        entry: { p: entry.p, source: entry.source, isLive: entry.isLive },
+        score: score,
+        extraIds: extraIds ? extraIds.slice() : []
+      });
+    }
+
+    // 1) 実データ（IndexedDB / メモリ）から直接一致する候補を全収集
+    for (var i = 0; i < master.length; i++) {
+      var sc = __sgScoreMatch(master[i].p, parsed);
+      if (sc > 0) pushCand(master[i], sc, __sgCollectIds(master[i].p));
+    }
+
+    // 2) SEED_PRODUCTS 経由のクロス逆引き（QRは新ID V2 だが、IndexedDBには旧ID g_2 で保存されているケースを救済）
+    var seedMatches = [];
+    for (var s = 0; s < seedList.length; s++) {
+      var ssc = __sgScoreMatch(seedList[s], parsed);
+      if (ssc > 0) seedMatches.push({ p: seedList[s], score: ssc });
+    }
+    for (var sm = 0; sm < seedMatches.length; sm++) {
+      var sp = seedMatches[sm].p;
+      var sIds = __sgCollectIds(sp);
+      for (var mi = 0; mi < master.length; mi++) {
+        if (__sgIsSameProductLoose(sp, master[mi].p)) {
+          pushCand(master[mi], Math.max(2, seedMatches[sm].score), sIds);
+        }
+      }
+    }
+
+    // 3) 既にヒットした実データと同名・同価格の別IDレコード（旧ID/新IDの二重登録）も候補に追加
+    var baseSnap = cands.slice();
+    for (var bi = 0; bi < baseSnap.length; bi++) {
+      var bp = baseSnap[bi].entry.p;
+      var bIds = baseSnap[bi].extraIds;
+      for (var mj = 0; mj < master.length; mj++) {
+        if (__sgIsSameProductLoose(bp, master[mj].p)) {
+          pushCand(master[mj], 4, bIds);
+        }
+      }
+    }
+
+    // 4) 候補があれば getOneFromStore("products", id) で最新レコードを再確認してから最適候補を選択
+    if (cands.length > 0) {
+      var getOneFn = __sgGetFnByName("getOneFromStore");
+      if (getOneFn) {
+        var checkLimit = Math.min(cands.length, 6);
+        for (var ci = 0; ci < checkLimit; ci++) {
+          var cid = cands[ci].entry.p && cands[ci].entry.p.id;
+          if (!cid) continue;
+          try {
+            var latestOne = await getOneFn("products", cid);
+            if (latestOne && typeof latestOne === "object") {
+              cands[ci].entry.p = latestOne;
+              cands[ci].entry.source = "IndexedDB(最新)";
+              cands[ci].entry.isLive = true;
+            }
+          } catch (e) {}
+        }
+      }
+
+      cands.sort(function (a, b) {
+        var sa = __sgReadStock(a.entry.p);
+        var sb = __sgReadStock(b.entry.p);
+        var aAvail = (sa === null || sa > 0) ? 1 : 0;
+        var bAvail = (sb === null || sb > 0) ? 1 : 0;
+        if (aAvail !== bAvail) return bAvail - aAvail;
+        if (a.score !== b.score) return a.score - b.score;
+        var aHasNum = (sa !== null && sa > 0) ? 1 : 0;
+        var bHasNum = (sb !== null && sb > 0) ? 1 : 0;
+        if (aHasNum !== bHasNum) return bHasNum - aHasNum;
+        return __sgParseTime(b.entry.p.updatedAt) - __sgParseTime(a.entry.p.updatedAt);
+      });
+
+      var best = cands[0];
+      return {
+        p: best.entry.p,
+        source: best.entry.source,
+        isLive: best.entry.isLive,
+        score: best.score,
+        extraIds: best.extraIds
+      };
+    }
+
+    // 5) 実データ未登録で SEED_PRODUCTS のみ一致した場合
+    if (seedMatches.length > 0) {
+      seedMatches.sort(function (a, b) { return a.score - b.score; });
+      return {
+        p: seedMatches[0].p,
+        source: "SEED初期値",
+        isLive: false,
+        score: seedMatches[0].score,
+        extraIds: __sgCollectIds(seedMatches[0].p)
+      };
+    }
+
     return null;
   }
 
@@ -1577,7 +1907,7 @@ var sizeMm = 10;
     return String(v || "").replace(/["\\]/g, "");
   }
 
-  function __sgFindRegisterDomButton(target) {
+  function __sgFindRegisterDomButton(target, extraIds) {
     function isSafeRegisterEl(el) {
       if (!el) return false;
       if (el.closest("#inventory-view, #view-inventory, #tab-inventory, [id*='inventory' i], [id*='modal' i], [id*='Modal'], .modal, .modal-content")) {
@@ -1589,7 +1919,10 @@ var sizeMm = 10;
       return true;
     }
 
-    var ids = [target.id, target.code, target.oldId, target.legacyId].filter(Boolean);
+    var ids = [];
+    __sgCollectIds(target).concat(extraIds || []).forEach(function (v) {
+      if (v && ids.indexOf(v) === -1) ids.push(v);
+    });
     var attrs = ["data-product-id", "data-id", "data-code", "data-sku", "data-item-id"];
 
     for (var i = 0; i < ids.length; i++) {
@@ -1662,6 +1995,37 @@ var sizeMm = 10;
     return fn(target);
   }
 
+  async function __sgSaveProductToDb(target) {
+    try {
+      if (target) target.updatedAt = new Date().toISOString();
+      var saveCandidates = [];
+      // フォーム保存用の引数なし saveProduct() は誤爆防止のため除外
+      if (SG_CFG.saveFn && !/^saveProduct$/i.test(SG_CFG.saveFn)) saveCandidates.push(SG_CFG.saveFn);
+      ["putToStore", "saveToStore", "putOne", "updateProductInStore"].forEach(function (n) {
+        if (saveCandidates.indexOf(n) === -1) saveCandidates.push(n);
+      });
+      for (var i = 0; i < saveCandidates.length; i++) {
+        var saveFn = __sgGetFnByName(saveCandidates[i]);
+        if (!saveFn) continue;
+        try { await saveFn("products", target); return true; } catch (e) {
+          try { await saveFn(target); return true; } catch (e2) {}
+        }
+      }
+      var dbVar = __sgGetVarByName("db") || __sgGetVarByName("database");
+      if (dbVar && dbVar.objectStoreNames && typeof dbVar.objectStoreNames.contains === "function" && dbVar.objectStoreNames.contains("products")) {
+        return await new Promise(function (resolve) {
+          try {
+            var tx = dbVar.transaction("products", "readwrite");
+            var req = tx.objectStore("products").put(target);
+            req.onsuccess = function () { resolve(true); };
+            req.onerror = function () { resolve(false); };
+          } catch (e3) { resolve(false); }
+        });
+      }
+    } catch (e) {}
+    return false;
+  }
+
   async function __sgHandleScannedCodeImpl(raw) {
     if (window.__sgQrInFlight) return;
     window.__sgQrInFlight = true;
@@ -1678,25 +2042,31 @@ var sizeMm = 10;
         return;
       }
 
-      var list = await __sgLoadProducts();
-      var target = __sgMatchProduct(list, parsed);
-      if (!target) {
+      var sources = await __sgLoadProductSources();
+      var match = await __sgMatchProductBest(sources, parsed);
+      if (!match || !match.p) {
         __sgSetStatus("未登録コード: " + (parsed.codeParam || parsed.raw));
         return;
       }
 
+      var target = match.p;
+      var sourceLabel = match.source || "不明";
       var cartRef = __sgGetCartArray();
       var beforeQty = __sgCountCartQty(cartRef);
-      var beforeStock = Number(target.stock != null ? target.stock : 0);
+      var beforeStock = __sgReadStock(target);
       var added = false;
       var method = "";
       var outOfStock = false;
 
-      if (target.stock !== undefined && target.stock !== null && !isNaN(beforeStock) && beforeStock <= 0) {
+      if (beforeStock !== null && beforeStock <= 0) {
         outOfStock = true;
-        __sgSetStatus("在庫切れ: " + (target.name || target.id) + "（在庫 0）");
+        var seedNote = !match.isLive ? " ／ 初期データ参照中（在庫タブの保存データとID不一致の可能性）" : "";
+        __sgSetStatus("在庫切れ: " + (target.name || target.id) + "（在庫 " + beforeStock + " / ID: " + target.id + " / 取得元: " + sourceLabel + seedNote + "）");
         return;
       }
+
+      // 既存関数・DOMボタン側が古いメモリ配列を見て在庫切れと誤判定しないよう事前同期
+      __sgSyncProductToMemory(target, match.extraIds);
 
       var preferredFns = [];
       if (SG_CFG.cartFn) preferredFns.push(SG_CFG.cartFn);
@@ -1718,14 +2088,18 @@ var sizeMm = 10;
       }
 
       if (!added) {
-        var btn = __sgFindRegisterDomButton(target);
+        var btn = __sgFindRegisterDomButton(target, match.extraIds);
         if (btn && typeof btn.click === "function") {
           btn.click();
-          await new Promise(function (r) { setTimeout(r, 60); });
-          var afterQty2 = __sgCountCartQty(__sgGetCartArray());
-          if (cartRef === null || afterQty2 > beforeQty || Number(target.stock) < beforeStock) {
-            added = true;
-            method = "DOM";
+          for (var w = 0; w < 6; w++) {
+            await new Promise(function (r) { setTimeout(r, 50); });
+            var afterQty2 = __sgCountCartQty(__sgGetCartArray());
+            var afterStock2 = __sgReadStock(target);
+            if (cartRef === null || afterQty2 > beforeQty || (beforeStock !== null && afterStock2 !== null && afterStock2 < beforeStock)) {
+              added = true;
+              method = "DOM";
+              break;
+            }
           }
         }
       }
@@ -1778,14 +2152,10 @@ var sizeMm = 10;
             quantity: 1
           });
         }
-        if (target.stock !== undefined && target.stock !== null && !isNaN(beforeStock)) {
+        if (beforeStock !== null) {
           target.stock = Math.max(0, beforeStock - 1);
-          var saveFn = __sgGetFnByName(SG_CFG.saveFn) || __sgGetFnByName("putToStore") || __sgGetFnByName("saveToStore");
-          if (saveFn) {
-            try { await saveFn("products", target); } catch (e) {
-              try { await saveFn(target); } catch (e2) {}
-            }
-          }
+          await __sgSaveProductToDb(target);
+          __sgSyncProductToMemory(target, match.extraIds);
         }
         added = true;
         method = "cart";
@@ -1809,10 +2179,12 @@ var sizeMm = 10;
 
         __sgPlaySound();
 
+        var dispStock = (method === "cart" && beforeStock !== null) ? Math.max(0, beforeStock - 1) : beforeStock;
+        var stockText = dispStock !== null ? ("在庫 " + dispStock + " / ") : "";
         var secLabel = (cooldownMs / 1000).toFixed(cooldownMs % 1000 === 0 ? 0 : 1);
-        __sgSetStatus("カート追加済(" + method + "): " + (target.name || target.id) + "（" + secLabel + "秒後に再スキャン可）");
+        __sgSetStatus("カート追加済(" + method + "): " + (target.name || target.id) + "（" + stockText + secLabel + "秒後に再スキャン可）");
       } else if (!outOfStock) {
-        __sgSetStatus("商品発見(カート関数未検出): " + (target.name || target.id) + " — アップデーターでカート関数を指定してください");
+        __sgSetStatus("商品発見(カート関数未検出): " + (target.name || target.id) + "（在庫 " + (beforeStock !== null ? beforeStock : "未設定") + " / ID: " + target.id + "）");
       }
     } catch (err) {
       console.error("[Safugaru handleScannedCode]", err);
