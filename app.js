@@ -551,6 +551,38 @@ async function completeSale() {
 let nativeBarcodeDetector = null;
 let qrEngine = "none";
 
+async function handleScannedCode(raw) {
+  const status = document.getElementById("qr-status-text");
+  const val = String(raw || "").trim();
+  if (!val) return;
+  try {
+    // 既存の商品データ配列・IndexedDBのどちらからでも検索できるようにする
+    let list = [];
+    if (typeof products !== "undefined" && Array.isArray(products)) {
+      list = products;
+    } else if (typeof allProducts !== "undefined" && Array.isArray(allProducts)) {
+      list = allProducts;
+    } else if (typeof getAllFromStore === "function") {
+      list = await getAllFromStore("products");
+    }
+    const target = list.find(p =>
+      p && (String(p.id || "") === val || String(p.code || "") === val || (p.boothUrl && String(p.boothUrl).includes(val)))
+    );
+    if (!target) {
+      if (status) status.textContent = `未登録コード: ${val}`;
+      return;
+    }
+    if (typeof addToCart === "function") {
+      addToCart(target.id);
+      if (status) status.textContent = `カートに追加: ${target.name || target.code || target.id}`;
+    } else {
+      if (status) status.textContent = `商品発見: ${target.name || target.code || target.id}`;
+    }
+  } catch (err) {
+    if (status) status.textContent = `照合エラー: ${err && err.message ? err.message : err}`;
+  }
+}
+
 async function detectQrEngine() {
   if ("BarcodeDetector" in window) {
     try {
