@@ -873,3 +873,23 @@ input:focus, select:focus, textarea:focus {
 .toast.show {
   opacity: 1;
 }
+
+
+/* [Updater] Modal touch & z-index fix */
+.modal {
+  z-index: 9999 !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.modal-content {
+  position: relative;
+  z-index: 10000;
+  overscroll-behavior: contain;
+  padding-bottom: 28px;
+}
+.modal-buttons,
+.modal-buttons button {
+  position: relative;
+  z-index: 10001;
+  touch-action: manipulation;
+}
