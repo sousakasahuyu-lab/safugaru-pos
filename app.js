@@ -1358,8 +1358,8 @@ var sizeMm = 10;
 
 /* === SAFUGARU_QR_PATCH_START === */
 (function () {
-  var SG_CFG = {"cartFn":"addToRegisterCart","soundFn":"playBeep","renderFn":"updateStickyCartBar","saveFn":"saveProduct","cooldownMs":3000,"appVersion":"v3.10","buildStamp":"2026/12/22 10:14","enableAdditiveDeposit":true,"enableOosSound":true,"enableVersionBadge":true,"enableGuestMode":true,"enableCashCounter":true,"enableUndoSale":true,"enableInventoryTools":true,"enableEventBoard":true,"charaLookup":[{"k":"ヌメゲコライフゲコワンコ","n":48},{"k":"ヌメゲコライフヌメネコ","n":48},{"k":"シャーデンフォルモント","n":60},{"k":"アルクHグレイシャー","n":27},{"k":"ダルクHグレイシャー","n":27},{"k":"MARTHGCHAN","n":41},{"k":"マルスサムスクイード","n":41},{"k":"鍛治之熊ゴロッペ","n":9},{"k":"オオナミガロウ","n":8},{"k":"オオナミガロー","n":8},{"k":"ウタカタカオル","n":19},{"k":"ツクイランテン","n":32},{"k":"宮鐘セフィリオ","n":39},{"k":"サムスクイード","n":41},{"k":"ヌメゲコライフ","n":48},{"k":"狐焜宮ミッチー","n":63},{"k":"虎来楽ガルフ","n":2},{"k":"若葉ヒョウガ","n":7},{"k":"忠犬ワチャ公","n":22},{"k":"タカシマソラ","n":31},{"k":"ツクイランテ","n":32},{"k":"MARTHG","n":41},{"k":"兎奈フミヅキ","n":45},{"k":"十六夜レゴシ","n":54},{"k":"風悠流リース","n":55},{"k":"弓影フレディ","n":57},{"k":"虎鮫シャトラ","n":66},{"k":"獅子狼ナギサ","n":68},{"k":"蒼逆サフユ","n":1},{"k":"虎闇ガルフ","n":2},{"k":"翠浜リプル","n":3},{"k":"栞屋センタ","n":4},{"k":"日葵トキト","n":5},{"k":"音月タマキ","n":10},{"k":"猪頭屯福禄","n":11},{"k":"猪頭壱福禄","n":11},{"k":"影宮サイカ","n":16},{"k":"枝水アルム","n":17},{"k":"一ノ瀬カイ","n":23},{"k":"一之瀬カイ","n":23},{"k":"白波ライト","n":25},{"k":"川鰐グラム","n":29},{"k":"加賀見メイ","n":30},{"k":"加賀美メイ","n":30},{"k":"津久井爛天","n":32},{"k":"氷輝ヒロム","n":33},{"k":"赤尾ヒロキ","n":34},{"k":"究魔之ルウ","n":35},{"k":"天領イクト","n":36},{"k":"天宮リョウ","n":38},{"k":"セフィリオ","n":39},{"k":"雷音ガルル","n":40},{"k":"MARTH","n":41},{"k":"ヤキイモン","n":42},{"k":"狗狼カケル","n":46},{"k":"ゲコワンコ","n":48},{"k":"花狼ガブル","n":56},{"k":"吾真神ヨシ","n":59},{"k":"シャーデン","n":60},{"k":"赤井セイジ","n":61},{"k":"熊田ロック","n":62},{"k":"蒼月ロウヤ","n":64},{"k":"来幸純胤","n":6},{"k":"来幸純嵐","n":6},{"k":"ヒョウガ","n":7},{"k":"大浪牙狼","n":8},{"k":"大波牙狼","n":8},{"k":"オオナミ","n":8},{"k":"ゴロッペ","n":9},{"k":"猪頭福禄","n":11},{"k":"紅林夜一","n":12},{"k":"犬飼犬也","n":13},{"k":"星音ユウ","n":14},{"k":"シロベア","n":15},{"k":"バケネコ","n":18},{"k":"犬巻ソラ","n":20},{"k":"黒井獅音","n":21},{"k":"ワチャ公","n":22},{"k":"月元拓狼","n":24},{"k":"白黒悠遊","n":26},{"k":"高島ソラ","n":31},{"k":"ランテン","n":32},{"k":"銀琥ウル","n":37},{"k":"マルジイ","n":41},{"k":"マルジー","n":41},{"k":"水面音春","n":43},{"k":"黒鋼ハク","n":44},{"k":"フミヅキ","n":45},{"k":"ヌメネコ","n":48},{"k":"ヌメゲコ","n":48},{"k":"天魅狼牙","n":50},{"k":"夜空侑輝","n":51},{"k":"小憩ノア","n":52},{"k":"月詠ハロ","n":53},{"k":"フレディ","n":57},{"k":"コナロウ","n":58},{"k":"ミッチー","n":63},{"k":"咲山ナギ","n":65},{"k":"シャトラ","n":66},{"k":"熊上蒼暉","n":67},{"k":"化ケ猫","n":18},{"k":"葉月蓮","n":28},{"k":"天宮涼","n":38},{"k":"マル爺","n":41},{"k":"アレス","n":47},{"k":"コナ狼","n":58}]};
-  window.__SG_APP_VERSION__ = SG_CFG.appVersion || "v3.9";
+  var SG_CFG = {"cartFn":"addToRegisterCart","soundFn":"playBeep","renderFn":"updateStickyCartBar","saveFn":"saveProduct","cooldownMs":3000,"appVersion":"v3.11","buildStamp":"2026/12/22 12:25","enableCategoryBorder":true,"enableAdditiveDeposit":true,"enableOosSound":true,"enableVersionBadge":true,"enableCashCounter":true,"enableUndoSale":true,"enableInventoryTools":true,"enableEventBoard":true,"charaLookup":[{"k":"ヌメゲコライフゲコワンコ","n":48},{"k":"ヌメゲコライフヌメネコ","n":48},{"k":"シャーデンフォルモント","n":60},{"k":"アルクHグレイシャー","n":27},{"k":"ダルクHグレイシャー","n":27},{"k":"MARTHGCHAN","n":41},{"k":"マルスサムスクイード","n":41},{"k":"鍛治之熊ゴロッペ","n":9},{"k":"オオナミガロウ","n":8},{"k":"オオナミガロー","n":8},{"k":"ウタカタカオル","n":19},{"k":"ツクイランテン","n":32},{"k":"宮鐘セフィリオ","n":39},{"k":"サムスクイード","n":41},{"k":"ヌメゲコライフ","n":48},{"k":"狐焜宮ミッチー","n":63},{"k":"虎来楽ガルフ","n":2},{"k":"若葉ヒョウガ","n":7},{"k":"忠犬ワチャ公","n":22},{"k":"タカシマソラ","n":31},{"k":"ツクイランテ","n":32},{"k":"MARTHG","n":41},{"k":"兎奈フミヅキ","n":45},{"k":"十六夜レゴシ","n":54},{"k":"風悠流リース","n":55},{"k":"弓影フレディ","n":57},{"k":"虎鮫シャトラ","n":66},{"k":"獅子狼ナギサ","n":68},{"k":"蒼逆サフユ","n":1},{"k":"虎闇ガルフ","n":2},{"k":"翠浜リプル","n":3},{"k":"栞屋センタ","n":4},{"k":"日葵トキト","n":5},{"k":"音月タマキ","n":10},{"k":"猪頭屯福禄","n":11},{"k":"猪頭壱福禄","n":11},{"k":"影宮サイカ","n":16},{"k":"枝水アルム","n":17},{"k":"一ノ瀬カイ","n":23},{"k":"一之瀬カイ","n":23},{"k":"白波ライト","n":25},{"k":"川鰐グラム","n":29},{"k":"加賀見メイ","n":30},{"k":"加賀美メイ","n":30},{"k":"津久井爛天","n":32},{"k":"氷輝ヒロム","n":33},{"k":"赤尾ヒロキ","n":34},{"k":"究魔之ルウ","n":35},{"k":"天領イクト","n":36},{"k":"天宮リョウ","n":38},{"k":"セフィリオ","n":39},{"k":"雷音ガルル","n":40},{"k":"MARTH","n":41},{"k":"ヤキイモン","n":42},{"k":"狗狼カケル","n":46},{"k":"ゲコワンコ","n":48},{"k":"花狼ガブル","n":56},{"k":"吾真神ヨシ","n":59},{"k":"シャーデン","n":60},{"k":"赤井セイジ","n":61},{"k":"熊田ロック","n":62},{"k":"蒼月ロウヤ","n":64},{"k":"来幸純胤","n":6},{"k":"来幸純嵐","n":6},{"k":"ヒョウガ","n":7},{"k":"大浪牙狼","n":8},{"k":"大波牙狼","n":8},{"k":"オオナミ","n":8},{"k":"ゴロッペ","n":9},{"k":"猪頭福禄","n":11},{"k":"紅林夜一","n":12},{"k":"犬飼犬也","n":13},{"k":"星音ユウ","n":14},{"k":"シロベア","n":15},{"k":"バケネコ","n":18},{"k":"犬巻ソラ","n":20},{"k":"黒井獅音","n":21},{"k":"ワチャ公","n":22},{"k":"月元拓狼","n":24},{"k":"白黒悠遊","n":26},{"k":"高島ソラ","n":31},{"k":"ランテン","n":32},{"k":"銀琥ウル","n":37},{"k":"マルジイ","n":41},{"k":"マルジー","n":41},{"k":"水面音春","n":43},{"k":"黒鋼ハク","n":44},{"k":"フミヅキ","n":45},{"k":"ヌメネコ","n":48},{"k":"ヌメゲコ","n":48},{"k":"天魅狼牙","n":50},{"k":"夜空侑輝","n":51},{"k":"小憩ノア","n":52},{"k":"月詠ハロ","n":53},{"k":"フレディ","n":57},{"k":"コナロウ","n":58},{"k":"ミッチー","n":63},{"k":"咲山ナギ","n":65},{"k":"シャトラ","n":66},{"k":"熊上蒼暉","n":67},{"k":"化ケ猫","n":18},{"k":"葉月蓮","n":28},{"k":"天宮涼","n":38},{"k":"マル爺","n":41},{"k":"アレス","n":47},{"k":"コナ狼","n":58}]};
+  window.__SG_APP_VERSION__ = SG_CFG.appVersion || "v4.0";
   window.__SG_BUILD_STAMP__ = SG_CFG.buildStamp || "";
   var __SG_CASH_DENOMS = [10000, 5000, 1000, 500, 100, 50, 10, 5, 1];
   window.__sgSyncImageAliases = function () {
@@ -2086,8 +2086,8 @@ var sizeMm = 10;
     });
     fns.forEach(function (n) { var fn = __sgGetFnByName(n); if (fn) { try { fn(); } catch (e) {} } });
     setTimeout(function () {
-      try { if (typeof window.__sgApplyGuestFilter === "function") window.__sgApplyGuestFilter(); } catch (e) {}
       try { if (typeof window.__sgRefreshEventPill === "function") window.__sgRefreshEventPill(); } catch (e) {}
+      try { if (typeof window.__sgApplyCategoryBorders === "function") window.__sgApplyCategoryBorders(); } catch (e) {}
     }, 160);
   }
 
@@ -2142,12 +2142,12 @@ var sizeMm = 10;
   }
 
   /* ---- ストレージキー ---- */
-  var __SG_MEMBER_KEY = "sg_member_mode_v2";
   var __SG_STOCK_BACKUP_KEY = "sg_stock_backup_v1";
   var __SG_CASH_FLOAT_KEY = "sg_cash_float_v1";
   var __SG_UNDO_LOG_KEY = "sg_undo_log_v1";
   var __SG_EVENT_SESS_KEY = "sg_event_sessions_v1";
   var __SG_MERGED_SALES_KEY = "sg_merged_sales_v1";
+  var __SG_IMPORT_LOG_KEY = "sg_import_logs_v1";
 
   window.__sgMutating = false;
   function __sgWithDomGuard(fn) {
@@ -2160,14 +2160,13 @@ var sizeMm = 10;
     if (!el || el.nodeType !== 1) return false;
     if (el.id && /^sg-/.test(el.id)) return true;
     if (el.hasAttribute && (
-      el.hasAttribute("data-sg-guest-btn") ||
       el.hasAttribute("data-sg-undo-btn") ||
       el.hasAttribute("data-sg-ev-status-bar") ||
       el.hasAttribute("data-sg-deposit-clear") ||
       el.hasAttribute("data-sg-inv-toolbar") ||
       el.hasAttribute("data-sg-inv-stepper")
     )) return true;
-    if (el.closest && el.closest("#sg-ver-badge, #sg-event-pill, #sg-guest-banner, #sg-util-modal, #sg-export-modal, #sg-cash-modal, #sg-event-modal, #sg-undo-confirm-modal, #sg-mini-toast-wrap, [data-sg-inv-toolbar], [data-sg-inv-stepper], [data-sg-ev-status-bar]")) {
+    if (el.closest && el.closest("#sg-ver-badge, #sg-util-modal, #sg-export-modal, #sg-cash-modal, #sg-event-modal, #sg-undo-confirm-modal, #sg-mini-toast-wrap, [data-sg-inv-toolbar], [data-sg-inv-stepper], [data-sg-ev-status-bar]")) {
       return true;
     }
     return false;
@@ -2180,7 +2179,7 @@ var sizeMm = 10;
     else { var s = String(val); if (el.getAttribute(attr) !== s) el.setAttribute(attr, s); }
   }
 
-  /* ---- 別端末から取り込んだ売上レコードの管理 ---- */
+  /* ---- 別端末から取り込んだ売上レコード・取込ログの管理 ---- */
   function __sgLoadMergedSales() {
     try {
       var raw = localStorage.getItem(__SG_MERGED_SALES_KEY);
@@ -2192,220 +2191,58 @@ var sizeMm = 10;
   function __sgSaveMergedSales(arr) {
     try { localStorage.setItem(__SG_MERGED_SALES_KEY, JSON.stringify(arr)); } catch (e) {}
   }
-
-  /* ---- シンプル版「サフガル工房メンバー」モード ---- */
-  function __sgLoadGuestState() {
+  function __sgLoadImportLogs() {
     try {
-      var raw = localStorage.getItem(__SG_MEMBER_KEY);
-      if (raw) {
-        var obj = JSON.parse(raw);
-        if (obj && typeof obj === "object") {
-          return { active: Boolean(obj.active), snapshotIds: Array.isArray(obj.snapshotIds) ? obj.snapshotIds.map(String) : [], snapshotAt: obj.snapshotAt || "" };
-        }
-      }
-      var oldRaw = localStorage.getItem("sg_guest_mode_v1");
-      if (oldRaw) {
-        var oldObj = JSON.parse(oldRaw);
-        if (oldObj && Array.isArray(oldObj.snapshotIds) && oldObj.snapshotIds.length > 0) {
-          return { active: false, snapshotIds: oldObj.snapshotIds.map(String), snapshotAt: oldObj.snapshotAt || "" };
-        }
-      }
-    } catch (e) {}
-    return { active: false, snapshotIds: [], snapshotAt: "" };
+      var raw = localStorage.getItem(__SG_IMPORT_LOG_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
   }
-  function __sgSaveGuestState(st) { try { localStorage.setItem(__SG_MEMBER_KEY, JSON.stringify(st)); } catch (e) {} }
-  function __sgBuildSeedIdSet() {
-    var set = Object.create(null);
-    __sgGetSeedArray().forEach(function (p) { __sgCollectIds(p).forEach(function (id) { set[id] = true; }); });
-    return set;
-  }
-  function __sgBuildDefaultIdSet(guestState, seedIdSet) {
-    var set = Object.create(null);
-    var sSet = seedIdSet || __sgBuildSeedIdSet();
-    Object.keys(sSet).forEach(function (k) { set[k] = true; });
-    if (guestState && Array.isArray(guestState.snapshotIds)) {
-      guestState.snapshotIds.forEach(function (id) { var s = String(id || "").trim(); if (s) set[s] = true; });
-    }
-    return set;
-  }
-  function __sgIsProductHiddenByGuest(p, guestState, seedIdSet) {
-    if (!guestState || !guestState.active || !p) return false;
-    var defaultSet = __sgBuildDefaultIdSet(guestState, seedIdSet);
-    var ids = __sgCollectIds(p);
-    for (var i = 0; i < ids.length; i++) { if (defaultSet[ids[i]]) return true; }
-    return false;
-  }
-  function __sgIsDefaultCatalogProduct(p, guestState, seedIdSet) {
-    if (!p) return false;
-    var defaultSet = __sgBuildDefaultIdSet(guestState, seedIdSet);
-    var ids = __sgCollectIds(p);
-    for (var i = 0; i < ids.length; i++) { if (defaultSet[ids[i]]) return true; }
-    var nm = __sgNormMini(p.name || "");
-    if (nm && (nm.indexOf("シロベア") !== -1 || nm.indexOf("白ベア") !== -1)) return true;
-    return false;
-  }
-  async function __sgCaptureAllExistingIds() {
-    var src = await __sgLoadProductSources();
-    var set = Object.create(null), out = [];
-    function add(id) { var s = String(id || "").trim(); if (!s || set[s]) return; set[s] = true; out.push(s); }
-    src.master.forEach(function (entry) { __sgCollectIds(entry.p).forEach(add); });
-    src.seedList.forEach(function (p) { __sgCollectIds(p).forEach(add); });
-    return out;
-  }
-  async function __sgToggleGuestMode(forceState) {
-    var st = __sgLoadGuestState();
-    var nextActive = typeof forceState === "boolean" ? forceState : !st.active;
-    if (nextActive) {
-      if (st.snapshotIds.length === 0) { st.snapshotIds = await __sgCaptureAllExistingIds(); st.snapshotAt = new Date().toLocaleString("ja-JP"); }
-      st.active = true; __sgSaveGuestState(st);
-      __sgMiniToast("サフガル工房メンバーON：新規追加商品のみ表示します", "indigo");
-    } else {
-      st.active = false; __sgSaveGuestState(st);
-      __sgMiniToast("通常表示に戻しました（さふがる工房の商品を表示）", "info");
-    }
-    await window.__sgApplyGuestFilter();
-    __sgSyncGuestButtonsAndBanner();
-  }
-  async function __sgRefreshGuestSnapshot() {
-    var st = __sgLoadGuestState();
-    st.snapshotIds = await __sgCaptureAllExistingIds();
-    st.snapshotAt = new Date().toLocaleString("ja-JP");
-    st.active = true; __sgSaveGuestState(st);
-    await window.__sgApplyGuestFilter();
-    __sgSyncGuestButtonsAndBanner();
-    __sgMiniToast("今の全 " + st.snapshotIds.length + " IDを非表示基準に更新しました", "indigo");
+  function __sgSaveImportLogs(arr) {
+    try { localStorage.setItem(__SG_IMPORT_LOG_KEY, JSON.stringify(arr.slice(0, 20))); } catch (e) {}
   }
 
-  var __sgGuestApplying = false;
-  window.__sgApplyGuestFilter = async function () {
-    if (SG_CFG.enableGuestMode === false || __sgGuestApplying) return;
-    __sgGuestApplying = true;
+  /* ---- 種別カラー枠（レジ・在庫・商品一覧／残りわずか強調なし・売り切れ0個のみ赤表示） ---- */
+  var __sgCatBorderBusy = false;
+  window.__sgApplyCategoryBorders = async function () {
+    if (SG_CFG.enableCategoryBorder === false || __sgCatBorderBusy) return;
+    __sgCatBorderBusy = true;
     try {
-      var st = __sgLoadGuestState();
-      var roots = document.querySelectorAll("#register-view, #view-register, #tab-register, #pos-view, #inventory-view, #view-inventory, #tab-inventory, #products-view, #view-products, #tab-products, #admin-view, #view-admin, #catalog-view, #product-grid, #register-grid, #inventory-list, #products-list, #admin-list, #pos-grid, .register-grid, .product-grid, .inventory-list, .products-list, main");
-      var cardSelector = "[data-product-id], [data-id], [data-code], [data-sku], [data-item-id], .product-card, .item-card, .reg-item, .pos-item, .inventory-item, .inventory-row, .product-row, .admin-item, .admin-row, tr, li";
-      var seedSet = __sgBuildSeedIdSet();
-      var defaultSet = __sgBuildDefaultIdSet(st, seedSet);
       var src = await __sgLoadProductSources();
-      var hiddenIds = Object.create(null), visibleIds = Object.create(null), hiddenNames = Object.create(null), visibleNames = Object.create(null);
-      src.master.forEach(function (entry) {
+      var prodMapById = Object.create(null), prodByName = Object.create(null);
+      src.master.concat(src.seedList.map(function (sp) { return { p: sp }; })).forEach(function (entry) {
         var p = entry.p; if (!p) return;
-        var nm = String(p.name || "").trim(), ids = __sgCollectIds(p);
-        var isDefault = __sgIsDefaultCatalogProduct(p, st, seedSet);
-        var isHidden = st.active ? isDefault : !isDefault;
-        if (isHidden) { ids.forEach(function (id) { hiddenIds[id] = true; }); if (nm) hiddenNames[nm] = true; }
-        else { ids.forEach(function (id) { visibleIds[id] = true; }); if (nm) visibleNames[nm] = true; }
+        __sgCollectIds(p).forEach(function (id) { if (!prodMapById[id]) prodMapById[id] = p; });
+        var nm = String(p.name || "").trim(); if (nm && !prodByName[nm]) prodByName[nm] = p;
       });
-      src.seedList.forEach(function (p) {
-        if (!p) return;
-        var nm = String(p.name || "").trim();
-        if (st.active) {
-          __sgCollectIds(p).forEach(function (id) { if (!visibleIds[id]) hiddenIds[id] = true; });
-          if (nm && !visibleNames[nm]) hiddenNames[nm] = true;
-        } else {
-          __sgCollectIds(p).forEach(function (id) { visibleIds[id] = true; });
-          if (nm) visibleNames[nm] = true;
-        }
-      });
-      var hiddenNameList = Object.keys(hiddenNames).filter(function (nm) { return nm.length >= 2 && !visibleNames[nm]; }).sort(function (a, b) { return b.length - a.length; });
-      function isProtectedEl(el) {
-        if (!el || el === document.body || el === document.documentElement) return true;
-        var tag = el.tagName ? el.tagName.toUpperCase() : "";
-        if (tag === "MAIN" || tag === "SECTION" || tag === "HEADER" || tag === "NAV" || tag === "FORM" || tag === "TABLE" || tag === "TBODY" || tag === "THEAD") return true;
-        if (el.closest("#sg-util-modal, #sg-export-modal, #sg-cash-modal, #sg-event-modal, #sg-undo-confirm-modal, #sg-ver-badge, [data-sg-inv-toolbar], [data-sg-ev-status-bar], #cart, #cart-list, #cart-panel, .cart-panel, .cart-items, [id*='cart' i], [id*='modal' i], [id*='Modal'], .modal")) return true;
-        return false;
-      }
-      function hasMultipleCardsInside(el) {
-        return el.querySelectorAll("[data-product-id], [data-id], [data-code], .product-card, .item-card, .inventory-row, .product-row").length >= 2;
-      }
-      function getElIds(el) {
-        var out = [];
-        ["data-product-id", "data-id", "data-code", "data-sku", "data-item-id"].forEach(function (attr) { var v = el.getAttribute(attr); if (v) out.push(String(v).trim()); });
-        var oc = el.getAttribute("onclick") || "";
-        if (oc && /add|cart|edit|select|item|prod/i.test(oc)) { var ms = oc.match(/["']([^"']{1,40})["']/g); if (ms) ms.forEach(function (q) { out.push(q.slice(1, -1).trim()); }); }
-        return out;
-      }
+      var roots = document.querySelectorAll("#register-view, #view-register, #tab-register, #pos-view, #inventory-view, #view-inventory, #tab-inventory, #products-view, #view-products, #tab-products, #admin-view, #view-admin, #catalog-view, #product-grid, #register-grid, #inventory-list, #products-list, #admin-list, #pos-grid, .register-grid, .product-grid, .inventory-list, .products-list");
+      var cardSelector = "[data-product-id], [data-id], [data-code], [data-sku], [data-item-id], .product-card, .item-card, .reg-item, .pos-item, .inventory-item, .inventory-row, .product-row, .admin-item, .admin-row, tr";
       __sgWithDomGuard(function () {
-        var seenSet = [];
+        var seen = [];
         for (var r = 0; r < roots.length; r++) {
-          var nodes = roots[r].querySelectorAll(cardSelector);
-          for (var ni = 0; ni < nodes.length; ni++) {
-            var el = nodes[ni];
-            if (seenSet.indexOf(el) !== -1) continue;
-            seenSet.push(el);
-            if (isProtectedEl(el) || (el.tagName === "TR" && el.querySelector("th")) || hasMultipleCardsInside(el)) continue;
-            var matchedHidden = false, elIds = getElIds(el);
-            if (elIds.length > 0) {
-              var anyVisible = false, anyHidden = false;
-              for (var ei = 0; ei < elIds.length; ei++) {
-                if (visibleIds[elIds[ei]]) { anyVisible = true; break; }
-                if (hiddenIds[elIds[ei]]) anyHidden = true;
-              }
-              if (st.active) matchedHidden = !anyVisible && (anyHidden || Boolean(defaultSet[elIds[0]]));
-              else matchedHidden = !anyVisible && anyHidden;
-            } else {
-              var txt = (el.textContent || "").trim();
-              if (txt && txt.length <= 280) {
-                var normTxt = __sgNormMini(txt);
-                var isVisNamed = false, vKeys = Object.keys(visibleNames);
-                for (var vi = 0; vi < vKeys.length; vi++) { if (vKeys[vi] && txt.indexOf(vKeys[vi]) !== -1) { isVisNamed = true; break; } }
-                if (!isVisNamed) {
-                  for (var hi = 0; hi < hiddenNameList.length; hi++) { if (txt.indexOf(hiddenNameList[hi]) !== -1) { matchedHidden = true; break; } }
-                }
-                if (!matchedHidden && st.active && (normTxt.indexOf("シロベア") !== -1 || normTxt.indexOf("白ベア") !== -1)) {
-                  matchedHidden = true;
-                }
-              }
-            }
-            var cardToHide = el.closest(".product-card, .item-card, .reg-item, .pos-item, .inventory-item, .inventory-row, .product-row, .admin-item, .admin-row, tr, li") || el;
-            var targetEl = (!isProtectedEl(cardToHide) && !hasMultipleCardsInside(cardToHide)) ? cardToHide : el;
-            if (matchedHidden) {
-              __sgSetAttrIfDiff(targetEl, "data-sg-guest-hidden", "1");
-            } else if (st.active === false) {
-              __sgSetAttrIfDiff(targetEl, "data-sg-guest-hidden", null);
-            } else {
-              __sgSetAttrIfDiff(targetEl, "data-sg-guest-hidden", null);
-            }
+          var cards = roots[r].querySelectorAll(cardSelector);
+          for (var c = 0; c < cards.length; c++) {
+            var el = cards[c];
+            if (seen.indexOf(el) !== -1 || __sgIsOwnEl(el)) continue;
+            if (el.tagName === "TR" && el.querySelector("th")) continue;
+            if (el.closest("#cart, #cart-list, #cart-panel, .cart-panel, .cart-items, [id*='cart' i], [id*='modal' i], [id*='Modal'], .modal")) continue;
+            if (el.querySelectorAll(".product-card, .item-card, .inventory-row, .product-row").length >= 2) continue;
+            seen.push(el);
+            var prod = __sgMatchCardProduct(el, prodMapById, prodByName);
+            if (!prod) continue;
+            var meta = __sgParseProductSortMeta(prod, el.textContent || "");
+            var stk = __sgReadStock(prod);
+            __sgSetAttrIfDiff(el, "data-sg-cat-series", meta.series);
+            __sgSetAttrIfDiff(el, "data-sg-sold-out", (stk !== null && stk <= 0) ? "1" : null);
           }
         }
       });
-      __sgSyncGuestButtonsAndBanner();
-    } finally { __sgGuestApplying = false; }
+    } finally { __sgCatBorderBusy = false; }
   };
 
-  function __sgSyncGuestButtonsAndBanner() {
-    if (SG_CFG.enableGuestMode === false) return;
-    var st = __sgLoadGuestState();
-    __sgWithDomGuard(function () {
-      var btns = document.querySelectorAll("[data-sg-guest-btn='1']");
-      for (var i = 0; i < btns.length; i++) {
-        var b = btns[i];
-        __sgSetTextIfDiff(b, st.active ? "サフガル工房メンバー: ON" : "サフガル工房メンバー");
-        var bg = st.active ? "rgb(79, 70, 229)" : "rgb(255, 255, 255)";
-        var col = st.active ? "rgb(255, 255, 255)" : "rgb(51, 65, 85)";
-        var bd = st.active ? "rgb(67, 56, 202)" : "rgb(203, 213, 225)";
-        if (b.style.backgroundColor !== bg) b.style.backgroundColor = bg;
-        if (b.style.color !== col) b.style.color = col;
-        if (b.style.borderColor !== bd) b.style.borderColor = bd;
-      }
-      var modalBtn = document.getElementById("sg-util-guest-toggle");
-      var modalMeta = document.getElementById("sg-util-guest-meta");
-      if (modalBtn) {
-        __sgSetTextIfDiff(modalBtn, st.active ? "ON（タップでさふがる工房表示に戻す）" : "OFF（タップで新規追加商品のみ表示）");
-        modalBtn.style.background = st.active ? "#4f46e5" : "#e2e8f0";
-        modalBtn.style.color = st.active ? "#ffffff" : "#0f172a";
-      }
-      if (modalMeta) {
-        __sgSetTextIfDiff(modalMeta, st.active ? ("デフォルト商品（基準 " + st.snapshotIds.length + " ID）を非表示にし、新規追加商品のみ表示中") : "OFFモード（さふがる工房のデフォルト商品を表示中）");
-      }
-      // ★ 下部に重なって出ていた「解除」バナーは不要なため、残っていれば削除する
-      var banner = document.getElementById("sg-guest-banner");
-      if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
-    });
-  }
-
-  /* ---- レジ画面：「サフガル工房メンバー」＋「↩ 1つ前の会計を取り消し」＋「イベント状態バー」 ---- */
-  function __sgInjectGuestButtonNextToSoldOut() {
+  /* ---- レジ画面：「↩ 1つ前の会計を取り消し」＋「イベント状態バー」 ---- */
+  function __sgInjectRegisterControls() {
     __sgWithDomGuard(function () {
       var candidates = document.querySelectorAll("label, button, span, div");
       for (var i = 0; i < candidates.length; i++) {
@@ -2418,27 +2255,10 @@ var sizeMm = 10;
         var parent = anchor.parentElement;
         if (!parent) continue;
 
-        var lastInserted = anchor;
+        // 旧バージョンのメンバーモードボタンが万が一残っていたら削除
+        var oldGuestBtn = parent.querySelector("[data-sg-guest-btn='1']");
+        if (oldGuestBtn && oldGuestBtn.parentNode) oldGuestBtn.parentNode.removeChild(oldGuestBtn);
 
-        if (SG_CFG.enableGuestMode !== false && !parent.querySelector("[data-sg-guest-btn='1']")) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.setAttribute("data-sg-guest-btn", "1");
-          btn.style.cssText = "margin-left:6px;padding:5px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font:700 11px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0;touch-action:manipulation;vertical-align:middle;";
-          btn.textContent = "サフガル工房メンバー";
-          btn.addEventListener("click", function (ev) {
-            ev.preventDefault();
-            ev.stopPropagation();
-            __sgToggleGuestMode();
-          });
-          if (lastInserted.nextSibling) parent.insertBefore(btn, lastInserted.nextSibling);
-          else parent.appendChild(btn);
-          lastInserted = btn;
-        } else if (parent.querySelector("[data-sg-guest-btn='1']")) {
-          lastInserted = parent.querySelector("[data-sg-guest-btn='1']");
-        }
-
-        // ★ v3.9 新規：「サフガル工房メンバー」のすぐ横に「↩ 1つ前の会計を取り消し」ボタンを配置
         if (SG_CFG.enableUndoSale !== false && !parent.querySelector("[data-sg-undo-btn='1']")) {
           var undoBtn = document.createElement("button");
           undoBtn.type = "button";
@@ -2450,11 +2270,10 @@ var sizeMm = 10;
             ev.stopPropagation();
             window.__sgOpenQuickUndoModal();
           });
-          if (lastInserted.nextSibling) parent.insertBefore(undoBtn, lastInserted.nextSibling);
+          if (anchor.nextSibling) parent.insertBefore(undoBtn, anchor.nextSibling);
           else parent.appendChild(undoBtn);
         }
 
-        // ★ v3.9 新規：レジ操作中に今イベントが開催中かどうか一目でわかるステータスバーをその行の上へ配置
         if (SG_CFG.enableEventBoard !== false && parent.parentElement && !parent.parentElement.querySelector("[data-sg-ev-status-bar='1']")) {
           var bar = document.createElement("div");
           bar.setAttribute("data-sg-ev-status-bar", "1");
@@ -2469,7 +2288,6 @@ var sizeMm = 10;
         }
       }
     });
-    __sgSyncGuestButtonsAndBanner();
   }
 
   /* ---- レジ直結「1つ前の会計を取り消し」確認モーダル ---- */
@@ -2775,7 +2593,6 @@ var sizeMm = 10;
       if (localSales.length === 0 && window.state && Array.isArray(window.state.sales)) localSales = window.state.sales;
     }
 
-    // ★ v3.9：他端末からインポートされた売上も重複除外しつつ統合
     var mergedSales = __sgLoadMergedSales();
     var seenKey = Object.create(null);
     var sales = [];
@@ -2783,9 +2600,11 @@ var sizeMm = 10;
       if (!sale || typeof sale !== "object") return;
       var dtRaw = sale.createdAt || sale.date || sale.timestamp || sale.soldAt || sale.time || "";
       var tot = __sgCalcSaleTotal(sale);
-      var sig = sale.__sgUid || (String(sale.id || "") + "|" + String(dtRaw) + "|" + String(tot));
+      var uid = sale.__sgUid ? String(sale.__sgUid) : "";
+      var sig = uid || (String(sale.id || "") + "|" + String(dtRaw) + "|" + String(tot) + "|" + (isMerged ? "M" : "L"));
       if (seenKey[sig]) return;
       seenKey[sig] = true;
+      if (isMerged) sale.__sgMerged = true;
       sales.push(sale);
     }
     localSales.forEach(function (s) { pushSaleDedup(s, false); });
@@ -2832,6 +2651,7 @@ var sizeMm = 10;
       var rawEvName = String(sale.__sgEventName || sale.eventName || sale.event || (evId && eventNameById[evId]) || evId || "").trim();
       var matchedSess = sale.__sgEventName ? null : __sgMatchSessionByTime(dtMs, sessStore);
       var evName = matchedSess ? matchedSess.name : (rawEvName || "未分類イベント");
+      var devLabel = String(sale.__sgDeviceId || (sale.__sgMerged ? "別端末" : "自端末")).trim();
       eventNamesSet[evName] = true;
       if (dtMs >= latestSaleTime) { latestSaleTime = dtMs; latestEventFromSales = evName; }
 
@@ -2849,14 +2669,15 @@ var sizeMm = 10;
         var stock = pObj ? __sgReadStock(pObj) : null;
         saleQtySum += qty; saleAmountSum += sub; summaryParts.push(pname + "×" + qty);
         detailRows.push({
-          date: dtStr, dateMs: dtMs, eventName: evName, sessionId: matchedSess ? matchedSess.id : (sale.__sgSessionId || ""),
+          date: dtStr, dateMs: dtMs, eventName: evName, deviceId: devLabel, fromMerged: Boolean(sale.__sgMerged),
+          sessionId: matchedSess ? matchedSess.id : (sale.__sgSessionId || ""),
           saleId: saleId, productId: pcode || saleId, name: pname, seriesLabel: meta.seriesLabel,
           charaNum: meta.charaNum < 99999 ? meta.charaNum : "", price: price, qty: qty, subtotal: sub, stock: stock !== null ? stock : ""
         });
       });
       var headerTotal = __sgParseNum(sale.total != null ? sale.total : sale.amount);
       saleHeaders.push({
-        date: dtStr, shortTime: dtShort, dateMs: dtMs, eventName: evName,
+        date: dtStr, shortTime: dtShort, dateMs: dtMs, eventName: evName, deviceId: devLabel,
         sessionId: matchedSess ? matchedSess.id : (sale.__sgSessionId || ""),
         saleId: saleId, qty: saleQtySum, total: headerTotal !== null ? headerTotal : saleAmountSum,
         summary: summaryParts.join(" / "),
@@ -3272,7 +3093,7 @@ var sizeMm = 10;
 
   function __sgApplyStepperBadgeStyle(valEl, stock) {
     __sgSetTextIfDiff(valEl, String(stock));
-    var col = stock <= 0 ? "#dc2626" : (stock <= 2 ? "#d97706" : "#0f172a");
+    var col = stock <= 0 ? "#dc2626" : "#0f172a";
     if (valEl.style.color !== col) valEl.style.color = col;
   }
 
@@ -3282,7 +3103,11 @@ var sizeMm = 10;
     var base = Object.prototype.hasOwnProperty.call(__sgInvPendingStock, key) ? __sgInvPendingStock[key] : (__sgReadStock(prod) !== null ? __sgReadStock(prod) : 0);
     var next = Math.max(0, base + delta);
     __sgInvPendingStock[key] = next; prod.stock = next;
-    __sgWithDomGuard(function () { __sgApplyStepperBadgeStyle(valEl, next); __sgUpdateCardStockLabel(card, next); });
+    __sgWithDomGuard(function () {
+      __sgApplyStepperBadgeStyle(valEl, next);
+      __sgUpdateCardStockLabel(card, next);
+      __sgSetAttrIfDiff(card, "data-sg-sold-out", next <= 0 ? "1" : null);
+    });
     await __sgSaveProductToDb(prod);
     __sgSyncProductToMemory(prod, []);
     setTimeout(function () { if (__sgInvPendingStock[key] === next) delete __sgInvPendingStock[key]; }, 350);
@@ -3406,21 +3231,15 @@ var sizeMm = 10;
     } finally { __sgInvInjectBusy = false; }
   };
 
-  /* ---- イベント開始＆ライブ売上・レジ状態バー同期・複数端末JSON統合 ---- */
+  /* ---- イベント開始＆ライブ売上・レジ状態バー同期・複数端末JSON統合＋取込ログ ---- */
   window.__sgRefreshEventPill = async function () {
     if (SG_CFG.enableEventBoard === false) return;
-    var pill = document.getElementById("sg-event-pill");
     var bars = document.querySelectorAll("[data-sg-ev-status-bar='1']");
     var sessStore = __sgLoadEventSessions();
     var active = __sgGetActiveSession(sessStore);
 
     if (!active) {
       __sgWithDomGuard(function () {
-        if (pill) {
-          __sgSetTextIfDiff(pill, "📅 イベント開始");
-          pill.style.background = "rgba(15,23,42,0.86)";
-          pill.style.borderColor = "rgba(255,255,255,0.22)";
-        }
         for (var i = 0; i < bars.length; i++) {
           var b = bars[i];
           b.style.background = "#f8fafc"; b.style.borderColor = "#cbd5e1"; b.style.color = "#334155";
@@ -3435,14 +3254,8 @@ var sizeMm = 10;
     var dataset = await __sgCollectSalesDataset();
     var matching = dataset.saleHeaders.filter(function (h) { return h.sessionId === active.id || h.eventName === active.name; });
     var sum = matching.reduce(function (s, r) { return s + (Number(r.total) || 0); }, 0);
-    var shortName = active.name.length > 8 ? (active.name.slice(0, 8) + "…") : active.name;
 
     __sgWithDomGuard(function () {
-      if (pill) {
-        __sgSetTextIfDiff(pill, "● " + shortName + " ¥" + sum.toLocaleString() + " (" + matching.length + "件)");
-        pill.style.background = "rgba(5,150,105,0.94)";
-        pill.style.borderColor = "rgba(167,243,208,0.65)";
-      }
       for (var i = 0; i < bars.length; i++) {
         var b = bars[i];
         b.style.background = "#ecfdf5"; b.style.borderColor = "#10b981"; b.style.color = "#065f46";
@@ -3453,7 +3266,6 @@ var sizeMm = 10;
     });
   };
 
-  // ★ v3.9：JSON書き出し（他端末との統合・バックアップ用）
   async function __sgExportBundleJson() {
     var dataset = await __sgCollectSalesDataset();
     var sessStore = __sgLoadEventSessions();
@@ -3486,7 +3298,6 @@ var sizeMm = 10;
     __sgMiniToast("他端末と統合できるJSONデータを書き出しました（" + taggedSales.length + "件）", "info");
   }
 
-  // ★ v3.9：別端末のJSONを読み込んで重複なく統合
   async function __sgImportBundleJson(file) {
     if (!file) return;
     try {
@@ -3515,25 +3326,83 @@ var sizeMm = 10;
       var seen = Object.create(null);
       dataset.rawSales.forEach(function (s) {
         var dtRaw = s.createdAt || s.date || s.timestamp || s.soldAt || s.time || "";
-        seen[s.__sgUid || (String(s.id || "") + "|" + String(dtRaw) + "|" + String(__sgCalcSaleTotal(s)))] = true;
+        var sig = s.__sgUid || (String(s.id || "") + "|" + String(dtRaw) + "|" + String(__sgCalcSaleTotal(s)) + "|" + (s.__sgMerged ? "M" : "L"));
+        seen[sig] = true;
       });
       var addedSales = 0;
-      obj.sales.forEach(function (s) {
+      var srcDevice = String(obj.deviceId || "別端末");
+      obj.sales.forEach(function (s, idx) {
         if (!s || typeof s !== "object") return;
         var dtRaw = s.createdAt || s.date || s.timestamp || s.soldAt || s.time || "";
-        var sig = s.__sgUid || (String(s.id || "") + "|" + String(dtRaw) + "|" + String(__sgCalcSaleTotal(s)));
+        var uid = s.__sgUid ? String(s.__sgUid) : (srcDevice + "_" + String(s.id || idx) + "_" + String(__sgParseTime(dtRaw) || idx));
+        var sig = uid + "|" + String(dtRaw) + "|" + String(__sgCalcSaleTotal(s));
         if (seen[sig]) return;
         seen[sig] = true;
+        s.__sgUid = uid;
+        s.__sgDeviceId = srcDevice;
         s.__sgMerged = true;
         merged.push(s);
         addedSales++;
       });
       __sgSaveMergedSales(merged);
+
+      // 取込ログを記録
+      var logs = __sgLoadImportLogs();
+      logs.unshift({
+        importedAt: new Date().toLocaleString("ja-JP"),
+        fileName: String(file.name || "bundle.json"),
+        deviceId: srcDevice,
+        addedSales: addedSales,
+        addedSess: addedSess
+      });
+      __sgSaveImportLogs(logs);
+
       window.__sgRefreshEventPill();
       __sgMiniToast("統合完了！会計 +" + addedSales + "件 ／ イベント +" + addedSess + "件", "info");
     } catch (e) {
       __sgMiniToast("JSONの読み込みに失敗しました", "error");
     }
+  }
+
+  function __sgExportMergedHistoryCsv(dataset, eventFilter) {
+    var dRows = dataset.detailRows.filter(function (r) { return eventFilter === "__ALL__" || r.eventName === eventFilter; });
+    var headers = ["日時", "イベント名(場所)", "端末", "区分", "会計ID", "商品ID", "商品名", "種別", "単価", "販売個数", "小計金額"];
+    var rows = dRows.map(function (r) {
+      return [
+        r.date,
+        r.eventName,
+        r.deviceId || (r.fromMerged ? "別端末" : "自端末"),
+        r.fromMerged ? "統合データ" : "自端末データ",
+        r.saleId,
+        r.productId,
+        r.name,
+        r.seriesLabel,
+        r.price,
+        r.qty,
+        r.subtotal
+      ];
+    });
+    var d = new Date();
+    var stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + "_" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0");
+    __sgDownloadCsv("safugaru_merged_history_" + stamp + ".csv", headers, rows);
+    __sgMiniToast("統合売上履歴CSVを保存しました（" + rows.length + "明細）", "info");
+  }
+
+  function __sgNormalizeHistoryLabelsInDom() {
+    __sgWithDomGuard(function () {
+      var nodes = document.querySelectorAll("button, a, h1, h2, h3, h4, span, div, label");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (__sgIsOwnEl(el) || el.children.length > 1) continue;
+        var txt = (el.textContent || "").trim();
+        if (!txt) continue;
+        if (txt === "イベント売上データ管理" || txt === "イベント管理") {
+          __sgSetTextIfDiff(el, "履歴");
+        } else if (/^(?:\+\s*)?(?:イベント追加|新規イベント追加|イベントを作成)$/.test(txt)) {
+          el.style.display = "none";
+        }
+      }
+    });
   }
 
   window.__sgOpenEventBoardModal = async function (initialTab) {
@@ -3546,7 +3415,7 @@ var sizeMm = 10;
     modal.innerHTML =
       '<div style="background:#fff;color:#0f172a;border-radius:22px;width:min(96vw,560px);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 22px 52px rgba(0,0,0,0.34);font-family:system-ui,-apple-system,sans-serif;">' +
       '  <div style="padding:13px 16px;background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-      '    <div><div style="font-weight:800;font-size:15px;">📅 イベント開始＆ライブ売上ボード</div><div style="font-size:11px;opacity:0.9;margin-top:2px;">終了時に自動ストック＋別端末データとのJSON統合にも対応</div></div>' +
+      '    <div><div style="font-weight:800;font-size:15px;">📅 イベント開始＆ライブ売上ボード</div><div style="font-size:11px;opacity:0.9;margin-top:2px;">終了時に自動ストック＋別端末データとのJSON統合・取込ログ対応</div></div>' +
       '    <button type="button" id="sg-ev-close" style="background:rgba(255,255,255,0.22);color:#fff;border:none;border-radius:10px;padding:6px 12px;font-weight:800;font-size:12px;cursor:pointer;">閉じる</button>' +
       '  </div>' +
       '  <div style="padding:10px 14px 0;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;gap:6px;">' +
@@ -3589,9 +3458,11 @@ var sizeMm = 10;
             '  <div style="font-size:13px;font-weight:900;color:#065f46;">✅ イベント終了＆ストック済：' + __sgEscapeHtml(es.name) + '</div>' +
             '  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;"><div style="background:#fff;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:10px;color:#64748b;">総売上(現金)</div><div style="font-size:16px;font-weight:900;color:#047857;font-family:monospace;">¥' + es.total.toLocaleString() + '</div></div><div style="background:#fff;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:10px;color:#64748b;">会計数</div><div style="font-size:16px;font-weight:900;">' + es.txCount + '件</div></div><div style="background:#fff;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:10px;color:#64748b;">販売点数</div><div style="font-size:16px;font-weight:900;">' + es.qty + '点</div></div></div>' +
             (es.floatAmount > 0 ? '<div style="background:#fef2f2;border:1px solid #ef4444;border-radius:10px;padding:8px;font-size:11px;font-weight:800;color:#991b1b;">⚠ 種銭（売上外）¥' + es.floatAmount.toLocaleString() + ' をレジから抜くのを忘れないでください！</div>' : '') +
+            '  <div style="background:#eef2ff;border:1px solid #818cf8;border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:6px;"><div style="font-size:11px;font-weight:800;color:#312e81;">💾 バックアップ忘れ防止（端末キャッシュ消失対策）</div><div style="font-size:10px;color:#4338ca;">イベント終了後に1回JSONを書き出しておくと、データ消失や他端末との合算時も安心です。</div><button type="button" id="sg-ev-end-json" style="padding:8px;border:none;border-radius:9px;background:#4f46e5;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">📤 今すぐJSONバックアップを保存</button></div>' +
             '  <div style="display:flex;flex-wrap:wrap;gap:6px;"><button type="button" id="sg-ev-end-cash" style="flex:1;padding:10px;border:none;border-radius:10px;background:#d97706;color:#fff;font-size:12px;font-weight:800;">💴 レジ締め</button><button type="button" id="sg-ev-end-exp" style="flex:1;padding:10px;border:none;border-radius:10px;background:#059669;color:#fff;font-size:12px;font-weight:800;">📊 CSV・表出力</button></div>' +
             '  <button type="button" id="sg-ev-end-next" style="padding:8px;border:1px solid #a7f3d0;border-radius:10px;background:#fff;color:#065f46;font-size:11px;font-weight:800;">次のイベントを開始する</button>' +
             '</div>';
+          document.getElementById("sg-ev-end-json").addEventListener("click", __sgExportBundleJson);
           document.getElementById("sg-ev-end-cash").addEventListener("click", function () { if (modal.parentNode) modal.parentNode.removeChild(modal); window.__sgOpenCashCounterModal(es.name); });
           document.getElementById("sg-ev-end-exp").addEventListener("click", function () { if (modal.parentNode) modal.parentNode.removeChild(modal); window.__sgOpenExportModal("receipt", es.name); });
           document.getElementById("sg-ev-end-next").addEventListener("click", function () { lastEndedSummary = null; renderBody(); });
@@ -3649,27 +3520,45 @@ var sizeMm = 10;
         return;
       }
 
-      // 過去ストック・複数端末統合タブ
+      // 過去ストック・複数端末統合タブ（取込ログ表示つき）
+      var importLogs = __sgLoadImportLogs();
+      var importLogHtml = importLogs.length === 0
+        ? '<div style="font-size:10px;color:#64748b;padding:4px 2px;">まだ別端末JSONの取込ログはありません。</div>'
+        : importLogs.slice(0, 8).map(function (lg) {
+            return '<div style="font-size:10px;color:#1e293b;padding:5px 7px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;display:flex;justify-content:space-between;gap:6px;align-items:center;">' +
+              '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>' + __sgEscapeHtml(lg.deviceId) + '</b> ／ ' + __sgEscapeHtml(lg.fileName) + '</span>' +
+              '<span style="white-space:nowrap;color:#4338ca;font-weight:700;">+' + lg.addedSales + '件 (' + __sgEscapeHtml(lg.importedAt) + ')</span>' +
+            '</div>';
+          }).join("");
+
       body.innerHTML =
         '<div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:8px;">' +
-        '  <div style="font-size:12px;font-weight:900;color:#312e81;">🔗 複数端末のデータ統合（オフラインJSON）</div>' +
-        '  <div style="font-size:10px;color:#4338ca;line-height:1.4;">各端末で書き出したJSONを1台の端末で読み込むと、重複を除いて合算されます（現在、統合取込済: <b>' + dataset.mergedCount + '件</b>）。</div>' +
+        '  <div style="font-size:12px;font-weight:900;color:#312e81;">🔗 複数端末のデータ統合（オフラインJSON → 履歴＆CSV）</div>' +
+        '  <div style="font-size:10px;color:#4338ca;line-height:1.4;">各端末で書き出したJSONを1台の端末で読み込むと、いつ・どこで・何が・何個・いくらの統合データとして履歴に残ります（現在、統合取込済: <b>' + dataset.mergedCount + '件</b>）。</div>' +
         '  <div style="display:flex;flex-wrap:wrap;gap:6px;">' +
         '    <button type="button" id="sg-ev-export-json" style="flex:1;min-width:130px;padding:8px;border:none;border-radius:9px;background:#4f46e5;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">📤 この端末の記録を書き出し</button>' +
         '    <label style="flex:1;min-width:130px;padding:8px;border:1px solid #818cf8;border-radius:9px;background:#fff;color:#4338ca;font-size:11px;font-weight:800;cursor:pointer;text-align:center;">📥 別端末JSONを読み込み統合<input type="file" id="sg-ev-import-json" accept=".json" style="display:none;" /></label>' +
         '  </div>' +
+        '  <button type="button" id="sg-ev-merged-csv" style="padding:8px;border:none;border-radius:9px;background:#0f172a;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">📄 統合履歴をCSV出力（いつ・どこで・何が・個数・金額）</button>' +
+        '  <div style="border-top:1px dashed #c7d2fe;padding-top:7px;display:flex;flex-direction:column;gap:4px;">' +
+        '    <div style="font-size:10px;font-weight:800;color:#312e81;">🗂 統合取込ログ（どの端末のどのJSONを取り込んだか）</div>' +
+        importLogHtml +
+        '  </div>' +
         '</div>' +
-        '<div style="display:flex;justify-content:flex-end;"><button type="button" id="sg-ev-all-csv" style="padding:7px 11px;border:none;border-radius:9px;background:#059669;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">📊 全イベント一覧をCSV出力</button></div>' +
+        '<div style="display:flex;justify-content:flex-end;"><button type="button" id="sg-ev-all-csv" style="padding:7px 11px;border:none;border-radius:9px;background:#059669;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">📊 全履歴一覧をCSV出力</button></div>' +
         '<div id="sg-ev-hist-list" style="display:flex;flex-direction:column;gap:8px;"></div>';
 
       document.getElementById("sg-ev-export-json").addEventListener("click", __sgExportBundleJson);
       document.getElementById("sg-ev-import-json").addEventListener("change", async function (ev) {
         if (ev.target.files && ev.target.files[0]) { await __sgImportBundleJson(ev.target.files[0]); renderBody(); }
       });
+      document.getElementById("sg-ev-merged-csv").addEventListener("click", function () {
+        __sgExportMergedHistoryCsv(dataset, "__ALL__");
+      });
       document.getElementById("sg-ev-all-csv").addEventListener("click", function () {
         var tbl = __sgBuildExportTable(dataset, "__ALL__", "events", true);
-        __sgDownloadCsv("safugaru_all_events_summary.csv", tbl.headers, tbl.rows);
-        __sgMiniToast("全イベント一覧CSVを保存しました", "info");
+        __sgDownloadCsv("safugaru_all_history_summary.csv", tbl.headers, tbl.rows);
+        __sgMiniToast("全履歴一覧CSVを保存しました", "info");
       });
 
       var histList = document.getElementById("sg-ev-hist-list");
@@ -3761,24 +3650,29 @@ var sizeMm = 10;
     });
   };
 
-  /* ---- 右上バージョンバッジ＆左上イベントピル＆便利メニュー ---- */
+  /* ---- 右上バージョンバッジ＆種別カラー枠CSS＆便利メニュー ---- */
   function __sgEnsureInjectedStyles() {
     if (document.getElementById("sg-injected-style")) return;
     var st = document.createElement("style"); st.id = "sg-injected-style";
     st.textContent = [
-      "[data-sg-guest-hidden='1'] { display: none !important; }",
       "[data-sg-inv-series-hidden='1'] { display: none !important; }",
       "[data-sg-inv-edit-hidden='1'] { display: none !important; }",
+      "[data-sg-cat-series='V'] { border: 2px solid #f97316 !important; box-shadow: inset 0 0 0 1px rgba(249,115,22,0.18); }",
+      "[data-sg-cat-series='B'] { border: 2px solid #3b82f6 !important; box-shadow: inset 0 0 0 1px rgba(59,130,246,0.18); }",
+      "[data-sg-cat-series='K'] { border: 2px solid #10b981 !important; box-shadow: inset 0 0 0 1px rgba(16,185,129,0.18); }",
+      "[data-sg-cat-series='I'] { border: 2px solid #a855f7 !important; box-shadow: inset 0 0 0 1px rgba(168,85,247,0.18); }",
+      "[data-sg-cat-series='G'] { border: 2px solid #f43f5e !important; box-shadow: inset 0 0 0 1px rgba(244,63,94,0.18); }",
+      "[data-sg-cat-series='OTHER'] { border: 2px solid #94a3b8 !important; }",
+      "[data-sg-sold-out='1'] { border: 2px solid #dc2626 !important; opacity: 0.72; }",
       ".sg-additive-btn::before { content: '+'; font-weight: 800; margin-right: 1px; }",
-      "#sg-ver-badge { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 6px); right: 6px; z-index: 8800; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: rgba(15,23,42,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.24); font: 800 10px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace; box-shadow: 0 3px 10px rgba(15,23,42,0.24); cursor: pointer; touch-action: manipulation; }",
-      "#sg-event-pill { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 6px; z-index: 8800; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(15,23,42,0.86); color: #fff; border: 1px solid rgba(255,255,255,0.22); font: 800 10px/1.1 system-ui,-apple-system,sans-serif; max-width: 68vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 3px 10px rgba(15,23,42,0.24); cursor: pointer; touch-action: manipulation; }"
+      "#sg-ver-badge { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 6px); right: 6px; z-index: 8800; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: rgba(15,23,42,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.24); font: 800 10px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace; box-shadow: 0 3px 10px rgba(15,23,42,0.24); cursor: pointer; touch-action: manipulation; }"
     ].join("\n");
     document.head.appendChild(st);
   }
 
   function __sgOpenUtilModal() {
     var existing = document.getElementById("sg-util-modal");
-    if (existing) { existing.style.display = "flex"; __sgSyncGuestButtonsAndBanner(); __sgSyncStockBackupButton(); return; }
+    if (existing) { existing.style.display = "flex"; __sgSyncStockBackupButton(); return; }
     var modal = document.createElement("div"); modal.id = "sg-util-modal";
     modal.style.cssText = "position:fixed;inset:0;z-index:9600;background:rgba(15,23,42,0.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;";
     modal.innerHTML =
@@ -3788,7 +3682,7 @@ var sizeMm = 10;
       '  <button type="button" id="sg-util-open-undo" style="background:#e11d48;color:#fff;border:none;border-radius:12px;padding:11px;font-weight:800;font-size:13px;">↩ 1つ前の会計を取り消し</button>' +
       '  <button type="button" id="sg-util-open-cash" style="background:#d97706;color:#fff;border:none;border-radius:12px;padding:11px;font-weight:800;font-size:13px;">💴 種銭＆レジ締め金種カウンター</button>' +
       '  <div style="display:flex;gap:6px;"><button type="button" id="sg-util-open-exp-rcpt" style="flex:1;background:#059669;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:800;font-size:11px;">📊 会計ごとの集計</button><button type="button" id="sg-util-open-exp-prod" style="flex:1;background:#047857;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:800;font-size:11px;">📊 全商品の個別集計</button></div>' +
-      '  <div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:6px;"><div style="font-weight:800;font-size:12px;color:#312e81;">👤 サフガル工房メンバー</div><div id="sg-util-guest-meta" style="font-size:10px;color:#4338ca;"></div><button type="button" id="sg-util-guest-toggle" style="border:none;border-radius:10px;padding:8px;font-weight:800;font-size:12px;"></button><button type="button" id="sg-util-guest-resnap" style="background:#fff;color:#4338ca;border:1px solid #a5b4fc;border-radius:10px;padding:7px;font-weight:700;font-size:11px;">今の全商品を非表示基準に取り直す</button></div>' +
+      '  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;font-size:11px;line-height:1.5;"><div style="font-weight:800;margin-bottom:4px;">🎨 商品枠の色分け凡例</div><div><span style="color:#ea580c;font-weight:800;">■</span> ケモV　<span style="color:#2563eb;font-weight:800;">■</span> ブラりん　<span style="color:#059669;font-weight:800;">■</span> 缶バッジ　<span style="color:#9333ea;font-weight:800;">■</span> イモン　<span style="color:#e11d48;font-weight:800;">■</span> ガオガオ　<span style="color:#dc2626;font-weight:800;">□</span> 売り切れ(0個)</div></div>' +
       '  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:6px;"><div style="font-weight:800;font-size:12px;">🧪 テスト用：全在庫一括 +10</div><div id="sg-stock-backup-info" style="font-size:10px;color:#64748b;"></div><button type="button" id="sg-btn-plus10-ask" style="background:#f59e0b;color:#fff;border:none;border-radius:10px;padding:8px;font-weight:800;font-size:12px;">全商品の在庫を +10 にする</button><button type="button" id="sg-btn-restore-stock" style="background:#fff;color:#92400e;border:1px solid #fcd34d;border-radius:10px;padding:7px;font-weight:700;font-size:11px;">↩ 直前の在庫に元に戻す</button></div>' +
       '</div>';
     document.body.appendChild(modal);
@@ -3799,11 +3693,9 @@ var sizeMm = 10;
     document.getElementById("sg-util-open-cash").addEventListener("click", function () { modal.style.display = "none"; window.__sgOpenCashCounterModal(); });
     document.getElementById("sg-util-open-exp-rcpt").addEventListener("click", function () { modal.style.display = "none"; window.__sgOpenExportModal("receipt"); });
     document.getElementById("sg-util-open-exp-prod").addEventListener("click", function () { modal.style.display = "none"; window.__sgOpenExportModal("product"); });
-    document.getElementById("sg-util-guest-toggle").addEventListener("click", function () { __sgToggleGuestMode(); });
-    document.getElementById("sg-util-guest-resnap").addEventListener("click", async function () { await __sgRefreshGuestSnapshot(); });
     document.getElementById("sg-btn-plus10-ask").addEventListener("click", async function () { await __sgAdjustAllStockPlus10(); });
     document.getElementById("sg-btn-restore-stock").addEventListener("click", async function () { await __sgRestoreStockBackup(); });
-    __sgSyncGuestButtonsAndBanner(); __sgSyncStockBackupButton();
+    __sgSyncStockBackupButton();
   }
 
   function __sgInitVersionAndObservers() {
@@ -3818,9 +3710,6 @@ var sizeMm = 10;
       badge.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); __sgOpenUtilModal(); });
       document.body.appendChild(badge);
     }
-    // ★ 左上のリアルタイム売上ピルは不要なため表示しない（残っていれば削除）
-    var oldPill = document.getElementById("sg-event-pill");
-    if (oldPill && oldPill.parentNode) oldPill.parentNode.removeChild(oldPill);
 
     var obsTimer = null;
     function scheduleDomSync() {
@@ -3828,10 +3717,11 @@ var sizeMm = 10;
       obsTimer = setTimeout(function () {
         obsTimer = null;
         __sgDecorateDepositButtons();
-        __sgInjectGuestButtonNextToSoldOut();
+        __sgInjectRegisterControls();
         if (SG_CFG.enableInventoryTools !== false) window.__sgInjectInventoryControls();
-        if (SG_CFG.enableGuestMode !== false) window.__sgApplyGuestFilter();
+        if (SG_CFG.enableCategoryBorder !== false) window.__sgApplyCategoryBorders();
         if (SG_CFG.enableEventBoard !== false) window.__sgRefreshEventPill();
+        __sgNormalizeHistoryLabelsInDom();
       }, 260);
     }
     scheduleDomSync();
@@ -3848,7 +3738,6 @@ var sizeMm = 10;
       mo.observe(document.body, { childList: true, subtree: true });
     }
     document.addEventListener("click", function (ev) { if (!__sgIsOwnEl(ev.target)) setTimeout(scheduleDomSync, 280); }, true);
-    __sgSyncGuestButtonsAndBanner();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", __sgInitVersionAndObservers);
@@ -3871,15 +3760,6 @@ var sizeMm = 10;
       var target = match.p, sourceLabel = match.source || "不明", cartRef = __sgGetCartArray();
       var beforeQty = __sgCountCartQty(cartRef), beforeStock = __sgReadStock(target);
       var added = false, method = "", outOfStock = false;
-
-      if (SG_CFG.enableGuestMode !== false) {
-        var gState = __sgLoadGuestState();
-        if (gState.active && __sgIsProductHiddenByGuest(target, gState, __sgBuildSeedIdSet())) {
-          if (SG_CFG.enableOosSound !== false) window.__sgPlayOutOfStockSound();
-          __sgMiniToast("メンバーモード中は非表示: " + (target.name || target.id), "warn");
-          return;
-        }
-      }
 
       if (beforeStock !== null && beforeStock <= 0) {
         outOfStock = true;
