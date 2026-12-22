@@ -895,28 +895,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 /* === SAFUGARU_MODAL_FIX_START === */
-/* スマホでモーダルの保存ボタンが押せない・背景が動く問題を防止 */
-.modal, .modal-overlay, .modal-backdrop, .dialog-overlay, [id*="modal" i]:not([type="button"]), [id*="Modal"]:not([type="button"]) {
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-}
-.modal, .modal-overlay, .modal-backdrop, .dialog-overlay {
-  z-index: 9000;
-  touch-action: pan-y;
-}
-.modal-content, .modal-body, .modal-card, .modal-dialog, .dialog-content {
-  position: relative;
-  z-index: 9010;
-  max-height: 90dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
-}
-.modal button, .modal-content button, .modal-footer button, .modal-actions button, [id*="modal" i] button, [id*="Modal"] button {
-  position: relative;
-  z-index: 9020;
-  pointer-events: auto;
-  touch-action: manipulation;
-}
+.modal,.modal-overlay,.modal-backdrop,.dialog-overlay{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:9000;touch-action:pan-y;}
+.modal-content,.modal-body,.modal-card,.modal-dialog,.dialog-content{position:relative;z-index:9010;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
+.modal button,.modal-content button,.modal-footer button,.modal-actions button{position:relative;z-index:9020;pointer-events:auto;touch-action:manipulation;}
 /* === SAFUGARU_MODAL_FIX_END === */
