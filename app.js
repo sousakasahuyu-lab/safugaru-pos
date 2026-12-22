@@ -1358,10 +1358,9 @@ var sizeMm = 10;
 
 /* === SAFUGARU_QR_PATCH_START === */
 (function () {
-  var SG_CFG = {"cartFn":"addToRegisterCart","soundFn":"playBeep","renderFn":"updateStickyCartBar","saveFn":"saveProduct","cooldownMs":3000,"forceBeep":false,"appVersion":"v3.7","buildStamp":"2026/12/22 08:59","enableAdditiveDeposit":true,"enableOosSound":true,"enableVersionBadge":true,"enableGuestMode":true,"enableCashCounter":true,"enableUndoSale":true,"enableOwnerTags":true};
-  window.__SG_APP_VERSION__ = SG_CFG.appVersion || "v3.7";
+  var SG_CFG = {"cartFn":"addToRegisterCart","soundFn":"playBeep","renderFn":"updateStickyCartBar","saveFn":"saveProduct","cooldownMs":3000,"forceBeep":false,"appVersion":"v3.8","buildStamp":"2026/12/22 09:36","enableAdditiveDeposit":true,"enableOosSound":true,"enableVersionBadge":true,"enableGuestMode":true,"enableCashCounter":true,"enableUndoSale":true,"enableInventoryTools":true,"enableEventBoard":true,"charaLookup":[{"k":"ヌメゲコライフゲコワンコ","n":48},{"k":"ヌメゲコライフヌメネコ","n":48},{"k":"シャーデンフォルモント","n":60},{"k":"アルクHグレイシャー","n":27},{"k":"ダルクHグレイシャー","n":27},{"k":"MARTHGCHAN","n":41},{"k":"マルスサムスクイード","n":41},{"k":"鍛治之熊ゴロッペ","n":9},{"k":"オオナミガロウ","n":8},{"k":"オオナミガロー","n":8},{"k":"ウタカタカオル","n":19},{"k":"ツクイランテン","n":32},{"k":"宮鐘セフィリオ","n":39},{"k":"サムスクイード","n":41},{"k":"ヌメゲコライフ","n":48},{"k":"狐焜宮ミッチー","n":63},{"k":"虎来楽ガルフ","n":2},{"k":"若葉ヒョウガ","n":7},{"k":"忠犬ワチャ公","n":22},{"k":"タカシマソラ","n":31},{"k":"ツクイランテ","n":32},{"k":"MARTHG","n":41},{"k":"兎奈フミヅキ","n":45},{"k":"十六夜レゴシ","n":54},{"k":"風悠流リース","n":55},{"k":"弓影フレディ","n":57},{"k":"虎鮫シャトラ","n":66},{"k":"獅子狼ナギサ","n":68},{"k":"蒼逆サフユ","n":1},{"k":"虎闇ガルフ","n":2},{"k":"翠浜リプル","n":3},{"k":"栞屋センタ","n":4},{"k":"日葵トキト","n":5},{"k":"音月タマキ","n":10},{"k":"猪頭屯福禄","n":11},{"k":"猪頭壱福禄","n":11},{"k":"影宮サイカ","n":16},{"k":"枝水アルム","n":17},{"k":"一ノ瀬カイ","n":23},{"k":"一之瀬カイ","n":23},{"k":"白波ライト","n":25},{"k":"川鰐グラム","n":29},{"k":"加賀見メイ","n":30},{"k":"加賀美メイ","n":30},{"k":"津久井爛天","n":32},{"k":"氷輝ヒロム","n":33},{"k":"赤尾ヒロキ","n":34},{"k":"究魔之ルウ","n":35},{"k":"天領イクト","n":36},{"k":"天宮リョウ","n":38},{"k":"セフィリオ","n":39},{"k":"雷音ガルル","n":40},{"k":"MARTH","n":41},{"k":"ヤキイモン","n":42},{"k":"狗狼カケル","n":46},{"k":"ゲコワンコ","n":48},{"k":"花狼ガブル","n":56},{"k":"吾真神ヨシ","n":59},{"k":"シャーデン","n":60},{"k":"赤井セイジ","n":61},{"k":"熊田ロック","n":62},{"k":"蒼月ロウヤ","n":64},{"k":"来幸純胤","n":6},{"k":"来幸純嵐","n":6},{"k":"ヒョウガ","n":7},{"k":"大浪牙狼","n":8},{"k":"大波牙狼","n":8},{"k":"オオナミ","n":8},{"k":"ゴロッペ","n":9},{"k":"猪頭福禄","n":11},{"k":"紅林夜一","n":12},{"k":"犬飼犬也","n":13},{"k":"星音ユウ","n":14},{"k":"シロベア","n":15},{"k":"バケネコ","n":18},{"k":"犬巻ソラ","n":20},{"k":"黒井獅音","n":21},{"k":"ワチャ公","n":22},{"k":"月元拓狼","n":24},{"k":"白黒悠遊","n":26},{"k":"高島ソラ","n":31},{"k":"ランテン","n":32},{"k":"銀琥ウル","n":37},{"k":"マルジイ","n":41},{"k":"マルジー","n":41},{"k":"水面音春","n":43},{"k":"黒鋼ハク","n":44},{"k":"フミヅキ","n":45},{"k":"ヌメネコ","n":48},{"k":"ヌメゲコ","n":48},{"k":"天魅狼牙","n":50},{"k":"夜空侑輝","n":51},{"k":"小憩ノア","n":52},{"k":"月詠ハロ","n":53},{"k":"フレディ","n":57},{"k":"コナロウ","n":58},{"k":"ミッチー","n":63},{"k":"咲山ナギ","n":65},{"k":"シャトラ","n":66},{"k":"熊上蒼暉","n":67},{"k":"化ケ猫","n":18},{"k":"葉月蓮","n":28},{"k":"天宮涼","n":38},{"k":"マル爺","n":41},{"k":"アレス","n":47},{"k":"コナ狼","n":58}]};
+  window.__SG_APP_VERSION__ = SG_CFG.appVersion || "v3.8";
   window.__SG_BUILD_STAMP__ = SG_CFG.buildStamp || "";
-  var __SG_OWNER_TAGS = ["サフガル工房", "ゲスト", "狼と羊工房", "焼肉ま工房", "小休み工房"];
   var __SG_CASH_DENOMS = [10000, 5000, 1000, 500, 100, 50, 10, 5, 1];
   window.__sgSyncImageAliases = function () {
     try {
@@ -1620,6 +1619,9 @@ var sizeMm = 10;
 
   function __sgParseTime(val) {
     if (!val) return 0;
+    if (typeof val === "number" && !isNaN(val)) {
+      return val < 1e12 ? val * 1000 : val;
+    }
     var t = Date.parse(String(val));
     return isNaN(t) ? 0 : t;
   }
@@ -2305,99 +2307,169 @@ var sizeMm = 10;
     });
     setTimeout(function () {
       try { if (typeof window.__sgApplyGuestFilter === "function") window.__sgApplyGuestFilter(); } catch (e) {}
-    }, 120);
+      try { if (typeof window.__sgRefreshEventPill === "function") window.__sgRefreshEventPill(); } catch (e) {}
+    }, 160);
   }
 
-  /* ---- 別出品者モード＆出品者タグ状態管理 ---- */
-  var __SG_GUEST_KEY = "sg_guest_mode_v1";
-  var __SG_OWNER_KEY = "sg_owner_tags_v1";
+  /* ---- 共通：ID解析・シリーズ・キャラ番号ヘルパー ---- */
+  var __SG_SERIES_META = {
+    V: { order: 1, label: "ケモV", longLabel: "ケモVキーホルダー" },
+    B: { order: 2, label: "ブラりん", longLabel: "ケモブラりん" },
+    K: { order: 3, label: "缶バッジ", longLabel: "ケモカン（缶バッジ）" },
+    I: { order: 4, label: "イモン", longLabel: "おもしろイモン" },
+    G: { order: 5, label: "ガオガオ", longLabel: "ガオガオコレクション" },
+    OTHER: { order: 9, label: "その他", longLabel: "パーツ・その他" }
+  };
+
+  function __sgNormMini(s) {
+    return String(s || "").normalize("NFKC")
+      .replace(/來/g, "来").replace(/冶/g, "治").replace(/㐂/g, "壱").replace(/混/g, "焜")
+      .replace(/嶋/g, "島").replace(/髙/g, "高")
+      .replace(/[\u3041-\u3096]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) + 0x60); })
+      .replace(/[\s・･._\-‐−「」『』()\[\]【】/／,、。]/g, "")
+      .toUpperCase();
+  }
+
+  function __sgParseProductSortMeta(p, fallbackText) {
+    var codeRaw = String((p && (p.code || p.id)) || "").trim();
+    var nameRaw = String((p && p.name) || fallbackText || "").trim();
+    var catRaw = String((p && (p.parentCategory || p.category || p.series)) || "").trim();
+
+    // シリーズ判定（まずID先頭英字、無ければ商品名・カテゴリ）
+    var series = "OTHER";
+    var num = 99999;
+    var variant = 0;
+
+    var mCode = codeRaw.match(/^([VBKIG])[\s_\-]?(\d+)(?:[_\-](\d+))?/i);
+    if (mCode) {
+      series = mCode[1].toUpperCase();
+      num = Number(mCode[2]);
+      variant = mCode[3] ? Number(mCode[3]) : 0;
+    } else {
+      var mAnyNum = codeRaw.match(/(\d+)(?:[_\-](\d+))?/);
+      if (mAnyNum) {
+        num = Number(mAnyNum[1]);
+        variant = mAnyNum[2] ? Number(mAnyNum[2]) : 0;
+      }
+      var normComb = __sgNormMini(nameRaw + " " + catRaw);
+      if (/ケモブラ|ブラリン|ブラギン/.test(normComb)) series = "B";
+      else if (/オモシロイモン|イモンコレ/.test(normComb)) series = "I";
+      else if (/ガオガオ/.test(normComb)) series = "G";
+      else if (/ケモカン|ケモ缶|缶バッジ|缶バッチ/.test(normComb)) series = "K";
+      else if (/ケモV|ケモブイ|キーホルダー|アクキー/.test(normComb)) series = "V";
+    }
+
+    // キャラ番号（IDに数値があればそれを優先、無ければ組み込みキャラ辞書で検索）
+    var charaNum = (mCode && !isNaN(num)) ? num : 99999;
+    if (charaNum === 99999 && Array.isArray(SG_CFG.charaLookup) && nameRaw) {
+      var nName = __sgNormMini(nameRaw)
+        .replace(/オモシロイモンコレクション|ガオガオアイコンシリーズ|ガオガオコレクション|ケモVキーホルダー|ケモブラリン|ケモカン/g, "");
+      for (var i = 0; i < SG_CFG.charaLookup.length; i++) {
+        var entry = SG_CFG.charaLookup[i];
+        if (entry && entry.k && nName.indexOf(entry.k) !== -1) {
+          charaNum = Number(entry.n);
+          break;
+        }
+      }
+    }
+
+    // 商品名先頭に番号がある場合（例: "02 虎來楽..."）を先頭番号として補完
+    var leadNum = num;
+    var mLead = nameRaw.match(/^\s*#?(\d{1,4})(?=[\s・._\-　])/);
+    if (!mCode && mLead) leadNum = Number(mLead[1]);
+
+    var meta = __SG_SERIES_META[series] || __SG_SERIES_META.OTHER;
+    return {
+      code: codeRaw,
+      series: series,
+      seriesOrder: meta.order,
+      seriesLabel: meta.longLabel,
+      leadNum: isNaN(leadNum) ? 99999 : leadNum,
+      charaNum: isNaN(charaNum) ? 99999 : charaNum,
+      variant: isNaN(variant) ? 0 : variant,
+      name: nameRaw
+    };
+  }
+
+  /* ---- シンプル版「サフガル工房メンバー」モード（点滅ゼロ設計） ---- */
+  var __SG_MEMBER_KEY = "sg_member_mode_v2";
   var __SG_STOCK_BACKUP_KEY = "sg_stock_backup_v1";
   var __SG_CASH_FLOAT_KEY = "sg_cash_float_v1";
   var __SG_UNDO_LOG_KEY = "sg_undo_log_v1";
+  var __SG_EVENT_SESS_KEY = "sg_event_sessions_v1";
+
+  window.__sgMutating = false;
+  function __sgWithDomGuard(fn) {
+    var prev = window.__sgMutating;
+    window.__sgMutating = true;
+    try {
+      return fn();
+    } finally {
+      window.__sgMutating = prev;
+    }
+  }
+
+  function __sgIsOwnEl(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.id && /^sg-/.test(el.id)) return true;
+    if (el.hasAttribute && (
+      el.hasAttribute("data-sg-guest-btn") ||
+      el.hasAttribute("data-sg-deposit-clear") ||
+      el.hasAttribute("data-sg-inv-toolbar") ||
+      el.hasAttribute("data-sg-inv-stepper")
+    )) return true;
+    if (el.closest && el.closest("#sg-ver-badge, #sg-event-pill, #sg-guest-banner, #sg-util-modal, #sg-export-modal, #sg-cash-modal, #sg-event-modal, #sg-mini-toast-wrap, [data-sg-inv-toolbar], [data-sg-inv-stepper]")) {
+      return true;
+    }
+    return false;
+  }
+
+  function __sgSetTextIfDiff(el, txt) {
+    if (!el) return;
+    if (el.textContent !== txt) el.textContent = txt;
+  }
+
+  function __sgSetAttrIfDiff(el, attr, val) {
+    if (!el) return;
+    if (val === null || val === undefined) {
+      if (el.hasAttribute(attr)) el.removeAttribute(attr);
+    } else {
+      var s = String(val);
+      if (el.getAttribute(attr) !== s) el.setAttribute(attr, s);
+    }
+  }
 
   function __sgLoadGuestState() {
     try {
-      var raw = localStorage.getItem(__SG_GUEST_KEY);
+      var raw = localStorage.getItem(__SG_MEMBER_KEY);
       if (raw) {
         var obj = JSON.parse(raw);
         if (obj && typeof obj === "object") {
           return {
             active: Boolean(obj.active),
             snapshotIds: Array.isArray(obj.snapshotIds) ? obj.snapshotIds.map(String) : [],
-            snapshotAt: obj.snapshotAt || "",
-            displayFilter: obj.displayFilter || "__NON_SAFUGARU__"
+            snapshotAt: obj.snapshotAt || ""
+          };
+        }
+      }
+      // 旧キー(sg_guest_mode_v1)からの移行（snapshotIdsだけ引き継ぎ）
+      var oldRaw = localStorage.getItem("sg_guest_mode_v1");
+      if (oldRaw) {
+        var oldObj = JSON.parse(oldRaw);
+        if (oldObj && Array.isArray(oldObj.snapshotIds) && oldObj.snapshotIds.length > 0) {
+          return {
+            active: false,
+            snapshotIds: oldObj.snapshotIds.map(String),
+            snapshotAt: oldObj.snapshotAt || ""
           };
         }
       }
     } catch (e) {}
-    return { active: false, snapshotIds: [], snapshotAt: "", displayFilter: "__NON_SAFUGARU__" };
+    return { active: false, snapshotIds: [], snapshotAt: "" };
   }
 
   function __sgSaveGuestState(st) {
-    try { localStorage.setItem(__SG_GUEST_KEY, JSON.stringify(st)); } catch (e) {}
-  }
-
-  function __sgLoadOwnerState() {
-    try {
-      var raw = localStorage.getItem(__SG_OWNER_KEY);
-      if (raw) {
-        var obj = JSON.parse(raw);
-        if (obj && typeof obj === "object") {
-          return {
-            map: (obj.map && typeof obj.map === "object") ? obj.map : {},
-            activeNewTag: __SG_OWNER_TAGS.indexOf(obj.activeNewTag) !== -1 ? obj.activeNewTag : "ゲスト"
-          };
-        }
-      }
-    } catch (e) {}
-    return { map: {}, activeNewTag: "ゲスト" };
-  }
-
-  function __sgSaveOwnerState(st) {
-    try { localStorage.setItem(__SG_OWNER_KEY, JSON.stringify(st)); } catch (e) {}
-  }
-
-  function __sgResolveProductOwner(p, guestState, seedIdSet, ownerState, itemIdHint) {
-    var oState = ownerState || __sgLoadOwnerState();
-    var ids = [];
-    if (itemIdHint) ids.push(String(itemIdHint).trim());
-    if (p) {
-      __sgCollectIds(p).forEach(function (id) {
-        if (ids.indexOf(id) === -1) ids.push(id);
-      });
-    }
-    // 1) 明示的に設定された出品者タグを最優先
-    for (var i = 0; i < ids.length; i++) {
-      var savedTag = oState.map[ids[i]];
-      if (savedTag && __SG_OWNER_TAGS.indexOf(savedTag) !== -1) return savedTag;
-    }
-    // 2) 商品オブジェクト自体に owner / sellerTag が入っていれば採用
-    if (p) {
-      var propTag = p.owner || p.sellerTag || p.exhibitor || "";
-      if (propTag && __SG_OWNER_TAGS.indexOf(propTag) !== -1) return propTag;
-    }
-    // 3) 既存スナップショットまたは seed_data 由来なら「サフガル工房」
-    var gState = guestState || __sgLoadGuestState();
-    var sSet = seedIdSet || __sgBuildSeedIdSet();
-    var snapSet = Object.create(null);
-    gState.snapshotIds.forEach(function (id) { snapSet[String(id)] = true; });
-    for (var j = 0; j < ids.length; j++) {
-      if (snapSet[ids[j]] || sSet[ids[j]]) return "サフガル工房";
-    }
-    // 4) スナップショット取得後に追加された新規商品はデフォルトタグ（既定: ゲスト）
-    if (gState.snapshotIds.length > 0) return oState.activeNewTag || "ゲスト";
-    return "サフガル工房";
-  }
-
-  function __sgSetProductOwner(p, tag, ownerState) {
-    if (!p || __SG_OWNER_TAGS.indexOf(tag) === -1) return;
-    var oState = ownerState || __sgLoadOwnerState();
-    var ids = __sgCollectIds(p);
-    if (ids.length === 0) return;
-    ids.forEach(function (id) {
-      oState.map[id] = tag;
-    });
-    __sgSaveOwnerState(oState);
+    try { localStorage.setItem(__SG_MEMBER_KEY, JSON.stringify(st)); } catch (e) {}
   }
 
   function __sgBuildSeedIdSet() {
@@ -2408,14 +2480,28 @@ var sizeMm = 10;
     return set;
   }
 
-  function __sgIsProductHiddenByGuest(p, guestState, seedIdSet, ownerState) {
-    if (!guestState || !guestState.active || !p) return false;
-    var owner = __sgResolveProductOwner(p, guestState, seedIdSet, ownerState);
-    var flt = guestState.displayFilter || "__NON_SAFUGARU__";
-    if (flt === "__NON_SAFUGARU__") {
-      return owner === "サフガル工房";
+  function __sgBuildDefaultIdSet(guestState, seedIdSet) {
+    var set = Object.create(null);
+    var sSet = seedIdSet || __sgBuildSeedIdSet();
+    Object.keys(sSet).forEach(function (k) { set[k] = true; });
+    if (guestState && Array.isArray(guestState.snapshotIds)) {
+      guestState.snapshotIds.forEach(function (id) {
+        var s = String(id || "").trim();
+        if (s) set[s] = true;
+      });
     }
-    return owner !== flt;
+    return set;
+  }
+
+  // ON時はデフォルト（seed_data＋基準スナップショット）に含まれる商品をすべて非表示にし、新規追加商品のみ表示
+  function __sgIsProductHiddenByGuest(p, guestState, seedIdSet) {
+    if (!guestState || !guestState.active || !p) return false;
+    var defaultSet = __sgBuildDefaultIdSet(guestState, seedIdSet);
+    var ids = __sgCollectIds(p);
+    for (var i = 0; i < ids.length; i++) {
+      if (defaultSet[ids[i]]) return true;
+    }
+    return false;
   }
 
   async function __sgCaptureAllExistingIds() {
@@ -2428,12 +2514,8 @@ var sizeMm = 10;
       set[s] = true;
       out.push(s);
     }
-    src.master.forEach(function (entry) {
-      __sgCollectIds(entry.p).forEach(add);
-    });
-    src.seedList.forEach(function (p) {
-      __sgCollectIds(p).forEach(add);
-    });
+    src.master.forEach(function (entry) { __sgCollectIds(entry.p).forEach(add); });
+    src.seedList.forEach(function (p) { __sgCollectIds(p).forEach(add); });
     return out;
   }
 
@@ -2447,14 +2529,13 @@ var sizeMm = 10;
       }
       st.active = true;
       __sgSaveGuestState(st);
-      var label = st.displayFilter === "__NON_SAFUGARU__" ? "サフガル工房を非表示" : (st.displayFilter + " のみ表示");
-      __sgMiniToast("別出品者モードON：" + label + "にしました", "indigo");
+      __sgMiniToast("サフガル工房メンバーON：新規追加商品のみ表示します", "indigo");
     } else {
       st.active = false;
       __sgSaveGuestState(st);
-      __sgMiniToast("別出品者モードOFF：すべての商品を表示しました", "info");
+      __sgMiniToast("通常表示に戻しました（全商品を表示）", "info");
     }
-    await __sgApplyGuestFilter();
+    await window.__sgApplyGuestFilter();
     __sgSyncGuestButtonsAndBanner();
   }
 
@@ -2464,231 +2545,230 @@ var sizeMm = 10;
     st.snapshotAt = new Date().toLocaleString("ja-JP");
     st.active = true;
     __sgSaveGuestState(st);
-    await __sgApplyGuestFilter();
+    await window.__sgApplyGuestFilter();
     __sgSyncGuestButtonsAndBanner();
-    __sgMiniToast("現在の全 " + st.snapshotIds.length + " IDを「サフガル工房」基準に更新しました", "indigo");
+    __sgMiniToast("今の全 " + st.snapshotIds.length + " IDを非表示基準に更新しました", "indigo");
   }
 
+  var __sgGuestApplying = false;
   window.__sgApplyGuestFilter = async function () {
-    if (SG_CFG.enableGuestMode === false) return;
-    var st = __sgLoadGuestState();
-    var oState = __sgLoadOwnerState();
+    if (SG_CFG.enableGuestMode === false || __sgGuestApplying) return;
+    __sgGuestApplying = true;
+    try {
+      var st = __sgLoadGuestState();
+      var roots = document.querySelectorAll(
+        "#register-view, #view-register, #tab-register, #pos-view, #inventory-view, #view-inventory, #tab-inventory, " +
+        "#product-grid, #register-grid, #inventory-list, #pos-grid, .register-grid, .product-grid, .inventory-list, main"
+      );
+      var cardSelector = "[data-product-id], [data-id], [data-code], [data-sku], [data-item-id], .product-card, .item-card, .reg-item, .pos-item, .inventory-item, .inventory-row, .product-row, tr";
 
-    // まず既存の非表示マークを全解除
-    var prev = document.querySelectorAll("[data-sg-guest-hidden='1']");
-    for (var pIdx = 0; pIdx < prev.length; pIdx++) {
-      prev[pIdx].removeAttribute("data-sg-guest-hidden");
-    }
-    if (!st.active) {
-      __sgSyncGuestButtonsAndBanner();
-      return;
-    }
-
-    var seedSet = __sgBuildSeedIdSet();
-    var src = await __sgLoadProductSources();
-    var hiddenIds = Object.create(null);
-    var visibleIds = Object.create(null);
-    var hiddenNames = Object.create(null);
-    var visibleNames = Object.create(null);
-
-    src.master.forEach(function (entry) {
-      var p = entry.p;
-      if (!p) return;
-      var nm = String(p.name || "").trim();
-      var isHidden = __sgIsProductHiddenByGuest(p, st, seedSet, oState);
-      if (isHidden) {
-        __sgCollectIds(p).forEach(function (id) { hiddenIds[id] = true; });
-        if (nm) hiddenNames[nm] = true;
-      } else {
-        __sgCollectIds(p).forEach(function (id) { visibleIds[id] = true; });
-        if (nm) visibleNames[nm] = true;
-      }
-    });
-    src.seedList.forEach(function (p) {
-      if (!p) return;
-      var isHidden = __sgIsProductHiddenByGuest(p, st, seedSet, oState);
-      var nm = String(p.name || "").trim();
-      if (isHidden) {
-        __sgCollectIds(p).forEach(function (id) { if (!visibleIds[id]) hiddenIds[id] = true; });
-        if (nm && !visibleNames[nm]) hiddenNames[nm] = true;
-      } else {
-        __sgCollectIds(p).forEach(function (id) { visibleIds[id] = true; });
-        if (nm) visibleNames[nm] = true;
-      }
-    });
-
-    // 安全な商品カード・一覧行のみを非表示にする（親コンテナやカート・モーダルは絶対に隠さない）
-    var roots = document.querySelectorAll(
-      "#register-view, #view-register, #tab-register, #pos-view, #inventory-view, #view-inventory, #tab-inventory, " +
-      "#product-grid, #register-grid, #inventory-list, #pos-grid, .register-grid, .product-grid, .inventory-list, main"
-    );
-    var cardSelector = "[data-product-id], [data-id], [data-code], [data-sku], [data-item-id], .product-card, .item-card, .reg-item, .pos-item, .inventory-item, .inventory-row, .product-row, tr";
-    var visited = [];
-
-    function isProtectedEl(el) {
-      if (!el || el === document.body || el === document.documentElement) return true;
-      var tag = el.tagName ? el.tagName.toUpperCase() : "";
-      if (tag === "MAIN" || tag === "SECTION" || tag === "HEADER" || tag === "NAV" || tag === "FORM" || tag === "TABLE" || tag === "TBODY" || tag === "THEAD") return true;
-      if (el.closest("#sg-util-modal, #sg-export-modal, #sg-cash-modal, #sg-owner-modal, #sg-ver-badge, #sg-guest-banner, #cart, #cart-list, #cart-panel, .cart-panel, .cart-items, [id*='cart' i], [id*='modal' i], [id*='Modal'], .modal")) return true;
-      return false;
-    }
-
-    function hasMultipleCardsInside(el) {
-      var nested = el.querySelectorAll("[data-product-id], [data-id], [data-code], .product-card, .item-card");
-      return nested.length >= 2;
-    }
-
-    function getElIds(el) {
-      var out = [];
-      ["data-product-id", "data-id", "data-code", "data-sku", "data-item-id"].forEach(function (attr) {
-        var v = el.getAttribute(attr);
-        if (v) out.push(String(v).trim());
-      });
-      var oc = el.getAttribute("onclick") || "";
-      if (oc && /add|cart|edit|select|item|prod/i.test(oc)) {
-        var ms = oc.match(/["']([^"']{1,40})["']/g);
-        if (ms) {
-          ms.forEach(function (q) {
-            out.push(q.slice(1, -1).trim());
-          });
-        }
-      }
-      return out;
-    }
-
-    var hiddenNameList = Object.keys(hiddenNames).filter(function (nm) {
-      return nm.length >= 2 && !visibleNames[nm];
-    }).sort(function (a, b) { return b.length - a.length; });
-
-    for (var r = 0; r < roots.length; r++) {
-      var nodes = roots[r].querySelectorAll(cardSelector);
-      for (var ni = 0; ni < nodes.length; ni++) {
-        var el = nodes[ni];
-        if (visited.indexOf(el) !== -1) continue;
-        visited.push(el);
-        if (isProtectedEl(el)) continue;
-        if (el.tagName === "TR" && el.querySelector("th")) continue;
-        if (hasMultipleCardsInside(el)) continue;
-
-        var matchedHidden = false;
-        var elIds = getElIds(el);
-        if (elIds.length > 0) {
-          for (var ei = 0; ei < elIds.length; ei++) {
-            if (visibleIds[elIds[ei]]) { matchedHidden = false; break; }
-            if (hiddenIds[elIds[ei]]) { matchedHidden = true; }
+      if (!st.active) {
+        __sgWithDomGuard(function () {
+          var prev = document.querySelectorAll("[data-sg-guest-hidden='1']");
+          for (var i = 0; i < prev.length; i++) {
+            prev[i].removeAttribute("data-sg-guest-hidden");
           }
+        });
+        __sgSyncGuestButtonsAndBanner();
+        return;
+      }
+
+      var seedSet = __sgBuildSeedIdSet();
+      var defaultSet = __sgBuildDefaultIdSet(st, seedSet);
+      var src = await __sgLoadProductSources();
+
+      var hiddenIds = Object.create(null);
+      var visibleIds = Object.create(null);
+      var hiddenNames = Object.create(null);
+      var visibleNames = Object.create(null);
+
+      src.master.forEach(function (entry) {
+        var p = entry.p;
+        if (!p) return;
+        var nm = String(p.name || "").trim();
+        var ids = __sgCollectIds(p);
+        var isHidden = false;
+        for (var i = 0; i < ids.length; i++) {
+          if (defaultSet[ids[i]]) { isHidden = true; break; }
+        }
+        if (isHidden) {
+          ids.forEach(function (id) { hiddenIds[id] = true; });
+          if (nm) hiddenNames[nm] = true;
         } else {
-          var txt = (el.textContent || "").trim();
-          if (txt && txt.length <= 240) {
-            var isVisNamed = false;
-            var vKeys = Object.keys(visibleNames);
-            for (var vi = 0; vi < vKeys.length; vi++) {
-              if (vKeys[vi] && txt.indexOf(vKeys[vi]) !== -1) { isVisNamed = true; break; }
-            }
-            if (!isVisNamed) {
-              for (var hi = 0; hi < hiddenNameList.length; hi++) {
-                if (txt.indexOf(hiddenNameList[hi]) !== -1) { matchedHidden = true; break; }
+          ids.forEach(function (id) { visibleIds[id] = true; });
+          if (nm) visibleNames[nm] = true;
+        }
+      });
+      src.seedList.forEach(function (p) {
+        if (!p) return;
+        var nm = String(p.name || "").trim();
+        __sgCollectIds(p).forEach(function (id) {
+          if (!visibleIds[id]) hiddenIds[id] = true;
+        });
+        if (nm && !visibleNames[nm]) hiddenNames[nm] = true;
+      });
+
+      var hiddenNameList = Object.keys(hiddenNames).filter(function (nm) {
+        return nm.length >= 2 && !visibleNames[nm];
+      }).sort(function (a, b) { return b.length - a.length; });
+
+      function isProtectedEl(el) {
+        if (!el || el === document.body || el === document.documentElement) return true;
+        var tag = el.tagName ? el.tagName.toUpperCase() : "";
+        if (tag === "MAIN" || tag === "SECTION" || tag === "HEADER" || tag === "NAV" || tag === "FORM" || tag === "TABLE" || tag === "TBODY" || tag === "THEAD") return true;
+        if (el.closest("#sg-util-modal, #sg-export-modal, #sg-cash-modal, #sg-event-modal, #sg-ver-badge, #sg-event-pill, #sg-guest-banner, [data-sg-inv-toolbar], #cart, #cart-list, #cart-panel, .cart-panel, .cart-items, [id*='cart' i], [id*='modal' i], [id*='Modal'], .modal")) return true;
+        return false;
+      }
+
+      function hasMultipleCardsInside(el) {
+        return el.querySelectorAll("[data-product-id], [data-id], [data-code], .product-card, .item-card").length >= 2;
+      }
+
+      function getElIds(el) {
+        var out = [];
+        ["data-product-id", "data-id", "data-code", "data-sku", "data-item-id"].forEach(function (attr) {
+          var v = el.getAttribute(attr);
+          if (v) out.push(String(v).trim());
+        });
+        var oc = el.getAttribute("onclick") || "";
+        if (oc && /add|cart|edit|select|item|prod/i.test(oc)) {
+          var ms = oc.match(/["']([^"']{1,40})["']/g);
+          if (ms) ms.forEach(function (q) { out.push(q.slice(1, -1).trim()); });
+        }
+        return out;
+      }
+
+      // 差分更新（既存属性を一括解除しないため、画面が一切点滅しない）
+      __sgWithDomGuard(function () {
+        var seenSet = [];
+        for (var r = 0; r < roots.length; r++) {
+          var nodes = roots[r].querySelectorAll(cardSelector);
+          for (var ni = 0; ni < nodes.length; ni++) {
+            var el = nodes[ni];
+            if (seenSet.indexOf(el) !== -1) continue;
+            seenSet.push(el);
+            if (isProtectedEl(el)) continue;
+            if (el.tagName === "TR" && el.querySelector("th")) continue;
+            if (hasMultipleCardsInside(el)) continue;
+
+            var matchedHidden = false;
+            var elIds = getElIds(el);
+            if (elIds.length > 0) {
+              var anyVisible = false;
+              var anyHidden = false;
+              for (var ei = 0; ei < elIds.length; ei++) {
+                if (visibleIds[elIds[ei]]) { anyVisible = true; break; }
+                if (hiddenIds[elIds[ei]]) anyHidden = true;
+              }
+              matchedHidden = !anyVisible && anyHidden;
+            } else {
+              var txt = (el.textContent || "").trim();
+              if (txt && txt.length <= 240) {
+                var isVisNamed = false;
+                var vKeys = Object.keys(visibleNames);
+                for (var vi = 0; vi < vKeys.length; vi++) {
+                  if (vKeys[vi] && txt.indexOf(vKeys[vi]) !== -1) { isVisNamed = true; break; }
+                }
+                if (!isVisNamed) {
+                  for (var hi = 0; hi < hiddenNameList.length; hi++) {
+                    if (txt.indexOf(hiddenNameList[hi]) !== -1) { matchedHidden = true; break; }
+                  }
+                }
               }
             }
+            __sgSetAttrIfDiff(el, "data-sg-guest-hidden", matchedHidden ? "1" : null);
           }
         }
-
-        if (matchedHidden) {
-          el.setAttribute("data-sg-guest-hidden", "1");
-        }
-      }
+      });
+      __sgSyncGuestButtonsAndBanner();
+    } finally {
+      __sgGuestApplying = false;
     }
-    __sgSyncGuestButtonsAndBanner();
   };
 
   function __sgSyncGuestButtonsAndBanner() {
     if (SG_CFG.enableGuestMode === false) return;
     var st = __sgLoadGuestState();
-    var oState = __sgLoadOwnerState();
-    var modeText = st.displayFilter === "__NON_SAFUGARU__" ? "サフガル工房を隠す" : (st.displayFilter + "のみ");
 
-    var btns = document.querySelectorAll("[data-sg-guest-btn='1']");
-    for (var i = 0; i < btns.length; i++) {
-      var b = btns[i];
+    __sgWithDomGuard(function () {
+      var btns = document.querySelectorAll("[data-sg-guest-btn='1']");
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var nextTxt = st.active ? "サフガル工房メンバー: ON" : "サフガル工房メンバー";
+        __sgSetTextIfDiff(b, nextTxt);
+        var bg = st.active ? "rgb(79, 70, 229)" : "rgb(255, 255, 255)";
+        var col = st.active ? "rgb(255, 255, 255)" : "rgb(51, 65, 85)";
+        var bd = st.active ? "rgb(67, 56, 202)" : "rgb(203, 213, 225)";
+        if (b.style.backgroundColor !== bg) b.style.backgroundColor = bg;
+        if (b.style.color !== col) b.style.color = col;
+        if (b.style.borderColor !== bd) b.style.borderColor = bd;
+      }
+
+      var modalBtn = document.getElementById("sg-util-guest-toggle");
+      var modalMeta = document.getElementById("sg-util-guest-meta");
+      if (modalBtn) {
+        __sgSetTextIfDiff(modalBtn, st.active ? "ON（タップで全商品を表示に戻す）" : "OFF（タップで新規追加商品のみ表示）");
+        modalBtn.style.background = st.active ? "#4f46e5" : "#e2e8f0";
+        modalBtn.style.color = st.active ? "#ffffff" : "#0f172a";
+      }
+      if (modalMeta) {
+        __sgSetTextIfDiff(
+          modalMeta,
+          st.active
+            ? ("デフォルト商品（基準 " + st.snapshotIds.length + " ID）を非表示にし、ON後に新規追加した商品のみ表示中")
+            : "通常モード（すべての商品を表示しています）"
+        );
+      }
+
+      var banner = document.getElementById("sg-guest-banner");
       if (st.active) {
-        b.textContent = modeText + ": ON";
-        b.style.background = "#4f46e5";
-        b.style.color = "#ffffff";
-        b.style.borderColor = "#4338ca";
-      } else {
-        b.textContent = "サフガル工房を隠す";
-        b.style.background = "#ffffff";
-        b.style.color = "#334155";
-        b.style.borderColor = "#cbd5e1";
+        if (!banner) {
+          banner = document.createElement("div");
+          banner.id = "sg-guest-banner";
+          banner.style.cssText = "position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);z-index:8750;background:rgba(79,70,229,0.95);color:#fff;padding:7px 12px;border-radius:999px;font:700 11px/1.2 system-ui,-apple-system,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(79,70,229,0.32);max-width:94vw;";
+          banner.innerHTML = '<span>サフガル工房メンバー中（新規商品のみ）</span><button type="button" id="sg-guest-banner-off" style="background:#fff;color:#4338ca;border:none;border-radius:999px;padding:3px 9px;font:800 10px/1.2 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;">解除</button>';
+          document.body.appendChild(banner);
+          document.getElementById("sg-guest-banner-off").addEventListener("click", function () {
+            __sgToggleGuestMode(false);
+          });
+        }
+        if (banner.style.display !== "flex") banner.style.display = "flex";
+      } else if (banner && banner.style.display !== "none") {
+        banner.style.display = "none";
       }
-    }
-
-    var modalBtn = document.getElementById("sg-util-guest-toggle");
-    var modalMeta = document.getElementById("sg-util-guest-meta");
-    var fltSel = document.getElementById("sg-util-guest-filter");
-    var defTagSel = document.getElementById("sg-util-default-owner");
-    if (modalBtn) {
-      modalBtn.textContent = st.active ? "ON（タップで全表示に戻す）" : "OFF（タップで絞り込みON）";
-      modalBtn.style.background = st.active ? "#4f46e5" : "#e2e8f0";
-      modalBtn.style.color = st.active ? "#ffffff" : "#0f172a";
-    }
-    if (fltSel) fltSel.value = st.displayFilter || "__NON_SAFUGARU__";
-    if (defTagSel) defTagSel.value = oState.activeNewTag || "ゲスト";
-    if (modalMeta) {
-      modalMeta.textContent = st.active
-        ? ("別出品者モード中（表示: " + (st.displayFilter === "__NON_SAFUGARU__" ? "サフガル工房以外すべて" : st.displayFilter) + "）／ 基準ID: " + st.snapshotIds.length + "件")
-        : "通常モード（すべての出品者の商品を表示しています）";
-    }
-
-    var banner = document.getElementById("sg-guest-banner");
-    if (st.active) {
-      if (!banner) {
-        banner = document.createElement("div");
-        banner.id = "sg-guest-banner";
-        banner.style.cssText = "position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);z-index:8750;background:rgba(79,70,229,0.94);color:#fff;padding:7px 12px;border-radius:999px;font:700 11px/1.2 system-ui,-apple-system,sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(79,70,229,0.35);max-width:94vw;";
-        banner.innerHTML = '<span id="sg-guest-banner-label">👤 別出品者モード中</span><button type="button" id="sg-guest-banner-off" style="background:#fff;color:#4338ca;border:none;border-radius:999px;padding:3px 9px;font:800 10px/1.2 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;">解除</button>';
-        document.body.appendChild(banner);
-        document.getElementById("sg-guest-banner-off").addEventListener("click", function () {
-          __sgToggleGuestMode(false);
-        });
-      }
-      var lbl = document.getElementById("sg-guest-banner-label");
-      if (lbl) lbl.textContent = "👤 " + (st.displayFilter === "__NON_SAFUGARU__" ? "別出品者モード中" : (st.displayFilter + " のみ表示中"));
-      banner.style.display = "flex";
-    } else if (banner) {
-      banner.style.display = "none";
-    }
+    });
   }
 
   function __sgInjectGuestButtonNextToSoldOut() {
     if (SG_CFG.enableGuestMode === false) return;
-    var candidates = document.querySelectorAll("label, button, span, div");
-    for (var i = 0; i < candidates.length; i++) {
-      var el = candidates[i];
-      if (el.closest("#sg-util-modal, #sg-export-modal, #sg-cash-modal, #sg-owner-modal, #sg-guest-banner")) continue;
-      if (el.children.length > 2) continue;
-      var txt = (el.textContent || "").replace(/\s+/g, "");
-      if (!/^(?:売り切れ|売切|在庫切れ)(?:を|は)?隠す$/.test(txt)) continue;
+    __sgWithDomGuard(function () {
+      var candidates = document.querySelectorAll("label, button, span, div");
+      for (var i = 0; i < candidates.length; i++) {
+        var el = candidates[i];
+        if (__sgIsOwnEl(el)) continue;
+        if (el.children.length > 2) continue;
+        var txt = (el.textContent || "").replace(/\s+/g, "");
+        if (!/^(?:売り切れ|売切|在庫切れ)(?:を|は)?隠す$/.test(txt)) continue;
 
-      var anchor = el.closest("label, button") || el;
-      var parent = anchor.parentElement;
-      if (!parent) continue;
-      if (parent.querySelector("[data-sg-guest-btn='1']")) continue;
+        var anchor = el.closest("label, button") || el;
+        var parent = anchor.parentElement;
+        if (!parent || parent.querySelector("[data-sg-guest-btn='1']")) continue;
 
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.setAttribute("data-sg-guest-btn", "1");
-      btn.style.cssText = "margin-left:6px;padding:5px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font:700 11px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;touch-action:manipulation;vertical-align:middle;";
-      btn.textContent = "サフガル工房を隠す";
-      btn.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        ev.stopPropagation();
-        __sgToggleGuestMode();
-      });
-      if (anchor.nextSibling) parent.insertBefore(btn, anchor.nextSibling);
-      else parent.appendChild(btn);
-      __sgSyncGuestButtonsAndBanner();
-    }
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-sg-guest-btn", "1");
+        btn.style.cssText = "margin-left:6px;padding:5px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font:700 11px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0;touch-action:manipulation;vertical-align:middle;";
+        btn.textContent = "サフガル工房メンバー";
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          __sgToggleGuestMode();
+        });
+        if (anchor.nextSibling) parent.insertBefore(btn, anchor.nextSibling);
+        else parent.appendChild(btn);
+      }
+    });
+    __sgSyncGuestButtonsAndBanner();
   }
 
   /* ---- 預かり金ボタン加算式 ---- */
@@ -2724,7 +2804,7 @@ var sizeMm = 10;
 
   function __sgParseDepositBtnAmount(btn) {
     if (!btn) return 0;
-    if (btn.closest("#product-grid, #register-grid, .product-grid, .product-card, .item-card, .pos-item, #inventory-view, #view-inventory, #tab-inventory, #sales-view, #history-view, #events-view, #sg-util-modal, #sg-export-modal, #sg-cash-modal, #sg-owner-modal")) {
+    if (btn.closest("#product-grid, #register-grid, .product-grid, .product-card, .item-card, .pos-item, #inventory-view, #view-inventory, #tab-inventory, #sales-view, #history-view, #events-view, #sg-util-modal, #sg-export-modal, #sg-cash-modal, #sg-event-modal")) {
       return 0;
     }
     var rawAttr = btn.getAttribute("data-amount") || btn.getAttribute("data-deposit") || btn.getAttribute("data-value") || btn.getAttribute("data-add");
@@ -2859,29 +2939,30 @@ var sizeMm = 10;
       __sgMiniToast("対象の商品データが見つかりません", "warn");
       return;
     }
-    var bakItems = {};
-    var updatedCount = 0;
-    for (var i = 0; i < list.length; i++) {
-      var p = list[i];
-      var key = p.id != null ? String(p.id) : (p.code != null ? String(p.code) : "");
-      if (!key) continue;
-      var curStock = __sgReadStock(p);
-      var baseStock = curStock !== null ? curStock : 0;
-      bakItems[key] = baseStock;
-      p.stock = baseStock + 10;
-      await __sgSaveProductToDb(p);
-      __sgSyncProductToMemory(p, []);
-      updatedCount++;
-    }
+    var backupItems = {};
+    list.forEach(function (p) {
+      var id = p.id != null ? String(p.id) : "";
+      if (!id) return;
+      var cur = __sgReadStock(p);
+      backupItems[id] = cur !== null ? cur : 0;
+    });
     try {
       localStorage.setItem(__SG_STOCK_BACKUP_KEY, JSON.stringify({
         savedAt: new Date().toLocaleString("ja-JP"),
-        items: bakItems
+        items: backupItems
       }));
     } catch (e) {}
+
+    for (var i = 0; i < list.length; i++) {
+      var prod = list[i];
+      var curStock = __sgReadStock(prod);
+      prod.stock = (curStock !== null ? curStock : 0) + 10;
+      await __sgSaveProductToDb(prod);
+      __sgSyncProductToMemory(prod, []);
+    }
     __sgSyncStockBackupButton();
     __sgRefreshPosScreens();
-    __sgMiniToast("全 " + updatedCount + " 件の在庫を +10 しました", "info");
+    __sgMiniToast("全 " + list.length + " 商品の在庫を +10 しました", "info");
   }
 
   async function __sgRestoreStockBackup() {
@@ -2892,23 +2973,69 @@ var sizeMm = 10;
     }
     var src = await __sgLoadProductSources();
     var list = src.master.map(function (m) { return m.p; }).filter(Boolean);
-    var restoredCount = 0;
+    var count = 0;
     for (var i = 0; i < list.length; i++) {
       var p = list[i];
-      var key = p.id != null ? String(p.id) : (p.code != null ? String(p.code) : "");
-      if (!key || !Object.prototype.hasOwnProperty.call(bak.items, key)) continue;
-      p.stock = Number(bak.items[key]);
-      await __sgSaveProductToDb(p);
-      __sgSyncProductToMemory(p, []);
-      restoredCount++;
+      var id = p.id != null ? String(p.id) : "";
+      if (id && Object.prototype.hasOwnProperty.call(bak.items, id)) {
+        p.stock = bak.items[id];
+        await __sgSaveProductToDb(p);
+        __sgSyncProductToMemory(p, []);
+        count++;
+      }
     }
     try { localStorage.removeItem(__SG_STOCK_BACKUP_KEY); } catch (e) {}
     __sgSyncStockBackupButton();
     __sgRefreshPosScreens();
-    __sgMiniToast(restoredCount + " 件の在庫を直前の状態に復元しました", "info");
+    __sgMiniToast(count + " 商品の在庫をバックアップから復元しました", "info");
   }
 
-  /* ---- イベント別 売上集計＆出品者別精算表（現金のみ） ---- */
+  /* ---- イベントセッション管理（ワンタップ開始・終了＆タイムライン連動） ---- */
+  function __sgLoadEventSessions() {
+    try {
+      var raw = localStorage.getItem(__SG_EVENT_SESS_KEY);
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && Array.isArray(obj.sessions)) {
+          return {
+            activeSessionId: String(obj.activeSessionId || ""),
+            sessions: obj.sessions
+          };
+        }
+      }
+    } catch (e) {}
+    return { activeSessionId: "", sessions: [] };
+  }
+
+  function __sgSaveEventSessions(data) {
+    try { localStorage.setItem(__SG_EVENT_SESS_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function __sgGetActiveSession(data) {
+    var st = data || __sgLoadEventSessions();
+    if (!st.activeSessionId) return null;
+    for (var i = 0; i < st.sessions.length; i++) {
+      if (st.sessions[i] && st.sessions[i].id === st.activeSessionId) return st.sessions[i];
+    }
+    return null;
+  }
+
+  function __sgMatchSessionByTime(ms, data) {
+    var st = data || __sgLoadEventSessions();
+    if (!ms || !st.sessions.length) return null;
+    for (var i = st.sessions.length - 1; i >= 0; i--) {
+      var s = st.sessions[i];
+      if (!s) continue;
+      var startMs = __sgParseTime(s.startedAt);
+      var endMs = s.endedAt ? __sgParseTime(s.endedAt) : Infinity;
+      if (startMs && ms >= startMs - 1000 && ms <= endMs) {
+        return s;
+      }
+    }
+    return null;
+  }
+
+  /* ---- イベント別 売上集計（会計別・全商品個別・イベント別サマリー・現金のみ） ---- */
   function __sgCalcSaleTotal(sale) {
     if (!sale || typeof sale !== "object") return 0;
     var t = __sgParseNum(sale.total != null ? sale.total : sale.amount);
@@ -2959,14 +3086,22 @@ var sizeMm = 10;
 
   function __sgFormatSaleDate(dtRaw) {
     if (!dtRaw) return "";
-    var dObj = new Date(dtRaw);
+    var dObj = new Date(typeof dtRaw === "number" && dtRaw < 1e12 ? dtRaw * 1000 : dtRaw);
     if (!isNaN(dObj.getTime())) return dObj.toLocaleString("ja-JP");
     return String(dtRaw);
+  }
+
+  function __sgFormatShortTime(dtRaw) {
+    if (!dtRaw) return "--:--";
+    var dObj = new Date(typeof dtRaw === "number" && dtRaw < 1e12 ? dtRaw * 1000 : dtRaw);
+    if (isNaN(dObj.getTime())) return String(dtRaw);
+    return String(dObj.getHours()).padStart(2, "0") + ":" + String(dObj.getMinutes()).padStart(2, "0");
   }
 
   async function __sgCollectSalesDataset() {
     var salesInfo = await __sgDiscoverStoresData(["sales", "orders", "transactions", "receipts", "history"]);
     var eventsInfo = await __sgDiscoverStoresData(["events", "eventList"]);
+    var sessStore = __sgLoadEventSessions();
 
     var sales = salesInfo.rows || [];
     if (sales.length === 0) {
@@ -2990,6 +3125,13 @@ var sizeMm = 10;
     var eventNameById = Object.create(null);
     var eventNamesSet = Object.create(null);
     var activeEventName = "";
+
+    var activeSess = __sgGetActiveSession(sessStore);
+    if (activeSess && activeSess.name) activeEventName = activeSess.name;
+    sessStore.sessions.forEach(function (s) {
+      if (s && s.name) eventNamesSet[s.name] = true;
+    });
+
     events.forEach(function (ev) {
       if (!ev) return;
       var eid = String(ev.id != null ? ev.id : (ev.eventId != null ? ev.eventId : ""));
@@ -3001,17 +3143,22 @@ var sizeMm = 10;
 
     var pSrc = await __sgLoadProductSources();
     var prodById = Object.create(null);
+    var uniqueCatalog = [];
+    var catSeen = Object.create(null);
+
     pSrc.master.concat(pSrc.seedList.map(function (sp) { return { p: sp }; })).forEach(function (entry) {
       var p = entry.p;
       if (!p) return;
-      __sgCollectIds(p).forEach(function (id) {
+      var ids = __sgCollectIds(p);
+      ids.forEach(function (id) {
         if (!prodById[id]) prodById[id] = p;
       });
+      var primaryKey = String(p.code || p.id || "");
+      if (primaryKey && !catSeen[primaryKey]) {
+        catSeen[primaryKey] = true;
+        uniqueCatalog.push(p);
+      }
     });
-
-    var guestState = __sgLoadGuestState();
-    var ownerState = __sgLoadOwnerState();
-    var seedIdSet = __sgBuildSeedIdSet();
 
     var detailRows = [];
     var saleHeaders = [];
@@ -3020,56 +3167,79 @@ var sizeMm = 10;
 
     sales.forEach(function (sale, sIdx) {
       if (!sale || typeof sale !== "object") return;
-      var evId = String(sale.eventId != null ? sale.eventId : "");
-      var evName = String(sale.eventName || sale.event || (evId && eventNameById[evId]) || evId || "未分類イベント").trim();
-      eventNamesSet[evName] = true;
-
       var dtRaw = sale.createdAt || sale.date || sale.timestamp || sale.soldAt || sale.time || "";
       var dtMs = __sgParseTime(dtRaw);
+      var dtStr = __sgFormatSaleDate(dtRaw);
+      var dtShort = __sgFormatShortTime(dtRaw);
+
+      var evId = String(sale.eventId != null ? sale.eventId : "");
+      var rawEvName = String(sale.eventName || sale.event || (evId && eventNameById[evId]) || evId || "").trim();
+      var matchedSess = __sgMatchSessionByTime(dtMs, sessStore);
+      // セッション時間帯に一致した場合はセッション名を優先（元アプリがイベント名を持たなくても確実に集計される）
+      var evName = matchedSess ? matchedSess.name : (rawEvName || "未分類イベント");
+      eventNamesSet[evName] = true;
+
       if (dtMs >= latestSaleTime) {
         latestSaleTime = dtMs;
         latestEventFromSales = evName;
       }
-      var dtStr = __sgFormatSaleDate(dtRaw);
+
       var saleId = String(sale.id != null ? sale.id : ("S" + (sIdx + 1)));
       var items = __sgExtractSaleItems(sale);
       var saleQtySum = 0;
       var saleAmountSum = 0;
+      var summaryParts = [];
 
       items.forEach(function (it) {
         var pid = it.productId;
         var pObj = prodById[pid] || null;
         var pname = String(it.name || (pObj && pObj.name) || pid || "(不明)");
-        var pcat = String(it.category || (pObj && (pObj.parentCategory || pObj.category)) || "");
+        var pcode = String((pObj && (pObj.code || pObj.id)) || pid || "");
+        var meta = __sgParseProductSortMeta(pObj || { id: pcode, name: pname, category: it.category });
         var price = it.price || __sgParseNum(pObj ? pObj.price : 0) || 0;
         var qty = it.qty || 1;
         var sub = it.subtotal !== null ? it.subtotal : price * qty;
         var stock = pObj ? __sgReadStock(pObj) : null;
-        var owner = __sgResolveProductOwner(pObj, guestState, seedIdSet, ownerState, pid);
+
         saleQtySum += qty;
         saleAmountSum += sub;
+        summaryParts.push(pname + "×" + qty);
+
         detailRows.push({
           date: dtStr,
+          dateMs: dtMs,
           eventName: evName,
+          sessionId: matchedSess ? matchedSess.id : "",
           saleId: saleId,
-          productId: (pObj && pObj.code) || pid || saleId,
+          productId: pcode || saleId,
           name: pname,
-          category: pcat,
+          seriesLabel: meta.seriesLabel,
+          charaNum: meta.charaNum < 99999 ? meta.charaNum : "",
           price: price,
           qty: qty,
           subtotal: sub,
-          stock: stock !== null ? stock : "",
-          owner: owner
+          stock: stock !== null ? stock : ""
         });
       });
 
       var headerTotal = __sgParseNum(sale.total != null ? sale.total : sale.amount);
       saleHeaders.push({
+        date: dtStr,
+        shortTime: dtShort,
+        dateMs: dtMs,
         eventName: evName,
+        sessionId: matchedSess ? matchedSess.id : "",
         saleId: saleId,
         qty: saleQtySum,
-        total: headerTotal !== null ? headerTotal : saleAmountSum
+        total: headerTotal !== null ? headerTotal : saleAmountSum,
+        summary: summaryParts.join(" / ")
       });
+    });
+
+    // 会計履歴は新しい順に保持
+    saleHeaders.sort(function (a, b) {
+      if (a.dateMs !== b.dateMs) return b.dateMs - a.dateMs;
+      return String(b.saleId).localeCompare(String(a.saleId));
     });
 
     return {
@@ -3077,162 +3247,126 @@ var sizeMm = 10;
       activeEventName: activeEventName || latestEventFromSales || "",
       detailRows: detailRows,
       saleHeaders: saleHeaders,
+      catalog: uniqueCatalog,
+      sessions: sessStore.sessions,
       salesCount: sales.length
     };
   }
 
-  function __sgBuildExportTable(dataset, eventFilter, mode, ownerFilter) {
+  function __sgBuildExportTable(dataset, eventFilter, mode, includeUnsold) {
     var dRows = dataset.detailRows.filter(function (r) {
-      if (eventFilter !== "__ALL__" && r.eventName !== eventFilter) return false;
-      if (ownerFilter && ownerFilter !== "__ALL__" && r.owner !== ownerFilter) return false;
-      return true;
+      return eventFilter === "__ALL__" || r.eventName === eventFilter;
     });
     var hRows = dataset.saleHeaders.filter(function (r) {
       return eventFilter === "__ALL__" || r.eventName === eventFilter;
     });
 
-    var stats;
-    if (ownerFilter && ownerFilter !== "__ALL__") {
-      var txSet = Object.create(null);
-      var oQty = 0;
-      var oAmt = 0;
-      dRows.forEach(function (r) {
-        txSet[r.saleId] = true;
-        oQty += Number(r.qty) || 0;
-        oAmt += Number(r.subtotal) || 0;
-      });
-      stats = { txCount: Object.keys(txSet).length, totalQty: oQty, totalAmount: oAmt };
-    } else {
-      stats = {
-        txCount: hRows.length,
-        totalQty: dRows.reduce(function (s, r) { return s + (Number(r.qty) || 0); }, 0),
-        totalAmount: hRows.reduce(function (s, r) { return s + (Number(r.total) || 0); }, 0)
-      };
-    }
+    var stats = {
+      txCount: hRows.length,
+      totalQty: hRows.reduce(function (s, r) { return s + (Number(r.qty) || 0); }, 0),
+      totalAmount: hRows.reduce(function (s, r) { return s + (Number(r.total) || 0); }, 0)
+    };
 
-    // 出品者別精算カードの集計
-    var ownerCardMap = Object.create(null);
-    dRows.forEach(function (r) {
-      if (!ownerCardMap[r.owner]) ownerCardMap[r.owner] = { owner: r.owner, qty: 0, total: 0 };
-      ownerCardMap[r.owner].qty += Number(r.qty) || 0;
-      ownerCardMap[r.owner].total += Number(r.subtotal) || 0;
-    });
-    var ownerCards = Object.keys(ownerCardMap).map(function (k) { return ownerCardMap[k]; }).sort(function (a, b) {
-      var ia = __SG_OWNER_TAGS.indexOf(a.owner);
-      var ib = __SG_OWNER_TAGS.indexOf(b.owner);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-    });
-
-    if (mode === "owner") {
-      var oMap = Object.create(null);
-      dRows.forEach(function (r) {
-        var key = r.eventName + "\0" + r.owner;
-        if (!oMap[key]) {
-          oMap[key] = { eventName: r.eventName, owner: r.owner, qty: 0, subtotal: 0, items: Object.create(null), txSet: Object.create(null) };
-        }
-        oMap[key].qty += Number(r.qty) || 0;
-        oMap[key].subtotal += Number(r.subtotal) || 0;
-        oMap[key].txSet[r.saleId] = true;
-        oMap[key].items[r.name] = (oMap[key].items[r.name] || 0) + (Number(r.qty) || 0);
-      });
-      var ownerRows = Object.keys(oMap).map(function (k) { return oMap[k]; }).sort(function (a, b) {
-        if (a.eventName !== b.eventName) return a.eventName.localeCompare(b.eventName, "ja");
-        var ia = __SG_OWNER_TAGS.indexOf(a.owner);
-        var ib = __SG_OWNER_TAGS.indexOf(b.owner);
-        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      }).map(function (g) {
-        var itemKeys = Object.keys(g.items);
-        var breakdown = itemKeys.map(function (nm) { return nm + "×" + g.items[nm]; }).join(" / ");
-        return [g.eventName, g.owner, Object.keys(g.txSet).length, g.qty, g.subtotal, itemKeys.length, breakdown];
-      });
+    // 1) 会計ごとの集計（1回の会計で何点売れて現金いくらだったか）
+    if (mode === "receipt") {
       return {
-        headers: ["イベント名", "出品者", "関係会計数", "販売点数", "現金売上合計（精算額）", "商品種類数", "商品内訳"],
-        rows: ownerRows,
-        stats: stats,
-        ownerCards: ownerCards
+        headers: ["日時", "イベント名", "会計ID", "販売点数", "現金売上金額", "購入商品内訳"],
+        rows: hRows.map(function (h) {
+          return [h.date, h.eventName, h.saleId, h.qty, h.total, h.summary];
+        }),
+        stats: stats
       };
     }
 
-    if (mode === "summary") {
+    // 2) イベント別サマリー
+    if (mode === "events") {
       var evMap = Object.create(null);
-      if (ownerFilter && ownerFilter !== "__ALL__") {
-        dRows.forEach(function (r) {
-          if (!evMap[r.eventName]) evMap[r.eventName] = { eventName: r.eventName, txSet: Object.create(null), qty: 0, total: 0 };
-          var e = evMap[r.eventName];
-          e.txSet[r.saleId] = true;
-          e.qty += Number(r.qty) || 0;
-          e.total += Number(r.subtotal) || 0;
-        });
-        return {
-          headers: ["イベント名", "会計件数", "販売点数", "現金売上合計"],
-          rows: Object.keys(evMap).sort().map(function (k) {
-            var e = evMap[k];
-            return [e.eventName, Object.keys(e.txSet).length, e.qty, e.total];
-          }),
-          stats: stats,
-          ownerCards: ownerCards
-        };
-      }
+      dataset.sessions.forEach(function (s) {
+        if (!s || !s.name) return;
+        if (eventFilter !== "__ALL__" && s.name !== eventFilter) return;
+        var period = (s.startedAt ? __sgFormatSaleDate(s.startedAt) : "") + " 〜 " + (s.endedAt ? __sgFormatSaleDate(s.endedAt) : "開催中");
+        evMap[s.name] = { eventName: s.name, period: period, tx: 0, qty: 0, total: 0 };
+      });
       hRows.forEach(function (h) {
-        if (!evMap[h.eventName]) evMap[h.eventName] = { eventName: h.eventName, tx: 0, qty: 0, total: 0 };
+        if (!evMap[h.eventName]) {
+          evMap[h.eventName] = { eventName: h.eventName, period: "-", tx: 0, qty: 0, total: 0 };
+        }
         var e = evMap[h.eventName];
         e.tx++;
         e.qty += Number(h.qty) || 0;
         e.total += Number(h.total) || 0;
       });
       return {
-        headers: ["イベント名", "会計件数", "販売点数", "現金売上合計"],
+        headers: ["イベント名", "開催期間", "会計件数", "販売点数", "現金売上合計", "平均会計額"],
         rows: Object.keys(evMap).sort().map(function (k) {
           var e = evMap[k];
-          return [e.eventName, e.tx, e.qty, e.total];
+          var avg = e.tx > 0 ? Math.round(e.total / e.tx) : 0;
+          return [e.eventName, e.period, e.tx, e.qty, e.total, avg];
         }),
-        stats: stats,
-        ownerCards: ownerCards
+        stats: stats
       };
     }
 
-    if (mode === "detail") {
-      return {
-        headers: ["日時", "イベント名", "会計ID", "商品ID", "商品名", "カテゴリ", "単価", "数量", "小計", "出品者"],
-        rows: dRows.map(function (r) {
-          return [r.date, r.eventName, r.saleId, r.productId, r.name, r.category, r.price, r.qty, r.subtotal, r.owner];
-        }),
-        stats: stats,
-        ownerCards: ownerCards
-      };
-    }
-
-    // 商品別集計（イベント × 商品）
+    // 3) 全商品の個別集計表（何が何個売れて全部でいくらになったか）
     var pMap = Object.create(null);
+    if (includeUnsold) {
+      dataset.catalog.forEach(function (p) {
+        if (!p) return;
+        var pid = String(p.code || p.id || "");
+        if (!pid) return;
+        var meta = __sgParseProductSortMeta(p);
+        var stk = __sgReadStock(p);
+        pMap[pid] = {
+          productId: pid,
+          name: String(p.name || pid),
+          seriesOrder: meta.seriesOrder,
+          seriesLabel: meta.seriesLabel,
+          leadNum: meta.leadNum,
+          variant: meta.variant,
+          charaNum: meta.charaNum < 99999 ? meta.charaNum : "",
+          price: __sgParseNum(p.price) || 0,
+          qty: 0,
+          subtotal: 0,
+          stock: stk !== null ? stk : ""
+        };
+      });
+    }
+
     dRows.forEach(function (r) {
-      var key = r.eventName + "\0" + r.productId + "\0" + r.name + "\0" + r.owner;
+      var key = String(r.productId || r.name);
       if (!pMap[key]) {
+        var meta = __sgParseProductSortMeta({ id: r.productId, name: r.name });
         pMap[key] = {
-          eventName: r.eventName,
           productId: r.productId,
           name: r.name,
-          category: r.category,
+          seriesOrder: meta.seriesOrder,
+          seriesLabel: r.seriesLabel || meta.seriesLabel,
+          leadNum: meta.leadNum,
+          variant: meta.variant,
+          charaNum: r.charaNum !== "" ? r.charaNum : (meta.charaNum < 99999 ? meta.charaNum : ""),
           price: r.price,
           qty: 0,
           subtotal: 0,
-          stock: r.stock,
-          owner: r.owner
+          stock: r.stock
         };
       }
       pMap[key].qty += Number(r.qty) || 0;
       pMap[key].subtotal += Number(r.subtotal) || 0;
     });
-    var aggRows = Object.keys(pMap).map(function (k) { return pMap[k]; }).sort(function (a, b) {
-      if (a.eventName !== b.eventName) return a.eventName.localeCompare(b.eventName, "ja");
-      return b.subtotal - a.subtotal;
-    }).map(function (g) {
-      return [g.eventName, g.productId, g.name, g.category, g.price, g.qty, g.subtotal, g.stock, g.owner];
+
+    var sortedProducts = Object.keys(pMap).map(function (k) { return pMap[k]; }).sort(function (a, b) {
+      if (a.seriesOrder !== b.seriesOrder) return a.seriesOrder - b.seriesOrder;
+      if (a.leadNum !== b.leadNum) return a.leadNum - b.leadNum;
+      if (a.variant !== b.variant) return a.variant - b.variant;
+      return String(a.productId).localeCompare(String(b.productId), "ja");
     });
+
     return {
-      headers: ["イベント名", "商品ID", "商品名", "カテゴリ", "単価", "販売数量", "現金売上金額", "現在庫", "出品者"],
-      rows: aggRows,
-      stats: stats,
-      ownerCards: ownerCards
+      headers: ["商品ID", "商品名", "グッズ種別", "キャラ番号", "単価", "販売個数", "現金売上合計", "現在庫"],
+      rows: sortedProducts.map(function (g) {
+        return [g.productId, g.name, g.seriesLabel, g.charaNum, g.price, g.qty, g.subtotal, g.stock];
+      }),
+      stats: stats
     };
   }
 
@@ -3412,6 +3546,7 @@ var sizeMm = 10;
     }
     addEvOpt("共通イベント");
     dataset.eventNames.forEach(addEvOpt);
+    dataset.sessions.forEach(function (s) { if (s && s.name) addEvOpt(s.name); });
     Object.keys(cashStore.byEvent || {}).forEach(addEvOpt);
     if (preferredEvent) addEvOpt(preferredEvent);
 
@@ -3762,208 +3897,797 @@ var sizeMm = 10;
     } catch (e) {}
 
     __sgRefreshPosScreens();
+    if (typeof window.__sgRefreshEventPill === "function") window.__sgRefreshEventPill();
     __sgMiniToast("直前の会計（¥" + total.toLocaleString() + "）を取り消し、在庫を復元しました", "info");
     return { ok: true, total: total, restoredCount: restoredItems.length };
   }
 
-  /* ---- 出品者タグ管理モーダル ---- */
-  window.__sgOpenOwnerTagModal = async function () {
-    var existing = document.getElementById("sg-owner-modal");
+  /* ---- 在庫タブ：ソート機能（先頭番号／キャラ／グッズ別）＆「−／＋」ボタン ---- */
+  window.__sgInvState = window.__sgInvState || {
+    sort: "default",     // "default" | "num" | "chara" | "series"
+    dir: "asc",          // "asc" | "desc"
+    seriesFilter: "ALL"  // "ALL" | "V" | "B" | "K" | "I" | "G" | "OTHER"
+  };
+  var __sgInvPendingStock = Object.create(null);
+
+  function __sgFindInventoryContainer() {
+    var explicit = document.querySelectorAll("#inventory-view, #view-inventory, #tab-inventory, [data-view='inventory'], [data-tab='inventory'], .inventory-view, #inventory-panel, #inventory-section");
+    for (var i = 0; i < explicit.length; i++) {
+      var root = explicit[i];
+      if (!root || __sgIsOwnEl(root)) continue;
+      if (root.offsetParent === null && window.getComputedStyle(root).display === "none") continue;
+      return root;
+    }
+
+    // フォールバック：画面に「在庫」タブがアクティブ表示されていて、編集ボタンが並んでいる領域を検出
+    var editBtns = document.querySelectorAll("button");
+    var invBtns = [];
+    for (var b = 0; b < editBtns.length; b++) {
+      var btn = editBtns[b];
+      if (__sgIsOwnEl(btn)) continue;
+      if (btn.closest("#register-view, #view-register, #tab-register, #pos-view, #sales-view, #history-view, #events-view, #cart, .modal, [id*='modal' i], [id*='Modal']")) continue;
+      if (btn.offsetParent === null) continue;
+      var t = (btn.textContent || "").replace(/\s+/g, "");
+      if (t === "編集" || (btn.getAttribute("data-action") || "").toLowerCase() === "edit") {
+        invBtns.push(btn);
+      }
+    }
+    if (invBtns.length >= 2) {
+      var cur = invBtns[0].parentElement;
+      for (var d = 0; d < 6 && cur && cur !== document.body; d++) {
+        var cnt = 0;
+        for (var k = 0; k < invBtns.length; k++) {
+          if (cur.contains(invBtns[k])) cnt++;
+        }
+        if (cnt >= Math.min(2, invBtns.length)) {
+          return cur.parentElement || cur;
+        }
+        cur = cur.parentElement;
+      }
+    }
+    return null;
+  }
+
+  function __sgFindInventoryListEl(invRoot) {
+    if (!invRoot) return null;
+    var direct = invRoot.querySelector("#inventory-list, #inventory-grid, #stock-list, .inventory-list, .stock-list, tbody");
+    if (direct && direct.children.length > 0) return direct;
+
+    // 「編集」ボタンを最も多く含む直近の共通親リスト要素を採用
+    var btns = invRoot.querySelectorAll("button");
+    var candidates = [];
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      if (__sgIsOwnEl(btn)) continue;
+      var t = (btn.textContent || "").replace(/\s+/g, "");
+      if (t === "編集" || (btn.getAttribute("data-action") || "").toLowerCase() === "edit") {
+        candidates.push(btn);
+      }
+    }
+    if (candidates.length === 0) return null;
+    if (candidates.length === 1) {
+      var row = candidates[0].closest("tr, li, .inventory-item, .inventory-row, .product-row, .card, [data-product-id], [data-id]");
+      return row ? row.parentElement : null;
+    }
+
+    var p = candidates[0].parentElement;
+    while (p && p !== invRoot.parentElement && p !== document.body) {
+      var hits = 0;
+      for (var c = 0; c < candidates.length; c++) {
+        if (p.contains(candidates[c])) hits++;
+      }
+      if (hits === candidates.length && p.children.length >= 2) return p;
+      p = p.parentElement;
+    }
+    return null;
+  }
+
+  function __sgFindEditBtnInsideCard(card) {
+    var btns = card.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (__sgIsOwnEl(b)) continue;
+      var txt = (b.textContent || "").replace(/\s+/g, "");
+      if (txt === "編集" || (b.getAttribute("data-action") || "").toLowerCase() === "edit") {
+        return b;
+      }
+    }
+    return null;
+  }
+
+  function __sgMatchCardProduct(card, prodMapById, prodByName) {
+    var attrs = ["data-product-id", "data-id", "data-code", "data-sku", "data-item-id"];
+    var checkEls = [card];
+    var inner = card.querySelectorAll("[data-product-id], [data-id], [data-code], [onclick]");
+    for (var k = 0; k < inner.length; k++) checkEls.push(inner[k]);
+
+    for (var i = 0; i < checkEls.length; i++) {
+      var el = checkEls[i];
+      for (var a = 0; a < attrs.length; a++) {
+        var val = el.getAttribute(attrs[a]);
+        if (val && prodMapById[String(val).trim()]) return prodMapById[String(val).trim()];
+      }
+      var oc = el.getAttribute("onclick") || "";
+      if (oc) {
+        var ms = oc.match(/["']([^"']{1,40})["']/g);
+        if (ms) {
+          for (var m = 0; m < ms.length; m++) {
+            var qid = ms[m].slice(1, -1).trim();
+            if (prodMapById[qid]) return prodMapById[qid];
+          }
+        }
+      }
+    }
+
+    var txt = (card.textContent || "").trim();
+    var names = Object.keys(prodByName).sort(function (a, b) { return b.length - a.length; });
+    for (var ni = 0; ni < names.length; ni++) {
+      if (names[ni].length >= 2 && txt.indexOf(names[ni]) !== -1) {
+        return prodByName[names[ni]];
+      }
+    }
+    return null;
+  }
+
+  function __sgUpdateCardStockLabel(card, newStock) {
+    var stockNodes = card.querySelectorAll("[data-stock], .stock-count, .stock-value, .inv-stock");
+    for (var i = 0; i < stockNodes.length; i++) {
+      if (!__sgIsOwnEl(stockNodes[i])) {
+        __sgSetTextIfDiff(stockNodes[i], String(newStock));
+      }
+    }
+    var walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && __sgIsOwnEl(node.parentElement)) continue;
+      var s = node.nodeValue || "";
+      if (/在庫\s*[:：]?\s*\d+/.test(s)) {
+        var replaced = s.replace(/(在庫\s*[:：]?\s*)\d+/, "$1" + newStock);
+        if (replaced !== s) node.nodeValue = replaced;
+      } else if (/^残り\s*\d+/.test(s.trim())) {
+        var replaced2 = s.replace(/(残り\s*)\d+/, "$1" + newStock);
+        if (replaced2 !== s) node.nodeValue = replaced2;
+      }
+    }
+  }
+
+  function __sgApplyStepperBadgeStyle(valEl, stock) {
+    __sgSetTextIfDiff(valEl, String(stock));
+    var col = stock <= 0 ? "#dc2626" : (stock <= 2 ? "#d97706" : "#0f172a");
+    if (valEl.style.color !== col) valEl.style.color = col;
+  }
+
+  async function __sgAdjustOneProductStock(prod, delta, card, valEl) {
+    if (!prod) return;
+    var key = String(prod.id != null ? prod.id : (prod.code || ""));
+    var base = Object.prototype.hasOwnProperty.call(__sgInvPendingStock, key)
+      ? __sgInvPendingStock[key]
+      : (__sgReadStock(prod) !== null ? __sgReadStock(prod) : 0);
+    var next = Math.max(0, base + delta);
+    __sgInvPendingStock[key] = next;
+    prod.stock = next;
+
+    __sgWithDomGuard(function () {
+      __sgApplyStepperBadgeStyle(valEl, next);
+      __sgUpdateCardStockLabel(card, next);
+    });
+
+    await __sgSaveProductToDb(prod);
+    __sgSyncProductToMemory(prod, []);
+    setTimeout(function () {
+      if (__sgInvPendingStock[key] === next) delete __sgInvPendingStock[key];
+    }, 350);
+  }
+
+  function __sgApplyInventorySortAndFilter(listEl) {
+    if (!listEl) return;
+    var st = window.__sgInvState;
+    var children = Array.from(listEl.children);
+    var items = [];
+    children.forEach(function (el) {
+      if (el.tagName === "TR" && el.querySelector("th")) return;
+      if (__sgIsOwnEl(el)) return;
+      items.push(el);
+    });
+    if (items.length === 0) return;
+
+    __sgWithDomGuard(function () {
+      // シリーズフィルタ差分更新
+      items.forEach(function (el) {
+        var series = el.getAttribute("data-sg-inv-series") || "OTHER";
+        var hide = st.seriesFilter !== "ALL" && series !== st.seriesFilter;
+        __sgSetAttrIfDiff(el, "data-sg-inv-series-hidden", hide ? "1" : null);
+      });
+
+      // ソート（必要なときだけ並び替え）
+      var dirMul = st.dir === "desc" ? -1 : 1;
+      var sorted = items.slice().sort(function (a, b) {
+        if (st.sort === "default") {
+          return Number(a.getAttribute("data-sg-orig-idx") || 0) - Number(b.getAttribute("data-sg-orig-idx") || 0);
+        }
+        var aLead = Number(a.getAttribute("data-sg-inv-lead") || 99999);
+        var bLead = Number(b.getAttribute("data-sg-inv-lead") || 99999);
+        var aChara = Number(a.getAttribute("data-sg-inv-chara") || 99999);
+        var bChara = Number(b.getAttribute("data-sg-inv-chara") || 99999);
+        var aSer = Number(a.getAttribute("data-sg-inv-ser-ord") || 9);
+        var bSer = Number(b.getAttribute("data-sg-inv-ser-ord") || 9);
+        var aVar = Number(a.getAttribute("data-sg-inv-var") || 0);
+        var bVar = Number(b.getAttribute("data-sg-inv-var") || 0);
+        var aCode = a.getAttribute("data-sg-inv-code") || "";
+        var bCode = b.getAttribute("data-sg-inv-code") || "";
+
+        if (st.sort === "num") {
+          if (aLead !== bLead) return (aLead - bLead) * dirMul;
+          if (aVar !== bVar) return (aVar - bVar) * dirMul;
+          if (aSer !== bSer) return (aSer - bSer) * dirMul;
+          return aCode.localeCompare(bCode, "ja") * dirMul;
+        }
+        if (st.sort === "chara") {
+          if (aChara !== bChara) return (aChara - bChara) * dirMul;
+          if (aSer !== bSer) return (aSer - bSer);
+          if (aVar !== bVar) return (aVar - bVar);
+          return aCode.localeCompare(bCode, "ja");
+        }
+        if (st.sort === "series") {
+          if (aSer !== bSer) return (aSer - bSer) * dirMul;
+          if (aLead !== bLead) return (aLead - bLead);
+          if (aVar !== bVar) return (aVar - bVar);
+          return aCode.localeCompare(bCode, "ja");
+        }
+        return 0;
+      });
+
+      var orderChanged = false;
+      for (var i = 0; i < sorted.length; i++) {
+        if (sorted[i] !== items[i]) { orderChanged = true; break; }
+      }
+      if (orderChanged) {
+        var frag = document.createDocumentFragment();
+        sorted.forEach(function (el) { frag.appendChild(el); });
+        listEl.appendChild(frag);
+      }
+    });
+  }
+
+  function __sgSyncInvToolbarButtons(toolbar) {
+    if (!toolbar) return;
+    var st = window.__sgInvState;
+    var arrow = st.dir === "desc" ? " ▼" : " ▲";
+    __sgWithDomGuard(function () {
+      var sBtns = toolbar.querySelectorAll("[data-sg-sort]");
+      for (var i = 0; i < sBtns.length; i++) {
+        var b = sBtns[i];
+        var key = b.getAttribute("data-sg-sort");
+        var baseLabel = b.getAttribute("data-sg-label");
+        var active = st.sort === key;
+        var nextTxt = (active && key !== "default") ? (baseLabel + arrow) : baseLabel;
+        __sgSetTextIfDiff(b, nextTxt);
+        b.style.background = active ? "#0f172a" : "#ffffff";
+        b.style.color = active ? "#ffffff" : "#334155";
+        b.style.borderColor = active ? "#0f172a" : "#cbd5e1";
+      }
+      var fBtns = toolbar.querySelectorAll("[data-sg-ser-filter]");
+      for (var j = 0; j < fBtns.length; j++) {
+        var fb = fBtns[j];
+        var fKey = fb.getAttribute("data-sg-ser-filter");
+        var fActive = st.seriesFilter === fKey;
+        fb.style.background = fActive ? "#ea580c" : "#f1f5f9";
+        fb.style.color = fActive ? "#ffffff" : "#475569";
+      }
+    });
+  }
+
+  var __sgInvInjectBusy = false;
+  window.__sgInjectInventoryControls = async function () {
+    if (SG_CFG.enableInventoryTools === false || __sgInvInjectBusy) return;
+    __sgInvInjectBusy = true;
+    try {
+      var invRoot = __sgFindInventoryContainer();
+      if (!invRoot) return;
+      var listEl = __sgFindInventoryListEl(invRoot);
+      if (!listEl) return;
+
+      var src = await __sgLoadProductSources();
+      var prodMapById = Object.create(null);
+      var prodByName = Object.create(null);
+      src.master.concat(src.seedList.map(function (sp) { return { p: sp }; })).forEach(function (entry) {
+        var p = entry.p;
+        if (!p) return;
+        __sgCollectIds(p).forEach(function (id) { if (!prodMapById[id]) prodMapById[id] = p; });
+        var nm = String(p.name || "").trim();
+        if (nm && !prodByName[nm]) prodByName[nm] = p;
+      });
+
+      // ツールバー設置（1回のみ）
+      var anchorTarget = listEl.tagName === "TBODY" ? (listEl.closest("table") || listEl) : listEl;
+      var toolbar = invRoot.querySelector("[data-sg-inv-toolbar='1']");
+      if (!toolbar && anchorTarget.parentNode) {
+        __sgWithDomGuard(function () {
+          toolbar = document.createElement("div");
+          toolbar.setAttribute("data-sg-inv-toolbar", "1");
+          toolbar.style.cssText = "display:flex;flex-direction:column;gap:6px;padding:9px 10px;margin:8px 0;background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;font-family:system-ui,-apple-system,sans-serif;";
+          toolbar.innerHTML =
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;">' +
+            '  <span style="font-size:11px;font-weight:800;color:#475569;margin-right:2px;">並替:</span>' +
+            '  <button type="button" data-sg-sort="default" data-sg-label="標準" style="padding:6px 10px;border-radius:999px;border:1px solid #cbd5e1;font-size:11px;font-weight:800;cursor:pointer;touch-action:manipulation;">標準</button>' +
+            '  <button type="button" data-sg-sort="num" data-sg-label="先頭番号順" style="padding:6px 10px;border-radius:999px;border:1px solid #cbd5e1;font-size:11px;font-weight:800;cursor:pointer;touch-action:manipulation;">先頭番号順</button>' +
+            '  <button type="button" data-sg-sort="chara" data-sg-label="キャラ順" style="padding:6px 10px;border-radius:999px;border:1px solid #cbd5e1;font-size:11px;font-weight:800;cursor:pointer;touch-action:manipulation;">キャラ順</button>' +
+            '  <button type="button" data-sg-sort="series" data-sg-label="グッズ別" style="padding:6px 10px;border-radius:999px;border:1px solid #cbd5e1;font-size:11px;font-weight:800;cursor:pointer;touch-action:manipulation;">グッズ別</button>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;">' +
+            '  <span style="font-size:10px;font-weight:700;color:#64748b;margin-right:2px;">絞込:</span>' +
+            '  <button type="button" data-sg-ser-filter="ALL" style="padding:4px 9px;border-radius:999px;border:none;font-size:10px;font-weight:800;cursor:pointer;touch-action:manipulation;">すべて</button>' +
+            '  <button type="button" data-sg-ser-filter="V" style="padding:4px 9px;border-radius:999px;border:none;font-size:10px;font-weight:800;cursor:pointer;touch-action:manipulation;">ケモV</button>' +
+            '  <button type="button" data-sg-ser-filter="B" style="padding:4px 9px;border-radius:999px;border:none;font-size:10px;font-weight:800;cursor:pointer;touch-action:manipulation;">ブラりん</button>' +
+            '  <button type="button" data-sg-ser-filter="K" style="padding:4px 9px;border-radius:999px;border:none;font-size:10px;font-weight:800;cursor:pointer;touch-action:manipulation;">缶バッジ</button>' +
+            '  <button type="button" data-sg-ser-filter="I" style="padding:4px 9px;border-radius:999px;border:none;font-size:10px;font-weight:800;cursor:pointer;touch-action:manipulation;">イモン</button>' +
+            '  <button type="button" data-sg-ser-filter="G" style="padding:4px 9px;border-radius:999px;border:none;font-size:10px;font-weight:800;cursor:pointer;touch-action:manipulation;">ガオガオ</button>' +
+            '  <button type="button" data-sg-ser-filter="OTHER" style="padding:4px 9px;border-radius:999px;border:none;font-size:10px;font-weight:800;cursor:pointer;touch-action:manipulation;">その他</button>' +
+            '</div>';
+          anchorTarget.parentNode.insertBefore(toolbar, anchorTarget);
+
+          toolbar.querySelectorAll("[data-sg-sort]").forEach(function (btn) {
+            btn.addEventListener("click", function (ev) {
+              ev.preventDefault();
+              var key = btn.getAttribute("data-sg-sort");
+              if (window.__sgInvState.sort === key && key !== "default") {
+                window.__sgInvState.dir = window.__sgInvState.dir === "asc" ? "desc" : "asc";
+              } else {
+                window.__sgInvState.sort = key;
+                window.__sgInvState.dir = "asc";
+              }
+              __sgSyncInvToolbarButtons(toolbar);
+              __sgApplyInventorySortAndFilter(listEl);
+            });
+          });
+          toolbar.querySelectorAll("[data-sg-ser-filter]").forEach(function (btn) {
+            btn.addEventListener("click", function (ev) {
+              ev.preventDefault();
+              window.__sgInvState.seriesFilter = btn.getAttribute("data-sg-ser-filter") || "ALL";
+              __sgSyncInvToolbarButtons(toolbar);
+              __sgApplyInventorySortAndFilter(listEl);
+            });
+          });
+        });
+      }
+      __sgSyncInvToolbarButtons(toolbar);
+
+      // 各カード/行にソートメタ付与 ＆ 「編集」ボタンを「− [在庫] ＋」に置き換え
+      var children = Array.from(listEl.children);
+      __sgWithDomGuard(function () {
+        children.forEach(function (card, idx) {
+          if (card.tagName === "TR" && card.querySelector("th")) return;
+          if (__sgIsOwnEl(card)) return;
+          if (!card.hasAttribute("data-sg-orig-idx")) {
+            card.setAttribute("data-sg-orig-idx", String(idx));
+          }
+          var prod = __sgMatchCardProduct(card, prodMapById, prodByName);
+          var meta = __sgParseProductSortMeta(prod, card.textContent || "");
+          __sgSetAttrIfDiff(card, "data-sg-inv-series", meta.series);
+          __sgSetAttrIfDiff(card, "data-sg-inv-ser-ord", meta.seriesOrder);
+          __sgSetAttrIfDiff(card, "data-sg-inv-lead", meta.leadNum);
+          __sgSetAttrIfDiff(card, "data-sg-inv-chara", meta.charaNum);
+          __sgSetAttrIfDiff(card, "data-sg-inv-var", meta.variant);
+          __sgSetAttrIfDiff(card, "data-sg-inv-code", meta.code);
+
+          if (!prod) return;
+          var curStock = __sgReadStock(prod);
+          var dispStock = curStock !== null ? curStock : 0;
+
+          var existingStepper = card.querySelector("[data-sg-inv-stepper='1']");
+          if (existingStepper) {
+            var vEl = existingStepper.querySelector("[data-sg-step-val='1']");
+            var key = String(prod.id != null ? prod.id : (prod.code || ""));
+            if (vEl && !Object.prototype.hasOwnProperty.call(__sgInvPendingStock, key)) {
+              __sgApplyStepperBadgeStyle(vEl, dispStock);
+            }
+            return;
+          }
+
+          var editBtn = __sgFindEditBtnInsideCard(card);
+          if (!editBtn || !editBtn.parentNode) return;
+          editBtn.setAttribute("data-sg-inv-edit-hidden", "1");
+
+          var stepper = document.createElement("div");
+          stepper.setAttribute("data-sg-inv-stepper", "1");
+          stepper.style.cssText = "display:inline-flex;align-items:center;gap:4px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:2px;vertical-align:middle;flex-shrink:0;";
+          stepper.innerHTML =
+            '<button type="button" data-sg-step="-1" aria-label="在庫を1減らす" style="width:34px;height:32px;border:none;border-radius:8px;background:#fee2e2;color:#b91c1c;font:900 18px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;">−</button>' +
+            '<span data-sg-step-val="1" style="min-width:26px;text-align:center;font:800 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#0f172a;">' + dispStock + '</span>' +
+            '<button type="button" data-sg-step="1" aria-label="在庫を1増やす" style="width:34px;height:32px;border:none;border-radius:8px;background:#dcfce7;color:#15803d;font:900 18px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;">＋</button>';
+
+          var valSpan = stepper.querySelector("[data-sg-step-val='1']");
+          __sgApplyStepperBadgeStyle(valSpan, dispStock);
+
+          stepper.addEventListener("click", function (ev) { ev.stopPropagation(); });
+          stepper.querySelector("[data-sg-step='-1']").addEventListener("click", function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            __sgAdjustOneProductStock(prod, -1, card, valSpan);
+          });
+          stepper.querySelector("[data-sg-step='1']").addEventListener("click", function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            __sgAdjustOneProductStock(prod, 1, card, valSpan);
+          });
+
+          editBtn.parentNode.insertBefore(stepper, editBtn);
+        });
+      });
+
+      __sgApplyInventorySortAndFilter(listEl);
+    } finally {
+      __sgInvInjectBusy = false;
+    }
+  };
+
+  /* ---- イベント開始＆ライブ売上・直近履歴ボード ---- */
+  window.__sgRefreshEventPill = async function () {
+    if (SG_CFG.enableEventBoard === false) return;
+    var pill = document.getElementById("sg-event-pill");
+    if (!pill) return;
+    var sessStore = __sgLoadEventSessions();
+    var active = __sgGetActiveSession(sessStore);
+    if (!active) {
+      __sgWithDomGuard(function () {
+        __sgSetTextIfDiff(pill, "📅 イベント開始");
+        pill.style.background = "rgba(15,23,42,0.86)";
+        pill.style.borderColor = "rgba(255,255,255,0.22)";
+      });
+      return;
+    }
+    var dataset = await __sgCollectSalesDataset();
+    var matching = dataset.saleHeaders.filter(function (h) {
+      return h.sessionId === active.id || h.eventName === active.name;
+    });
+    var sum = matching.reduce(function (s, r) { return s + (Number(r.total) || 0); }, 0);
+    var shortName = active.name.length > 8 ? (active.name.slice(0, 8) + "…") : active.name;
+    __sgWithDomGuard(function () {
+      __sgSetTextIfDiff(pill, "● " + shortName + " ¥" + sum.toLocaleString() + " (" + matching.length + "件)");
+      pill.style.background = "rgba(5,150,105,0.94)";
+      pill.style.borderColor = "rgba(167,243,208,0.65)";
+    });
+  };
+
+  window.__sgOpenEventBoardModal = async function (initialTab) {
+    var existing = document.getElementById("sg-event-modal");
     if (existing) existing.parentNode.removeChild(existing);
 
     var modal = document.createElement("div");
-    modal.id = "sg-owner-modal";
-    modal.style.cssText = "position:fixed;inset:0;z-index:9670;background:rgba(15,23,42,0.7);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;";
+    modal.id = "sg-event-modal";
+    modal.style.cssText = "position:fixed;inset:0;z-index:9680;background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;";
     modal.innerHTML =
-      '<div style="background:#fff;color:#0f172a;border-radius:20px;width:min(96vw,700px);max-height:90dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.32);font-family:system-ui,-apple-system,sans-serif;">' +
-      '  <div style="padding:13px 16px;background:#eef2ff;border-bottom:1px solid #c7d2fe;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-      '    <div><div style="font-weight:800;font-size:15px;color:#312e81;">🏷 出品者タグ管理</div><div style="font-size:11px;color:#4338ca;margin-top:2px;">商品ごとにタグを設定すると、精算表と表示絞り込みに自動反映されます</div></div>' +
-      '    <button type="button" id="sg-owner-close" style="background:#c7d2fe;color:#1e1b4b;border:none;border-radius:10px;padding:6px 12px;font-weight:800;font-size:12px;cursor:pointer;">閉じる</button>' +
+      '<div style="background:#fff;color:#0f172a;border-radius:22px;width:min(96vw,560px);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 22px 52px rgba(0,0,0,0.34);font-family:system-ui,-apple-system,sans-serif;">' +
+      '  <div style="padding:13px 16px;background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+      '    <div><div style="font-weight:800;font-size:15px;">📅 イベント開始＆ライブ売上ボード</div><div style="font-size:11px;opacity:0.9;margin-top:2px;">今回の売上合計と直近の会計履歴をすぐ確認できます</div></div>' +
+      '    <button type="button" id="sg-ev-close" style="background:rgba(255,255,255,0.22);color:#fff;border:none;border-radius:10px;padding:6px 12px;font-weight:800;font-size:12px;cursor:pointer;">閉じる</button>' +
       '  </div>' +
-      '  <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;">' +
-      '    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:9px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;">' +
-      '      <span style="font-weight:800;color:#334155;">新しく追加する商品の初期タグ:</span>' +
-      '      <select id="sg-owner-def-sel" style="padding:5px 8px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700;font-size:12px;background:#fff;"></select>' +
-      '    </div>' +
-      '    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
-      '      <input id="sg-owner-search" type="text" placeholder="商品名・IDで検索…" style="flex:1;min-width:150px;padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font-size:12px;" />' +
-      '      <select id="sg-owner-filter" style="padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font-size:12px;font-weight:700;background:#fff;"></select>' +
-      '    </div>' +
-      '    <div id="sg-owner-bulk-bar" style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;">' +
-      '      <span id="sg-owner-bulk-count" style="font-weight:700;color:#9a3412;">表示中 0件</span>' +
-      '      <select id="sg-owner-bulk-sel" style="padding:5px 8px;border-radius:8px;border:1px solid #fdba74;font-weight:700;background:#fff;"></select>' +
-      '      <button type="button" id="sg-owner-bulk-btn" style="padding:6px 10px;border-radius:8px;border:none;background:#ea580c;color:#fff;font-weight:800;cursor:pointer;touch-action:manipulation;">表示中に一括設定</button>' +
-      '    </div>' +
-      '    <div id="sg-owner-bulk-confirm" style="display:none;background:#fff1f2;border:1px solid #fda4af;border-radius:10px;padding:8px 10px;font-size:11px;color:#881337;">' +
-      '      <span id="sg-owner-bulk-msg"></span>' +
-      '      <div style="display:flex;gap:6px;margin-top:6px;">' +
-      '        <button type="button" id="sg-owner-bulk-yes" style="flex:1;background:#e11d48;color:#fff;border:none;border-radius:8px;padding:6px;font-weight:800;cursor:pointer;">はい、一括変更</button>' +
-      '        <button type="button" id="sg-owner-bulk-no" style="flex:1;background:#e2e8f0;color:#0f172a;border:none;border-radius:8px;padding:6px;font-weight:700;cursor:pointer;">やめる</button>' +
-      '      </div>' +
-      '    </div>' +
-      '    <div id="sg-owner-counts" style="display:flex;flex-wrap:wrap;gap:5px;font-size:10px;font-weight:700;"></div>' +
-      '    <div id="sg-owner-list" style="border:1px solid #e2e8f0;border-radius:12px;overflow-y:auto;max-height:46dvh;display:flex;flex-direction:column;"></div>' +
+      '  <div style="padding:10px 14px 0;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;gap:6px;">' +
+      '    <button type="button" id="sg-ev-tab-now" style="flex:1;padding:9px;border:none;border-radius:10px 10px 0 0;font-size:12px;font-weight:800;cursor:pointer;touch-action:manipulation;">現在のイベント / 開始</button>' +
+      '    <button type="button" id="sg-ev-tab-hist" style="flex:1;padding:9px;border:none;border-radius:10px 10px 0 0;font-size:12px;font-weight:800;cursor:pointer;touch-action:manipulation;">過去のイベント履歴</button>' +
+      '  </div>' +
+      '  <div id="sg-ev-body" style="padding:14px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:12px;">' +
+      '    <div style="padding:20px;text-align:center;font-size:12px;color:#64748b;">読み込み中…</div>' +
       '  </div>' +
       '</div>';
     document.body.appendChild(modal);
 
-    document.getElementById("sg-owner-close").addEventListener("click", function () {
+    document.getElementById("sg-ev-close").addEventListener("click", function () {
       if (modal.parentNode) modal.parentNode.removeChild(modal);
     });
     modal.addEventListener("click", function (ev) {
       if (ev.target === modal && modal.parentNode) modal.parentNode.removeChild(modal);
     });
 
-    var gState = __sgLoadGuestState();
-    var oState = __sgLoadOwnerState();
-    var seedSet = __sgBuildSeedIdSet();
-    var src = await __sgLoadProductSources();
-    var allProds = (src.master.length > 0 ? src.master.map(function (m) { return m.p; }) : src.seedList).filter(Boolean);
+    var currentTab = initialTab || "now";
+    var body = document.getElementById("sg-ev-body");
+    var lastEndedSummary = null;
 
-    var defSel = document.getElementById("sg-owner-def-sel");
-    var fltSel = document.getElementById("sg-owner-filter");
-    var bulkSel = document.getElementById("sg-owner-bulk-sel");
-
-    __SG_OWNER_TAGS.forEach(function (tag) {
-      if (tag !== "サフガル工房") {
-        var od = document.createElement("option"); od.value = tag; od.textContent = tag; defSel.appendChild(od);
-      }
-      var ob = document.createElement("option"); ob.value = tag; ob.textContent = tag; bulkSel.appendChild(ob);
-    });
-    defSel.value = oState.activeNewTag || "ゲスト";
-    defSel.addEventListener("change", function () {
-      oState.activeNewTag = defSel.value;
-      __sgSaveOwnerState(oState);
-      __sgSyncGuestButtonsAndBanner();
-      __sgMiniToast("新規商品の初期タグを「" + defSel.value + "」にしました", "indigo");
-    });
-
-    var optAll = document.createElement("option"); optAll.value = "__ALL__"; optAll.textContent = "すべての出品者"; fltSel.appendChild(optAll);
-    __SG_OWNER_TAGS.forEach(function (tag) {
-      var of = document.createElement("option"); of.value = tag; of.textContent = tag; fltSel.appendChild(of);
-    });
-
-    var lastFiltered = [];
-    function renderList() {
-      var q = (document.getElementById("sg-owner-search").value || "").trim().toLowerCase();
-      var flt = fltSel.value;
-
-      var counts = {};
-      __SG_OWNER_TAGS.forEach(function (t) { counts[t] = 0; });
-      allProds.forEach(function (p) {
-        var t = __sgResolveProductOwner(p, gState, seedSet, oState);
-        counts[t] = (counts[t] || 0) + 1;
-      });
-      document.getElementById("sg-owner-counts").innerHTML = __SG_OWNER_TAGS.map(function (t) {
-        var bg = t === "サフガル工房" ? "#ffedd5;color:#9a3412" : "#e0e7ff;color:#3730a3";
-        return '<span style="padding:3px 8px;border-radius:999px;background:' + bg + ';">' + __sgEscapeHtml(t) + ": " + (counts[t] || 0) + "</span>";
-      }).join("");
-
-      lastFiltered = allProds.filter(function (p) {
-        var t = __sgResolveProductOwner(p, gState, seedSet, oState);
-        if (flt !== "__ALL__" && t !== flt) return false;
-        if (q) {
-          var hay = [p.name, p.id, p.code, p.oldId].filter(Boolean).join(" ").toLowerCase();
-          if (hay.indexOf(q) === -1) return false;
-        }
-        return true;
-      });
-
-      document.getElementById("sg-owner-bulk-count").textContent = "表示中 " + lastFiltered.length + "件";
-      var listEl = document.getElementById("sg-owner-list");
-      if (lastFiltered.length === 0) {
-        listEl.innerHTML = '<div style="padding:20px;text-align:center;font-size:12px;color:#64748b;">一致する商品がありません</div>';
-        return;
-      }
-
-      listEl.innerHTML = "";
-      var shown = lastFiltered.slice(0, 200);
-      shown.forEach(function (p) {
-        var curTag = __sgResolveProductOwner(p, gState, seedSet, oState);
-        var row = document.createElement("div");
-        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid #f1f5f9;";
-        var info = document.createElement("div");
-        info.style.cssText = "min-width:0;flex:1;";
-        info.innerHTML =
-          '<div style="font-size:12px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + __sgEscapeHtml(p.name || p.id || "(無題)") + '</div>' +
-          '<div style="font-size:10px;color:#64748b;font-family:monospace;">' + __sgEscapeHtml(p.code || p.id || "-") + ' ／ ¥' + (Number(p.price) || 0).toLocaleString() + '</div>';
-
-        var sel = document.createElement("select");
-        sel.style.cssText = "padding:6px 6px;border-radius:8px;border:1px solid #cbd5e1;font-size:11px;font-weight:700;background:#fff;flex-shrink:0;";
-        __SG_OWNER_TAGS.forEach(function (tag) {
-          var o = document.createElement("option"); o.value = tag; o.textContent = tag; sel.appendChild(o);
-        });
-        sel.value = curTag;
-        sel.addEventListener("change", function () {
-          __sgSetProductOwner(p, sel.value, oState);
-          renderList();
-          if (__sgLoadGuestState().active) __sgApplyGuestFilter();
-          __sgMiniToast("「" + (p.name || p.id) + "」→ " + sel.value, "indigo");
-        });
-        row.appendChild(info);
-        row.appendChild(sel);
-        listEl.appendChild(row);
-      });
-      if (lastFiltered.length > shown.length) {
-        var note = document.createElement("div");
-        note.style.cssText = "padding:8px;text-align:center;font-size:10px;color:#64748b;background:#f8fafc;";
-        note.textContent = "先頭200件を表示中（検索で絞り込んでください／一括変更は全 " + lastFiltered.length + "件に適用）";
-        listEl.appendChild(note);
+    function syncTabs() {
+      var tn = document.getElementById("sg-ev-tab-now");
+      var th = document.getElementById("sg-ev-tab-hist");
+      if (currentTab === "now") {
+        tn.style.background = "#ffffff"; tn.style.color = "#0369a1";
+        th.style.background = "transparent"; th.style.color = "#64748b";
+      } else {
+        th.style.background = "#ffffff"; th.style.color = "#0369a1";
+        tn.style.background = "transparent"; tn.style.color = "#64748b";
       }
     }
 
-    document.getElementById("sg-owner-search").addEventListener("input", renderList);
-    fltSel.addEventListener("change", renderList);
+    function buildTimelineHtml(rows) {
+      if (!rows || rows.length === 0) {
+        return '<div style="padding:14px;text-align:center;font-size:12px;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;">まだこのイベントの会計はありません</div>';
+      }
+      var shown = rows.slice(0, 20);
+      return '<div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">' +
+        shown.map(function (r) {
+          return '<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #f1f5f9;">' +
+            '<span style="font:800 11px/1 ui-monospace,monospace;color:#64748b;min-width:42px;">' + __sgEscapeHtml(r.shortTime) + '</span>' +
+            '<div style="flex:1;min-width:0;">' +
+            '  <div style="font-size:11px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + __sgEscapeHtml(r.summary || "会計") + '</div>' +
+            '  <div style="font-size:10px;color:#64748b;">' + r.qty + '点</div>' +
+            '</div>' +
+            '<strong style="font:900 14px/1 ui-monospace,monospace;color:#047857;">¥' + Number(r.total || 0).toLocaleString() + '</strong>' +
+            '</div>';
+        }).join("") +
+        (rows.length > shown.length ? '<div style="padding:6px;text-align:center;font-size:10px;color:#64748b;background:#f8fafc;">直近20件を表示中（全' + rows.length + '件）</div>' : '') +
+        '</div>';
+    }
 
-    var bConf = document.getElementById("sg-owner-bulk-confirm");
-    document.getElementById("sg-owner-bulk-btn").addEventListener("click", function () {
-      if (lastFiltered.length === 0) return;
-      document.getElementById("sg-owner-bulk-msg").textContent = "表示中の " + lastFiltered.length + " 件をすべて「" + bulkSel.value + "」に変更しますか？";
-      bConf.style.display = "block";
-    });
-    document.getElementById("sg-owner-bulk-no").addEventListener("click", function () { bConf.style.display = "none"; });
-    document.getElementById("sg-owner-bulk-yes").addEventListener("click", function () {
-      bConf.style.display = "none";
-      var tag = bulkSel.value;
-      lastFiltered.forEach(function (p) { __sgSetProductOwner(p, tag, oState); });
-      renderList();
-      if (__sgLoadGuestState().active) __sgApplyGuestFilter();
-      __sgMiniToast(lastFiltered.length + " 件を「" + tag + "」に一括変更しました", "indigo");
-    });
+    async function renderBody() {
+      syncTabs();
+      var sessStore = __sgLoadEventSessions();
+      var dataset = await __sgCollectSalesDataset();
+      var active = __sgGetActiveSession(sessStore);
 
-    renderList();
+      if (currentTab === "now") {
+        if (lastEndedSummary) {
+          var es = lastEndedSummary;
+          body.innerHTML =
+            '<div style="background:#ecfdf5;border:2px solid #10b981;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;">' +
+            '  <div style="font-size:13px;font-weight:900;color:#065f46;">✅ イベント終了サマリー：' + __sgEscapeHtml(es.name) + '</div>' +
+            '  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">' +
+            '    <div style="background:#fff;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:10px;color:#64748b;">総売上(現金)</div><div style="font-size:16px;font-weight:900;color:#047857;font-family:monospace;">¥' + es.total.toLocaleString() + '</div></div>' +
+            '    <div style="background:#fff;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:10px;color:#64748b;">会計数</div><div style="font-size:16px;font-weight:900;">' + es.txCount + '件</div></div>' +
+            '    <div style="background:#fff;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:10px;color:#64748b;">販売点数</div><div style="font-size:16px;font-weight:900;">' + es.qty + '点</div></div>' +
+            '  </div>' +
+            (es.floatAmount > 0 ? '<div style="background:#fef2f2;border:1px solid #ef4444;border-radius:10px;padding:8px;font-size:11px;font-weight:800;color:#991b1b;">⚠ 種銭（売上外）¥' + es.floatAmount.toLocaleString() + ' をレジから抜くのを忘れないでください！</div>' : '') +
+            '  <div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+            '    <button type="button" id="sg-ev-end-cash" style="flex:1;min-width:130px;padding:10px;border:none;border-radius:10px;background:#d97706;color:#fff;font-size:12px;font-weight:800;cursor:pointer;">💴 レジ締め・種銭確認</button>' +
+            '    <button type="button" id="sg-ev-end-exp" style="flex:1;min-width:130px;padding:10px;border:none;border-radius:10px;background:#059669;color:#fff;font-size:12px;font-weight:800;cursor:pointer;">📊 会計別・商品別出力</button>' +
+            '  </div>' +
+            '  <button type="button" id="sg-ev-end-next" style="padding:8px;border:1px solid #a7f3d0;border-radius:10px;background:#fff;color:#065f46;font-size:11px;font-weight:800;cursor:pointer;">次のイベントを開始する</button>' +
+            '</div>';
+          document.getElementById("sg-ev-end-cash").addEventListener("click", function () {
+            if (modal.parentNode) modal.parentNode.removeChild(modal);
+            window.__sgOpenCashCounterModal(es.name);
+          });
+          document.getElementById("sg-ev-end-exp").addEventListener("click", function () {
+            if (modal.parentNode) modal.parentNode.removeChild(modal);
+            window.__sgOpenExportModal("receipt", es.name);
+          });
+          document.getElementById("sg-ev-end-next").addEventListener("click", function () {
+            lastEndedSummary = null;
+            renderBody();
+          });
+          return;
+        }
+
+        if (!active) {
+          var today = new Date();
+          var defaultName = today.getFullYear() + "/" + (today.getMonth() + 1) + "/" + today.getDate() + " イベント";
+          var recentAll = dataset.saleHeaders.slice(0, 8);
+          body.innerHTML =
+            '<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;">' +
+            '  <div style="font-size:13px;font-weight:900;color:#0369a1;">▶ 新しくイベントを開始する</div>' +
+            '  <div style="display:flex;flex-direction:column;gap:4px;">' +
+            '    <label style="font-size:11px;font-weight:800;color:#334155;">イベント名</label>' +
+            '    <input id="sg-ev-new-name" type="text" value="' + __sgEscapeHtml(defaultName) + '" placeholder="例: ケモケット / 2026冬コミ" style="padding:10px 12px;border-radius:12px;border:1px solid #7dd3fc;font-size:13px;font-weight:700;" />' +
+            '  </div>' +
+            '  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+            '    <div style="display:flex;flex-direction:column;gap:4px;">' +
+            '      <label style="font-size:11px;font-weight:800;color:#92400e;">種銭（売上外・任意）</label>' +
+            '      <input id="sg-ev-new-float" type="number" inputmode="numeric" min="0" step="500" placeholder="例: 10000" style="padding:9px 10px;border-radius:12px;border:1px solid #fcd34d;font-size:13px;font-weight:800;font-family:monospace;" />' +
+            '    </div>' +
+            '    <div style="display:flex;flex-direction:column;gap:4px;">' +
+            '      <label style="font-size:11px;font-weight:800;color:#334155;">メモ（卓番など）</label>' +
+            '      <input id="sg-ev-new-memo" type="text" placeholder="例: A-12" style="padding:9px 10px;border-radius:12px;border:1px solid #cbd5e1;font-size:12px;" />' +
+            '    </div>' +
+            '  </div>' +
+            '  <button type="button" id="sg-ev-start-btn" style="padding:12px;border:none;border-radius:14px;background:#0284c7;color:#fff;font-size:14px;font-weight:900;cursor:pointer;touch-action:manipulation;">🚀 このイベントを開始する</button>' +
+            '  <div style="font-size:10px;color:#0369a1;line-height:1.4;">※ 開始から終了までの会計が自動でこのイベントの売上・履歴に集計されます（元のアプリを操作するだけでOK）。</div>' +
+            '</div>' +
+            '<div>' +
+            '  <div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:6px;">🕒 アプリ内の直近の会計履歴</div>' +
+            buildTimelineHtml(recentAll) +
+            '</div>';
+
+          document.getElementById("sg-ev-start-btn").addEventListener("click", function () {
+            var nm = (document.getElementById("sg-ev-new-name").value || "").trim() || defaultName;
+            var flt = Math.max(0, Math.floor(__sgParseNum(document.getElementById("sg-ev-new-float").value) || 0));
+            var memo = (document.getElementById("sg-ev-new-memo").value || "").trim();
+            var sId = "EV_" + Date.now();
+            sessStore.sessions.push({
+              id: sId,
+              name: nm,
+              startedAt: new Date().toISOString(),
+              endedAt: "",
+              memo: memo,
+              floatAmount: flt
+            });
+            sessStore.activeSessionId = sId;
+            __sgSaveEventSessions(sessStore);
+
+            if (flt > 0) {
+              var cStore = __sgLoadCashStore();
+              var cEnt = __sgGetEventCashEntry(cStore, nm);
+              cEnt.floatDirect = flt;
+              cEnt.floatUseDirect = true;
+              cEnt.floatTotal = flt;
+              cEnt.floatSavedAt = new Date().toLocaleString("ja-JP");
+              cEnt.floatPulled = false;
+              cStore.lastEventKey = nm;
+              __sgSaveCashStore(cStore);
+            }
+            window.__sgRefreshEventPill();
+            __sgMiniToast("「" + nm + "」を開始しました！", "info");
+            renderBody();
+          });
+          return;
+        }
+
+        // アクティブイベントのライブダッシュボード
+        var evRows = dataset.saleHeaders.filter(function (h) {
+          return h.sessionId === active.id || h.eventName === active.name;
+        });
+        var totalAmt = evRows.reduce(function (s, r) { return s + (Number(r.total) || 0); }, 0);
+        var totalQty = evRows.reduce(function (s, r) { return s + (Number(r.qty) || 0); }, 0);
+        var avgAmt = evRows.length > 0 ? Math.round(totalAmt / evRows.length) : 0;
+
+        body.innerHTML =
+          '<div style="background:#ecfdf5;border:2px solid #10b981;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;">' +
+          '  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
+          '    <div><span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#059669;color:#fff;font-size:10px;font-weight:900;">● 開催中</span> <strong style="font-size:15px;color:#065f46;margin-left:4px;">' + __sgEscapeHtml(active.name) + '</strong></div>' +
+          '    <button type="button" id="sg-ev-live-reload" style="padding:5px 9px;border:1px solid #6ee7b7;border-radius:8px;background:#fff;color:#047857;font-size:10px;font-weight:800;cursor:pointer;">更新</button>' +
+          '  </div>' +
+          '  <div style="font-size:10px;color:#047857;">開始: ' + __sgEscapeHtml(__sgFormatSaleDate(active.startedAt)) + (active.memo ? (" ／ メモ: " + __sgEscapeHtml(active.memo)) : "") + '</div>' +
+          '  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">' +
+          '    <div style="background:#fff;border-radius:12px;padding:10px;text-align:center;grid-column:span 2;border:1px solid #a7f3d0;">' +
+          '      <div style="font-size:10px;color:#047857;font-weight:700;">今回の現金売上 合計</div>' +
+          '      <div style="font-size:28px;font-weight:900;color:#065f46;font-family:monospace;">¥' + totalAmt.toLocaleString() + '</div>' +
+          '    </div>' +
+          '    <div style="background:#fff;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:10px;color:#64748b;font-weight:700;">会計件数 / 販売点数</div><div style="font-size:15px;font-weight:900;">' + evRows.length + '件 / ' + totalQty + '点</div></div>' +
+          '    <div style="background:#fff;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:10px;color:#64748b;font-weight:700;">平均会計額</div><div style="font-size:15px;font-weight:900;font-family:monospace;">¥' + avgAmt.toLocaleString() + '</div></div>' +
+          '  </div>' +
+          (active.floatAmount > 0 ? '<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:7px 9px;font-size:11px;font-weight:700;color:#92400e;">💴 記録済みの種銭（売上外）: ¥' + active.floatAmount.toLocaleString() + '（終了時に抜いてください）</div>' : '') +
+          '</div>' +
+          '<div>' +
+          '  <div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:6px;">🕒 このイベントの直近の会計履歴</div>' +
+          buildTimelineHtml(evRows) +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          '  <button type="button" id="sg-ev-go-cash" style="flex:1;min-width:120px;padding:10px;border:none;border-radius:12px;background:#d97706;color:#fff;font-size:12px;font-weight:800;cursor:pointer;">💴 種銭・レジ締め</button>' +
+          '  <button type="button" id="sg-ev-go-exp" style="flex:1;min-width:120px;padding:10px;border:none;border-radius:12px;background:#059669;color:#fff;font-size:12px;font-weight:800;cursor:pointer;">📊 会計別・商品別出力</button>' +
+          '</div>' +
+          '<button type="button" id="sg-ev-end-ask" style="padding:10px;border:1px solid #fda4af;border-radius:12px;background:#fff1f2;color:#be123c;font-size:12px;font-weight:800;cursor:pointer;">⏹ このイベントを終了する</button>' +
+          '<div id="sg-ev-end-confirm" style="display:none;background:#fef2f2;border:1px solid #ef4444;border-radius:12px;padding:10px;font-size:11px;color:#991b1b;">' +
+          '  「' + __sgEscapeHtml(active.name) + '」を終了して締めサマリーを表示しますか？' +
+          '  <div style="display:flex;gap:6px;margin-top:8px;">' +
+          '    <button type="button" id="sg-ev-end-yes" style="flex:1;padding:8px;border:none;border-radius:8px;background:#dc2626;color:#fff;font-weight:800;cursor:pointer;">はい、終了する</button>' +
+          '    <button type="button" id="sg-ev-end-no" style="flex:1;padding:8px;border:none;border-radius:8px;background:#e2e8f0;color:#0f172a;font-weight:700;cursor:pointer;">やめる</button>' +
+          '  </div>' +
+          '</div>';
+
+        document.getElementById("sg-ev-live-reload").addEventListener("click", renderBody);
+        document.getElementById("sg-ev-go-cash").addEventListener("click", function () {
+          if (modal.parentNode) modal.parentNode.removeChild(modal);
+          window.__sgOpenCashCounterModal(active.name);
+        });
+        document.getElementById("sg-ev-go-exp").addEventListener("click", function () {
+          if (modal.parentNode) modal.parentNode.removeChild(modal);
+          window.__sgOpenExportModal("receipt", active.name);
+        });
+        var eAsk = document.getElementById("sg-ev-end-ask");
+        var eConf = document.getElementById("sg-ev-end-confirm");
+        eAsk.addEventListener("click", function () { eConf.style.display = "block"; });
+        document.getElementById("sg-ev-end-no").addEventListener("click", function () { eConf.style.display = "none"; });
+        document.getElementById("sg-ev-end-yes").addEventListener("click", function () {
+          active.endedAt = new Date().toISOString();
+          sessStore.activeSessionId = "";
+          __sgSaveEventSessions(sessStore);
+          lastEndedSummary = {
+            name: active.name,
+            total: totalAmt,
+            txCount: evRows.length,
+            qty: totalQty,
+            floatAmount: active.floatAmount || 0
+          };
+          window.__sgRefreshEventPill();
+          __sgMiniToast("イベント「" + active.name + "」を終了しました", "info");
+          renderBody();
+        });
+        return;
+      }
+
+      // 過去イベント履歴タブ
+      var list = sessStore.sessions.slice().reverse();
+      if (list.length === 0) {
+        body.innerHTML = '<div style="padding:24px;text-align:center;font-size:12px;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;">まだ記録されたイベントがありません。「現在のイベント / 開始」タブからイベントを開始するとここに自動で残ります。</div>';
+        return;
+      }
+      body.innerHTML = "";
+      list.forEach(function (s) {
+        var rows = dataset.saleHeaders.filter(function (h) {
+          return h.sessionId === s.id || h.eventName === s.name;
+        });
+        var sum = rows.reduce(function (acc, r) { return acc + (Number(r.total) || 0); }, 0);
+        var qty = rows.reduce(function (acc, r) { return acc + (Number(r.qty) || 0); }, 0);
+        var isLive = s.id === sessStore.activeSessionId;
+
+        var card = document.createElement("div");
+        card.style.cssText = "border:1px solid " + (isLive ? "#10b981" : "#e2e8f0") + ";background:" + (isLive ? "#ecfdf5" : "#fff") + ";border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:8px;";
+        card.innerHTML =
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
+          '  <div>' +
+          '    <div style="font-size:13px;font-weight:900;color:#0f172a;">' + (isLive ? '<span style="color:#059669;">● </span>' : '') + __sgEscapeHtml(s.name) + '</div>' +
+          '    <div style="font-size:10px;color:#64748b;">' + __sgEscapeHtml(__sgFormatSaleDate(s.startedAt)) + ' 〜 ' + (s.endedAt ? __sgEscapeHtml(__sgFormatSaleDate(s.endedAt)) : '開催中') + '</div>' +
+          '  </div>' +
+          '  <strong style="font:900 17px/1 ui-monospace,monospace;color:#047857;">¥' + sum.toLocaleString() + '</strong>' +
+          '</div>' +
+          '<div style="font-size:11px;color:#475569;">会計 <b>' + rows.length + '件</b> ／ 販売 <b>' + qty + '点</b>' + (s.floatAmount > 0 ? (' ／ 種銭 ¥' + s.floatAmount.toLocaleString()) : '') + '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          '  <button type="button" data-act="exp" style="flex:1;min-width:110px;padding:7px;border:none;border-radius:8px;background:#059669;color:#fff;font-size:11px;font-weight:800;cursor:pointer;">📊 会計別・商品別</button>' +
+          '  <button type="button" data-act="tl" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#334155;font-size:11px;font-weight:700;cursor:pointer;">履歴を見る</button>' +
+          (isLive ? '' : '<button type="button" data-act="del" style="padding:7px 9px;border:1px solid #fecdd3;border-radius:8px;background:#fff1f2;color:#be123c;font-size:10px;font-weight:700;cursor:pointer;">削除</button>') +
+          '</div>' +
+          '<div data-slot="tl" style="display:none;"></div>' +
+          '<div data-slot="del-conf" style="display:none;background:#fff1f2;border:1px solid #fb7185;border-radius:8px;padding:7px;font-size:10px;color:#881337;">このイベント記録（会計データ自体は消えません）を一覧から削除しますか？<div style="display:flex;gap:5px;margin-top:5px;"><button type="button" data-del-ok="1" style="flex:1;padding:5px;border:none;border-radius:6px;background:#be123c;color:#fff;font-weight:800;cursor:pointer;">削除</button><button type="button" data-del-no="1" style="flex:1;padding:5px;border:none;border-radius:6px;background:#e2e8f0;font-weight:700;cursor:pointer;">やめる</button></div></div>';
+
+        card.querySelector("[data-act='exp']").addEventListener("click", function () {
+          if (modal.parentNode) modal.parentNode.removeChild(modal);
+          window.__sgOpenExportModal("receipt", s.name);
+        });
+        card.querySelector("[data-act='tl']").addEventListener("click", function () {
+          var tl = card.querySelector("[data-slot='tl']");
+          if (tl.style.display === "block") { tl.style.display = "none"; return; }
+          tl.innerHTML = buildTimelineHtml(rows);
+          tl.style.display = "block";
+        });
+        var delBtn = card.querySelector("[data-act='del']");
+        if (delBtn) {
+          var dConf = card.querySelector("[data-slot='del-conf']");
+          delBtn.addEventListener("click", function () { dConf.style.display = "block"; });
+          card.querySelector("[data-del-no='1']").addEventListener("click", function () { dConf.style.display = "none"; });
+          card.querySelector("[data-del-ok='1']").addEventListener("click", function () {
+            sessStore.sessions = sessStore.sessions.filter(function (x) { return x.id !== s.id; });
+            __sgSaveEventSessions(sessStore);
+            renderBody();
+          });
+        }
+        body.appendChild(card);
+      });
+    }
+
+    document.getElementById("sg-ev-tab-now").addEventListener("click", function () { currentTab = "now"; renderBody(); });
+    document.getElementById("sg-ev-tab-hist").addEventListener("click", function () { currentTab = "hist"; renderBody(); });
+    renderBody();
   };
 
-  window.__sgOpenExportModal = async function (defaultMode) {
+  /* ---- 分離型 スプレッドシート出力モーダル（会計別 ／ 全商品の個別集計 ／ イベント別） ---- */
+  window.__sgOpenExportModal = async function (defaultMode, preferredEvent) {
     var existing = document.getElementById("sg-export-modal");
     if (existing) existing.parentNode.removeChild(existing);
 
     var modal = document.createElement("div");
     modal.id = "sg-export-modal";
-    modal.style.cssText = "position:fixed;inset:0;z-index:9650;background:rgba(15,23,42,0.68);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;";
+    modal.style.cssText = "position:fixed;inset:0;z-index:9650;background:rgba(15,23,42,0.68);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;";
     modal.innerHTML =
-      '<div style="background:#fff;color:#0f172a;border-radius:20px;width:min(96vw,800px);max-height:90dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.3);font-family:system-ui,-apple-system,sans-serif;">' +
-      '  <div style="padding:14px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-      '    <div><div style="font-weight:800;font-size:15px;">📊 イベント別集計・出品者精算表（現金のみ）</div><div style="font-size:11px;color:#64748b;margin-top:2px;">CSV保存 または スプレッドシート貼付用コピー（TSV）</div></div>' +
+      '<div style="background:#fff;color:#0f172a;border-radius:20px;width:min(96vw,820px);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.3);font-family:system-ui,-apple-system,sans-serif;">' +
+      '  <div style="padding:13px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+      '    <div><div style="font-weight:800;font-size:15px;">📊 イベント別 売上集計（現金のみ・表ごとに分離出力）</div><div style="font-size:11px;color:#64748b;margin-top:2px;">「会計ごとの集計」と「全商品の個別集計」を別々の表で出力できます</div></div>' +
       '    <button type="button" id="sg-exp-close" style="background:#e2e8f0;color:#0f172a;border:none;border-radius:10px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;">閉じる</button>' +
       '  </div>' +
-      '  <div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;">' +
-      '    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
-      '      <select id="sg-exp-event" style="flex:1;min-width:140px;padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font-size:12px;font-weight:700;background:#fff;"></select>' +
-      '      <select id="sg-exp-owner" style="min-width:130px;padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font-size:12px;font-weight:700;background:#fff;"></select>' +
-      '      <select id="sg-exp-mode" style="padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font-size:12px;font-weight:700;background:#fff;">' +
-      '        <option value="owner">出品者別精算表（タグ別）</option>' +
-      '        <option value="product">商品別集計（イベント×商品）</option>' +
-      '        <option value="summary">イベント別サマリー（現金）</option>' +
-      '        <option value="detail">会計明細（1商品1行）</option>' +
-      '      </select>' +
+      '  <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;">' +
+      '    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+      '      <select id="sg-exp-event" style="flex:1;min-width:170px;padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font-size:12px;font-weight:700;background:#fff;"></select>' +
+      '      <label id="sg-exp-unsold-wrap" style="display:none;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#334155;background:#f8fafc;border:1px solid #cbd5e1;padding:6px 9px;border-radius:10px;cursor:pointer;"><input type="checkbox" id="sg-exp-include-unsold" checked /> 売れていない商品(0個)も含める</label>' +
+      '    </div>' +
+      '    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#f1f5f9;padding:4px;border-radius:12px;">' +
+      '      <button type="button" data-exp-mode="receipt" style="border:none;border-radius:9px;padding:8px 6px;font-size:11px;font-weight:800;cursor:pointer;touch-action:manipulation;">① 会計ごとの集計</button>' +
+      '      <button type="button" data-exp-mode="product" style="border:none;border-radius:9px;padding:8px 6px;font-size:11px;font-weight:800;cursor:pointer;touch-action:manipulation;">② 全商品の個別集計</button>' +
+      '      <button type="button" data-exp-mode="events" style="border:none;border-radius:9px;padding:8px 6px;font-size:11px;font-weight:800;cursor:pointer;touch-action:manipulation;">③ イベント別合計</button>' +
       '    </div>' +
       '    <div id="sg-exp-float-note" style="display:none;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;border-radius:10px;padding:7px 10px;font-size:11px;font-weight:700;"></div>' +
       '    <div id="sg-exp-stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"></div>' +
-      '    <div id="sg-exp-owner-cards" style="display:none;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:6px;"></div>' +
-      '    <div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-      '      <button type="button" id="sg-exp-csv" style="flex:1;min-width:150px;background:#059669;color:#fff;border:none;border-radius:12px;padding:10px 12px;font-weight:800;font-size:12px;cursor:pointer;touch-action:manipulation;">📥 CSVダウンロード</button>' +
-      '      <button type="button" id="sg-exp-tsv" style="flex:1;min-width:150px;background:#0f172a;color:#fff;border:none;border-radius:12px;padding:10px 12px;font-weight:800;font-size:12px;cursor:pointer;touch-action:manipulation;">📋 スプレッドシート用にコピー</button>' +
+      '    <div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+      '      <button type="button" id="sg-exp-csv" style="flex:1;min-width:140px;background:#059669;color:#fff;border:none;border-radius:11px;padding:10px;font-weight:800;font-size:12px;cursor:pointer;touch-action:manipulation;">📥 この表をCSV保存</button>' +
+      '      <button type="button" id="sg-exp-tsv" style="flex:1;min-width:150px;background:#0f172a;color:#fff;border:none;border-radius:11px;padding:10px;font-weight:800;font-size:12px;cursor:pointer;touch-action:manipulation;">📋 この表を貼付用コピー</button>' +
+      '    </div>' +
+      '    <div style="display:flex;flex-wrap:wrap;gap:6px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:7px 9px;align-items:center;font-size:11px;">' +
+      '      <span style="font-weight:700;color:#475569;">別シート用クイックコピー:</span>' +
+      '      <button type="button" id="sg-exp-q-receipt" style="padding:5px 9px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:800;cursor:pointer;">会計別をコピー</button>' +
+      '      <button type="button" id="sg-exp-q-product" style="padding:5px 9px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:800;cursor:pointer;">全商品個別をコピー</button>' +
       '    </div>' +
       '    <div id="sg-exp-table-wrap" style="border:1px solid #e2e8f0;border-radius:12px;overflow:auto;max-height:42dvh;">' +
       '      <div style="padding:20px;text-align:center;font-size:12px;color:#64748b;">集計データを読み込み中…</div>' +
@@ -3981,9 +4705,9 @@ var sizeMm = 10;
 
     var dataset = await __sgCollectSalesDataset();
     var evSel = document.getElementById("sg-exp-event");
-    var ownerSel = document.getElementById("sg-exp-owner");
-    var modeSel = document.getElementById("sg-exp-mode");
-    modeSel.value = defaultMode || "owner";
+    var unsoldChk = document.getElementById("sg-exp-include-unsold");
+    var unsoldWrap = document.getElementById("sg-exp-unsold-wrap");
+    var curMode = (defaultMode === "product" || defaultMode === "events") ? defaultMode : "receipt";
 
     var optAll = document.createElement("option");
     optAll.value = "__ALL__";
@@ -3992,28 +4716,30 @@ var sizeMm = 10;
     dataset.eventNames.forEach(function (nm) {
       var o = document.createElement("option"); o.value = nm; o.textContent = nm; evSel.appendChild(o);
     });
+    if (preferredEvent && dataset.eventNames.indexOf(preferredEvent) !== -1) {
+      evSel.value = preferredEvent;
+    }
 
-    var optOAll = document.createElement("option");
-    optOAll.value = "__ALL__";
-    optOAll.textContent = "すべての出品者";
-    ownerSel.appendChild(optOAll);
-    __SG_OWNER_TAGS.forEach(function (tag) {
-      var o = document.createElement("option"); o.value = tag; o.textContent = tag; ownerSel.appendChild(o);
-    });
-
-    var currentTable = { headers: [], rows: [], stats: { txCount: 0, totalQty: 0, totalAmount: 0 }, ownerCards: [] };
+    var currentTable = { headers: [], rows: [], stats: { txCount: 0, totalQty: 0, totalAmount: 0 } };
 
     function renderExp() {
-      currentTable = __sgBuildExportTable(dataset, evSel.value, modeSel.value, ownerSel.value);
+      modal.querySelectorAll("[data-exp-mode]").forEach(function (b) {
+        var active = b.getAttribute("data-exp-mode") === curMode;
+        b.style.background = active ? "#ffffff" : "transparent";
+        b.style.color = active ? "#0f172a" : "#64748b";
+        b.style.boxShadow = active ? "0 1px 4px rgba(0,0,0,0.1)" : "none";
+      });
+      unsoldWrap.style.display = curMode === "product" ? "inline-flex" : "none";
 
-      // 選択イベントの種銭案内
+      currentTable = __sgBuildExportTable(dataset, evSel.value, curMode, unsoldChk.checked);
+
       var floatNote = document.getElementById("sg-exp-float-note");
       var cashStore = __sgLoadCashStore();
       var evKey = evSel.value === "__ALL__" ? (dataset.activeEventName || cashStore.lastEventKey || "") : evSel.value;
       var cEnt = evKey && cashStore.byEvent && cashStore.byEvent[evKey] ? cashStore.byEvent[evKey] : null;
       if (cEnt && cEnt.floatTotal > 0) {
         floatNote.style.display = "block";
-        floatNote.textContent = "💴 " + evKey + " の記録済み種銭: ¥" + cEnt.floatTotal.toLocaleString() + "（売上外／レジから抜く額・" + (cEnt.floatPulled ? "抜取確認済" : "⚠ 未抜取注意") + "）";
+        floatNote.textContent = "💴 " + evKey + " の種銭（売上外）: ¥" + cEnt.floatTotal.toLocaleString() + " ／ " + (cEnt.floatPulled ? "抜取確認済" : "⚠ 終了時に抜くの注意");
       } else {
         floatNote.style.display = "none";
       }
@@ -4023,26 +4749,12 @@ var sizeMm = 10;
         '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:10px;color:#64748b;font-weight:700;">販売点数</div><div style="font-size:16px;font-weight:800;">' + currentTable.stats.totalQty + '点</div></div>' +
         '<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px;text-align:center;"><div style="font-size:10px;color:#c2410c;font-weight:700;">現金売上合計</div><div style="font-size:16px;font-weight:800;color:#9a3412;">¥' + currentTable.stats.totalAmount.toLocaleString() + '</div></div>';
 
-      var cardsEl = document.getElementById("sg-exp-owner-cards");
-      if (modeSel.value === "owner" && currentTable.ownerCards.length > 0) {
-        cardsEl.style.display = "grid";
-        cardsEl.innerHTML = currentTable.ownerCards.map(function (c) {
-          var isMain = c.owner === "サフガル工房";
-          return '<div style="background:' + (isMain ? '#fff7ed;border:1px solid #fdba74' : '#eef2ff;border:1px solid #a5b4fc') + ';border-radius:10px;padding:8px;text-align:center;">' +
-            '<div style="font-size:10px;font-weight:800;color:' + (isMain ? '#9a3412' : '#312e81') + ';">' + __sgEscapeHtml(c.owner) + '</div>' +
-            '<div style="font-size:15px;font-weight:900;font-family:monospace;color:#0f172a;margin-top:2px;">¥' + c.total.toLocaleString() + '</div>' +
-            '<div style="font-size:10px;color:#64748b;">' + c.qty + '点</div></div>';
-        }).join("");
-      } else {
-        cardsEl.style.display = "none";
-      }
-
       var wrap = document.getElementById("sg-exp-table-wrap");
       if (currentTable.rows.length === 0) {
-        wrap.innerHTML = '<div style="padding:20px;text-align:center;font-size:12px;color:#64748b;">売上データがありません。レジで会計を行うとここに自動集計されます。</div>';
+        wrap.innerHTML = '<div style="padding:20px;text-align:center;font-size:12px;color:#64748b;">対象データがありません。</div>';
         return;
       }
-      var shown = currentTable.rows.slice(0, 100);
+      var shown = currentTable.rows.slice(0, 150);
       var html = '<table style="width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap;"><thead><tr>';
       currentTable.headers.forEach(function (h) {
         html += '<th style="position:sticky;top:0;background:#f1f5f9;padding:7px 8px;border-bottom:1px solid #cbd5e1;text-align:left;font-weight:800;">' + __sgEscapeHtml(h) + '</th>';
@@ -4057,54 +4769,68 @@ var sizeMm = 10;
       });
       html += '</tbody></table>';
       if (currentTable.rows.length > shown.length) {
-        html += '<div style="padding:6px;text-align:center;font-size:10px;color:#64748b;background:#f8fafc;">プレビューは先頭100行表示（CSV/コピーには全 ' + currentTable.rows.length + ' 行が含まれます）</div>';
+        html += '<div style="padding:6px;text-align:center;font-size:10px;color:#64748b;background:#f8fafc;">プレビューは先頭150行表示（CSV/コピーには全 ' + currentTable.rows.length + ' 行が含まれます）</div>';
       }
       wrap.innerHTML = html;
     }
 
+    function copyTable(tbl, label) {
+      if (!tbl || tbl.rows.length === 0) {
+        __sgMiniToast(label + "のデータがありません", "warn");
+        return;
+      }
+      var lines = [tbl.headers.map(__sgTsvCell).join("\t")];
+      tbl.rows.forEach(function (r) { lines.push(r.map(__sgTsvCell).join("\t")); });
+      var ok = __sgCopyText(lines.join("\n"));
+      __sgMiniToast(ok ? (label + "をコピーしました！シートに貼付できます") : "コピーに失敗しました", ok ? "info" : "error");
+    }
+
+    modal.querySelectorAll("[data-exp-mode]").forEach(function (b) {
+      b.addEventListener("click", function () { curMode = b.getAttribute("data-exp-mode"); renderExp(); });
+    });
     evSel.addEventListener("change", renderExp);
-    ownerSel.addEventListener("change", renderExp);
-    modeSel.addEventListener("change", renderExp);
+    unsoldChk.addEventListener("change", renderExp);
     renderExp();
 
     document.getElementById("sg-exp-csv").addEventListener("click", function () {
       if (currentTable.rows.length === 0) {
-        __sgMiniToast("出力できる売上データがありません", "warn");
+        __sgMiniToast("出力できるデータがありません", "warn");
         return;
       }
       var d = new Date();
       var stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
       var evSlug = evSel.value === "__ALL__" ? "all" : evSel.value.replace(/[\\/:*?"<>|\s]+/g, "_");
-      var ownSlug = ownerSel.value === "__ALL__" ? "" : ("_" + ownerSel.value.replace(/\s+/g, ""));
-      var fn = "safugaru_" + modeSel.value + "_" + evSlug + ownSlug + "_" + stamp + ".csv";
-      __sgDownloadCsv(fn, currentTable.headers, currentTable.rows);
-      __sgMiniToast("CSVを保存しました（スプレッドシートでそのまま開けます）", "info");
+      var modeLabel = curMode === "receipt" ? "receipts" : (curMode === "product" ? "products" : "events");
+      __sgDownloadCsv("safugaru_" + modeLabel + "_" + evSlug + "_" + stamp + ".csv", currentTable.headers, currentTable.rows);
+      __sgMiniToast("CSVを保存しました", "info");
     });
 
     document.getElementById("sg-exp-tsv").addEventListener("click", function () {
-      if (currentTable.rows.length === 0) {
-        __sgMiniToast("コピーできる売上データがありません", "warn");
-        return;
-      }
-      var lines = [currentTable.headers.map(__sgTsvCell).join("\t")];
-      currentTable.rows.forEach(function (r) {
-        lines.push(r.map(__sgTsvCell).join("\t"));
-      });
-      var ok = __sgCopyText(lines.join("\n"));
-      __sgMiniToast(ok ? "コピー完了！スプレッドシートに貼り付けてください" : "コピーに失敗しました", ok ? "info" : "error");
+      var lbl = curMode === "receipt" ? "会計ごとの集計" : (curMode === "product" ? "全商品の個別集計" : "イベント別合計");
+      copyTable(currentTable, lbl);
+    });
+    document.getElementById("sg-exp-q-receipt").addEventListener("click", function () {
+      copyTable(__sgBuildExportTable(dataset, evSel.value, "receipt", true), "会計ごとの集計");
+    });
+    document.getElementById("sg-exp-q-product").addEventListener("click", function () {
+      copyTable(__sgBuildExportTable(dataset, evSel.value, "product", unsoldChk.checked), "全商品の個別集計");
     });
   };
 
-  /* ---- 右上バージョンバッジ＆便利メニュー ---- */
+  /* ---- 右上バージョンバッジ＆左上イベント開始ピル＆便利メニュー ---- */
   function __sgEnsureInjectedStyles() {
     if (document.getElementById("sg-injected-style")) return;
     var st = document.createElement("style");
     st.id = "sg-injected-style";
     st.textContent = [
       "[data-sg-guest-hidden='1'] { display: none !important; }",
+      "[data-sg-inv-series-hidden='1'] { display: none !important; }",
+      "[data-sg-inv-edit-hidden='1'] { display: none !important; }",
       ".sg-additive-btn::before { content: '+'; font-weight: 800; margin-right: 1px; }",
       "#sg-ver-badge { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 6px); right: 6px; z-index: 8800; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: rgba(15,23,42,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.24); font: 800 10px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing: 0.02em; box-shadow: 0 3px 10px rgba(15,23,42,0.24); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; touch-action: manipulation; }",
-      "#sg-ver-badge:active { transform: scale(0.95); }"
+      "#sg-ver-badge:active { transform: scale(0.95); }",
+      "#sg-event-pill { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 6px); left: 6px; z-index: 8800; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(15,23,42,0.86); color: #fff; border: 1px solid rgba(255,255,255,0.22); font: 800 10px/1.1 system-ui,-apple-system,sans-serif; max-width: 68vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 3px 10px rgba(15,23,42,0.24); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; touch-action: manipulation; }",
+      "#sg-event-pill:active { transform: scale(0.96); }"
     ].join("\n");
     document.head.appendChild(st);
   }
@@ -4168,14 +4894,6 @@ var sizeMm = 10;
       return;
     }
 
-    var filterOptionsHtml = '<option value="__NON_SAFUGARU__">サフガル工房以外すべて</option>' +
-      __SG_OWNER_TAGS.filter(function (t) { return t !== "サフガル工房"; }).map(function (t) {
-        return '<option value="' + __sgEscapeHtml(t) + '">' + __sgEscapeHtml(t) + ' のみ</option>';
-      }).join("");
-    var defaultOwnerHtml = __SG_OWNER_TAGS.filter(function (t) { return t !== "サフガル工房"; }).map(function (t) {
-      return '<option value="' + __sgEscapeHtml(t) + '">' + __sgEscapeHtml(t) + '</option>';
-    }).join("");
-
     var modal = document.createElement("div");
     modal.id = "sg-util-modal";
     modal.style.cssText = "position:fixed;inset:0;z-index:9600;background:rgba(15,23,42,0.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;";
@@ -4185,6 +4903,13 @@ var sizeMm = 10;
       '    <div><div style="font-weight:800;font-size:15px;">さふがる工房 POS 便利メニュー</div><div style="font-size:11px;color:#64748b;">現在バージョン: <strong style="color:#ea580c;font-family:monospace;">' + __sgEscapeHtml(window.__SG_APP_VERSION__) + '</strong>' + (window.__SG_BUILD_STAMP__ ? ' / ' + __sgEscapeHtml(window.__SG_BUILD_STAMP__) : '') + '</div></div>' +
       '    <button type="button" id="sg-util-close" style="background:#e2e8f0;color:#0f172a;border:none;border-radius:10px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;">閉じる</button>' +
       '  </div>' +
+      (SG_CFG.enableEventBoard !== false
+        ? '  <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;">' +
+          '    <div style="font-weight:800;font-size:13px;color:#0369a1;">📅 イベント開始＆ライブ売上ボード</div>' +
+          '    <div style="font-size:11px;color:#0c4a6e;">今回の売上合計・直近履歴・過去イベントを確認できます。</div>' +
+          '    <button type="button" id="sg-util-open-event" style="background:#0284c7;color:#fff;border:none;border-radius:10px;padding:10px 12px;font-weight:800;font-size:12px;cursor:pointer;touch-action:manipulation;">イベント画面を開く</button>' +
+          '  </div>'
+        : '') +
       (SG_CFG.enableUndoSale !== false
         ? '  <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;">' +
           '    <div style="font-weight:800;font-size:13px;color:#9f1239;">↩ 直前の会計を1つ取り消し（Undo）</div>' +
@@ -4201,35 +4926,22 @@ var sizeMm = 10;
           '    <button type="button" id="sg-util-open-cash" style="background:#d97706;color:#fff;border:none;border-radius:10px;padding:10px 12px;font-weight:800;font-size:12px;cursor:pointer;touch-action:manipulation;">種銭・レジ締め画面を開く</button>' +
           '  </div>'
         : '') +
+      '  <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;">' +
+      '    <div style="font-weight:800;font-size:13px;color:#065f46;">📊 売上集計（会計別・全商品個別・現金のみ）</div>' +
+      '    <div style="display:flex;gap:6px;">' +
+      '      <button type="button" id="sg-util-open-exp-rcpt" style="flex:1;background:#059669;color:#fff;border:none;border-radius:10px;padding:10px 8px;font-weight:800;font-size:11px;cursor:pointer;">① 会計ごとの集計</button>' +
+      '      <button type="button" id="sg-util-open-exp-prod" style="flex:1;background:#047857;color:#fff;border:none;border-radius:10px;padding:10px 8px;font-weight:800;font-size:11px;cursor:pointer;">② 全商品の個別集計</button>' +
+      '    </div>' +
+      '  </div>' +
       (SG_CFG.enableGuestMode !== false
         ? '  <div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;">' +
-          '    <div style="font-weight:800;font-size:13px;color:#312e81;">👤 別出品者モード＆タグ絞り込み</div>' +
+          '    <div style="font-weight:800;font-size:13px;color:#312e81;">👤 サフガル工房メンバー（新規商品のみ表示）</div>' +
           '    <div id="sg-util-guest-meta" style="font-size:11px;color:#4338ca;line-height:1.4;"></div>' +
           '    <button type="button" id="sg-util-guest-toggle" style="border:none;border-radius:10px;padding:9px 12px;font-weight:800;font-size:12px;cursor:pointer;touch-action:manipulation;"></button>' +
-          '    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:#312e81;">' +
-          '      <span style="font-weight:700;">ON時の表示対象:</span>' +
-          '      <select id="sg-util-guest-filter" style="flex:1;min-width:140px;padding:5px 8px;border-radius:8px;border:1px solid #a5b4fc;background:#fff;font-weight:700;font-size:11px;">' + filterOptionsHtml + '</select>' +
-          '    </div>' +
-          '    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:#312e81;">' +
-          '      <span style="font-weight:700;">新規商品の初期タグ:</span>' +
-          '      <select id="sg-util-default-owner" style="flex:1;min-width:140px;padding:5px 8px;border-radius:8px;border:1px solid #a5b4fc;background:#fff;font-weight:700;font-size:11px;">' + defaultOwnerHtml + '</select>' +
-          '    </div>' +
-          '    <button type="button" id="sg-util-guest-resnap" style="background:#fff;color:#4338ca;border:1px solid #a5b4fc;border-radius:10px;padding:7px 10px;font-weight:700;font-size:11px;cursor:pointer;touch-action:manipulation;">今の全商品を「サフガル工房」基準に取り直す</button>' +
+          '    <button type="button" id="sg-util-guest-resnap" style="background:#fff;color:#4338ca;border:1px solid #a5b4fc;border-radius:10px;padding:7px 10px;font-weight:700;font-size:11px;cursor:pointer;touch-action:manipulation;">今の全商品を非表示基準に取り直す</button>' +
           '    <div id="sg-resnap-confirm" style="display:none;background:#fff;border:1px solid #818cf8;border-radius:10px;padding:8px;font-size:11px;">今ある商品をすべて非表示基準に上書きしますか？<div style="display:flex;gap:6px;margin-top:6px;"><button type="button" id="sg-resnap-yes" style="flex:1;background:#4f46e5;color:#fff;border:none;border-radius:8px;padding:6px;font-weight:700;cursor:pointer;">はい、更新</button><button type="button" id="sg-resnap-no" style="flex:1;background:#e2e8f0;color:#0f172a;border:none;border-radius:8px;padding:6px;font-weight:700;cursor:pointer;">やめる</button></div></div>' +
           '  </div>'
         : '') +
-      (SG_CFG.enableOwnerTags !== false
-        ? '  <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;">' +
-          '    <div style="font-weight:800;font-size:13px;color:#065f46;">📊 出品者タグ管理＆精算表（現金のみ）</div>' +
-          '    <div style="display:flex;gap:6px;">' +
-          '      <button type="button" id="sg-util-open-owner" style="flex:1;background:#4f46e5;color:#fff;border:none;border-radius:10px;padding:10px 10px;font-weight:800;font-size:11px;cursor:pointer;touch-action:manipulation;">🏷 商品タグを管理</button>' +
-          '      <button type="button" id="sg-util-open-export" style="flex:1;background:#059669;color:#fff;border:none;border-radius:10px;padding:10px 10px;font-weight:800;font-size:11px;cursor:pointer;touch-action:manipulation;">📊 精算表・CSV出力</button>' +
-          '    </div>' +
-          '  </div>'
-        : '  <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;">' +
-          '    <div style="font-weight:800;font-size:13px;color:#065f46;">📊 イベント別 売上集計（現金のみ）</div>' +
-          '    <button type="button" id="sg-util-open-export" style="background:#059669;color:#fff;border:none;border-radius:10px;padding:10px 12px;font-weight:800;font-size:12px;cursor:pointer;touch-action:manipulation;">スプレッドシート出力画面を開く</button>' +
-          '  </div>') +
       '  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;">' +
       '    <div style="font-weight:800;font-size:13px;color:#334155;">🧪 テスト用：全在庫一括 +10</div>' +
       '    <div id="sg-stock-backup-info" style="font-size:11px;color:#64748b;"></div>' +
@@ -4249,6 +4961,14 @@ var sizeMm = 10;
 
     document.getElementById("sg-util-close").addEventListener("click", function () { modal.style.display = "none"; });
     modal.addEventListener("click", function (ev) { if (ev.target === modal) modal.style.display = "none"; });
+
+    var evBtn = document.getElementById("sg-util-open-event");
+    if (evBtn) {
+      evBtn.addEventListener("click", function () {
+        modal.style.display = "none";
+        window.__sgOpenEventBoardModal("now");
+      });
+    }
 
     var undoAsk = document.getElementById("sg-undo-ask-btn");
     var undoBox = document.getElementById("sg-undo-confirm");
@@ -4270,29 +4990,17 @@ var sizeMm = 10;
       });
     }
 
+    document.getElementById("sg-util-open-exp-rcpt").addEventListener("click", function () {
+      modal.style.display = "none";
+      window.__sgOpenExportModal("receipt");
+    });
+    document.getElementById("sg-util-open-exp-prod").addEventListener("click", function () {
+      modal.style.display = "none";
+      window.__sgOpenExportModal("product");
+    });
+
     var gToggle = document.getElementById("sg-util-guest-toggle");
     if (gToggle) gToggle.addEventListener("click", function () { __sgToggleGuestMode(); });
-
-    var gFltSel = document.getElementById("sg-util-guest-filter");
-    if (gFltSel) {
-      gFltSel.addEventListener("change", async function () {
-        var gs = __sgLoadGuestState();
-        gs.displayFilter = gFltSel.value;
-        __sgSaveGuestState(gs);
-        if (gs.active) await __sgApplyGuestFilter();
-        __sgSyncGuestButtonsAndBanner();
-      });
-    }
-
-    var defOwnerSel = document.getElementById("sg-util-default-owner");
-    if (defOwnerSel) {
-      defOwnerSel.addEventListener("change", function () {
-        var os = __sgLoadOwnerState();
-        os.activeNewTag = defOwnerSel.value;
-        __sgSaveOwnerState(os);
-        __sgMiniToast("新規商品の初期タグを「" + defOwnerSel.value + "」にしました", "indigo");
-      });
-    }
 
     var gResnap = document.getElementById("sg-util-guest-resnap");
     var rBox = document.getElementById("sg-resnap-confirm");
@@ -4304,19 +5012,6 @@ var sizeMm = 10;
         await __sgRefreshGuestSnapshot();
       });
     }
-
-    var openOwnerBtn = document.getElementById("sg-util-open-owner");
-    if (openOwnerBtn) {
-      openOwnerBtn.addEventListener("click", function () {
-        modal.style.display = "none";
-        window.__sgOpenOwnerTagModal();
-      });
-    }
-
-    document.getElementById("sg-util-open-export").addEventListener("click", function () {
-      modal.style.display = "none";
-      window.__sgOpenExportModal(SG_CFG.enableOwnerTags !== false ? "owner" : "product");
-    });
 
     var pAsk = document.getElementById("sg-btn-plus10-ask");
     var pBox = document.getElementById("sg-plus10-confirm");
@@ -4360,6 +5055,22 @@ var sizeMm = 10;
       document.body.appendChild(badge);
     }
 
+    if (SG_CFG.enableEventBoard !== false && !document.getElementById("sg-event-pill")) {
+      var pill = document.createElement("button");
+      pill.type = "button";
+      pill.id = "sg-event-pill";
+      pill.title = "タップしてイベント開始・売上確認";
+      pill.textContent = "📅 イベント開始";
+      pill.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        window.__sgOpenEventBoardModal("now");
+      });
+      document.body.appendChild(pill);
+      window.__sgRefreshEventPill();
+    }
+
+    // 点滅防止：自分自身のDOM変更は完全無視＋デバウンスで安全に同期
     var obsTimer = null;
     function scheduleDomSync() {
       if (obsTimer) return;
@@ -4367,26 +5078,46 @@ var sizeMm = 10;
         obsTimer = null;
         __sgDecorateDepositButtons();
         __sgInjectGuestButtonNextToSoldOut();
-        if (__sgLoadGuestState().active) {
-          __sgApplyGuestFilter();
+        if (SG_CFG.enableInventoryTools !== false) {
+          window.__sgInjectInventoryControls();
         }
-      }, 180);
+        if (__sgLoadGuestState().active) {
+          window.__sgApplyGuestFilter();
+        }
+        if (SG_CFG.enableEventBoard !== false) {
+          window.__sgRefreshEventPill();
+        }
+      }, 260);
     }
 
     scheduleDomSync();
     if (typeof MutationObserver !== "undefined" && document.body) {
       var mo = new MutationObserver(function (mutations) {
+        if (window.__sgMutating) return;
+        var needSync = false;
         for (var i = 0; i < mutations.length; i++) {
-          var tgt = mutations[i].target;
-          if (tgt && tgt.closest && tgt.closest("#sg-util-modal, #sg-export-modal, #sg-cash-modal, #sg-owner-modal, #sg-mini-toast-wrap")) continue;
-          if (mutations[i].addedNodes && mutations[i].addedNodes.length > 0) {
-            scheduleDomSync();
-            break;
+          var m = mutations[i];
+          if (m.type !== "childList" || !m.addedNodes || m.addedNodes.length === 0) continue;
+          if (__sgIsOwnEl(m.target)) continue;
+          for (var a = 0; a < m.addedNodes.length; a++) {
+            var node = m.addedNodes[a];
+            if (node.nodeType === 1 && !__sgIsOwnEl(node)) {
+              needSync = true;
+              break;
+            }
           }
+          if (needSync) break;
         }
+        if (needSync) scheduleDomSync();
       });
       mo.observe(document.body, { childList: true, subtree: true });
     }
+    // タブ切替ボタン（クリック後に在庫ソート・イベントピルを確実に最新化）
+    document.addEventListener("click", function (ev) {
+      if (__sgIsOwnEl(ev.target)) return;
+      setTimeout(scheduleDomSync, 280);
+    }, true);
+
     __sgSyncGuestButtonsAndBanner();
   }
 
@@ -4428,7 +5159,7 @@ var sizeMm = 10;
       var method = "";
       var outOfStock = false;
 
-      // 別出品者モードON中に非表示商品（サフガル工房商品）が読まれた場合の誤計上防止
+      // サフガル工房メンバーON中に非表示のデフォルト商品が読まれた場合の誤計上防止
       if (SG_CFG.enableGuestMode !== false) {
         var gState = __sgLoadGuestState();
         if (gState.active && __sgIsProductHiddenByGuest(target, gState, __sgBuildSeedIdSet())) {
@@ -4437,9 +5168,9 @@ var sizeMm = 10;
             window.__sgLastOosCode = parsed.raw;
             window.__sgLastOosTime = now;
             if (SG_CFG.enableOosSound !== false) window.__sgPlayOutOfStockSound();
-            __sgMiniToast("別出品者モード中は非表示: " + (target.name || target.id), "warn");
+            __sgMiniToast("メンバーモード中は非表示: " + (target.name || target.id), "warn");
           }
-          __sgSetStatus("非表示商品（別出品者モード中）: " + (target.name || target.id));
+          __sgSetStatus("非表示商品（メンバーモード中）: " + (target.name || target.id));
           return;
         }
       }
