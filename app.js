@@ -1358,7 +1358,7 @@ var sizeMm = 10;
 
 /* === SAFUGARU_QR_PATCH_START === */
 (function () {
-  var SG_CFG = {"cartFn":"addToRegisterCart","soundFn":"playBeep","renderFn":"updateStickyCartBar","saveFn":"saveProduct","cooldownMs":3000,"appVersion":"v3.9","buildStamp":"2026/12/22 09:58","enableAdditiveDeposit":true,"enableOosSound":true,"enableVersionBadge":true,"enableGuestMode":true,"enableCashCounter":true,"enableUndoSale":true,"enableInventoryTools":true,"enableEventBoard":true,"charaLookup":[{"k":"ヌメゲコライフゲコワンコ","n":48},{"k":"ヌメゲコライフヌメネコ","n":48},{"k":"シャーデンフォルモント","n":60},{"k":"アルクHグレイシャー","n":27},{"k":"ダルクHグレイシャー","n":27},{"k":"MARTHGCHAN","n":41},{"k":"マルスサムスクイード","n":41},{"k":"鍛治之熊ゴロッペ","n":9},{"k":"オオナミガロウ","n":8},{"k":"オオナミガロー","n":8},{"k":"ウタカタカオル","n":19},{"k":"ツクイランテン","n":32},{"k":"宮鐘セフィリオ","n":39},{"k":"サムスクイード","n":41},{"k":"ヌメゲコライフ","n":48},{"k":"狐焜宮ミッチー","n":63},{"k":"虎来楽ガルフ","n":2},{"k":"若葉ヒョウガ","n":7},{"k":"忠犬ワチャ公","n":22},{"k":"タカシマソラ","n":31},{"k":"ツクイランテ","n":32},{"k":"MARTHG","n":41},{"k":"兎奈フミヅキ","n":45},{"k":"十六夜レゴシ","n":54},{"k":"風悠流リース","n":55},{"k":"弓影フレディ","n":57},{"k":"虎鮫シャトラ","n":66},{"k":"獅子狼ナギサ","n":68},{"k":"蒼逆サフユ","n":1},{"k":"虎闇ガルフ","n":2},{"k":"翠浜リプル","n":3},{"k":"栞屋センタ","n":4},{"k":"日葵トキト","n":5},{"k":"音月タマキ","n":10},{"k":"猪頭屯福禄","n":11},{"k":"猪頭壱福禄","n":11},{"k":"影宮サイカ","n":16},{"k":"枝水アルム","n":17},{"k":"一ノ瀬カイ","n":23},{"k":"一之瀬カイ","n":23},{"k":"白波ライト","n":25},{"k":"川鰐グラム","n":29},{"k":"加賀見メイ","n":30},{"k":"加賀美メイ","n":30},{"k":"津久井爛天","n":32},{"k":"氷輝ヒロム","n":33},{"k":"赤尾ヒロキ","n":34},{"k":"究魔之ルウ","n":35},{"k":"天領イクト","n":36},{"k":"天宮リョウ","n":38},{"k":"セフィリオ","n":39},{"k":"雷音ガルル","n":40},{"k":"MARTH","n":41},{"k":"ヤキイモン","n":42},{"k":"狗狼カケル","n":46},{"k":"ゲコワンコ","n":48},{"k":"花狼ガブル","n":56},{"k":"吾真神ヨシ","n":59},{"k":"シャーデン","n":60},{"k":"赤井セイジ","n":61},{"k":"熊田ロック","n":62},{"k":"蒼月ロウヤ","n":64},{"k":"来幸純胤","n":6},{"k":"来幸純嵐","n":6},{"k":"ヒョウガ","n":7},{"k":"大浪牙狼","n":8},{"k":"大波牙狼","n":8},{"k":"オオナミ","n":8},{"k":"ゴロッペ","n":9},{"k":"猪頭福禄","n":11},{"k":"紅林夜一","n":12},{"k":"犬飼犬也","n":13},{"k":"星音ユウ","n":14},{"k":"シロベア","n":15},{"k":"バケネコ","n":18},{"k":"犬巻ソラ","n":20},{"k":"黒井獅音","n":21},{"k":"ワチャ公","n":22},{"k":"月元拓狼","n":24},{"k":"白黒悠遊","n":26},{"k":"高島ソラ","n":31},{"k":"ランテン","n":32},{"k":"銀琥ウル","n":37},{"k":"マルジイ","n":41},{"k":"マルジー","n":41},{"k":"水面音春","n":43},{"k":"黒鋼ハク","n":44},{"k":"フミヅキ","n":45},{"k":"ヌメネコ","n":48},{"k":"ヌメゲコ","n":48},{"k":"天魅狼牙","n":50},{"k":"夜空侑輝","n":51},{"k":"小憩ノア","n":52},{"k":"月詠ハロ","n":53},{"k":"フレディ","n":57},{"k":"コナロウ","n":58},{"k":"ミッチー","n":63},{"k":"咲山ナギ","n":65},{"k":"シャトラ","n":66},{"k":"熊上蒼暉","n":67},{"k":"化ケ猫","n":18},{"k":"葉月蓮","n":28},{"k":"天宮涼","n":38},{"k":"マル爺","n":41},{"k":"アレス","n":47},{"k":"コナ狼","n":58}]};
+  var SG_CFG = {"cartFn":"addToRegisterCart","soundFn":"playBeep","renderFn":"updateStickyCartBar","saveFn":"saveProduct","cooldownMs":3000,"appVersion":"v3.10","buildStamp":"2026/12/22 10:14","enableAdditiveDeposit":true,"enableOosSound":true,"enableVersionBadge":true,"enableGuestMode":true,"enableCashCounter":true,"enableUndoSale":true,"enableInventoryTools":true,"enableEventBoard":true,"charaLookup":[{"k":"ヌメゲコライフゲコワンコ","n":48},{"k":"ヌメゲコライフヌメネコ","n":48},{"k":"シャーデンフォルモント","n":60},{"k":"アルクHグレイシャー","n":27},{"k":"ダルクHグレイシャー","n":27},{"k":"MARTHGCHAN","n":41},{"k":"マルスサムスクイード","n":41},{"k":"鍛治之熊ゴロッペ","n":9},{"k":"オオナミガロウ","n":8},{"k":"オオナミガロー","n":8},{"k":"ウタカタカオル","n":19},{"k":"ツクイランテン","n":32},{"k":"宮鐘セフィリオ","n":39},{"k":"サムスクイード","n":41},{"k":"ヌメゲコライフ","n":48},{"k":"狐焜宮ミッチー","n":63},{"k":"虎来楽ガルフ","n":2},{"k":"若葉ヒョウガ","n":7},{"k":"忠犬ワチャ公","n":22},{"k":"タカシマソラ","n":31},{"k":"ツクイランテ","n":32},{"k":"MARTHG","n":41},{"k":"兎奈フミヅキ","n":45},{"k":"十六夜レゴシ","n":54},{"k":"風悠流リース","n":55},{"k":"弓影フレディ","n":57},{"k":"虎鮫シャトラ","n":66},{"k":"獅子狼ナギサ","n":68},{"k":"蒼逆サフユ","n":1},{"k":"虎闇ガルフ","n":2},{"k":"翠浜リプル","n":3},{"k":"栞屋センタ","n":4},{"k":"日葵トキト","n":5},{"k":"音月タマキ","n":10},{"k":"猪頭屯福禄","n":11},{"k":"猪頭壱福禄","n":11},{"k":"影宮サイカ","n":16},{"k":"枝水アルム","n":17},{"k":"一ノ瀬カイ","n":23},{"k":"一之瀬カイ","n":23},{"k":"白波ライト","n":25},{"k":"川鰐グラム","n":29},{"k":"加賀見メイ","n":30},{"k":"加賀美メイ","n":30},{"k":"津久井爛天","n":32},{"k":"氷輝ヒロム","n":33},{"k":"赤尾ヒロキ","n":34},{"k":"究魔之ルウ","n":35},{"k":"天領イクト","n":36},{"k":"天宮リョウ","n":38},{"k":"セフィリオ","n":39},{"k":"雷音ガルル","n":40},{"k":"MARTH","n":41},{"k":"ヤキイモン","n":42},{"k":"狗狼カケル","n":46},{"k":"ゲコワンコ","n":48},{"k":"花狼ガブル","n":56},{"k":"吾真神ヨシ","n":59},{"k":"シャーデン","n":60},{"k":"赤井セイジ","n":61},{"k":"熊田ロック","n":62},{"k":"蒼月ロウヤ","n":64},{"k":"来幸純胤","n":6},{"k":"来幸純嵐","n":6},{"k":"ヒョウガ","n":7},{"k":"大浪牙狼","n":8},{"k":"大波牙狼","n":8},{"k":"オオナミ","n":8},{"k":"ゴロッペ","n":9},{"k":"猪頭福禄","n":11},{"k":"紅林夜一","n":12},{"k":"犬飼犬也","n":13},{"k":"星音ユウ","n":14},{"k":"シロベア","n":15},{"k":"バケネコ","n":18},{"k":"犬巻ソラ","n":20},{"k":"黒井獅音","n":21},{"k":"ワチャ公","n":22},{"k":"月元拓狼","n":24},{"k":"白黒悠遊","n":26},{"k":"高島ソラ","n":31},{"k":"ランテン","n":32},{"k":"銀琥ウル","n":37},{"k":"マルジイ","n":41},{"k":"マルジー","n":41},{"k":"水面音春","n":43},{"k":"黒鋼ハク","n":44},{"k":"フミヅキ","n":45},{"k":"ヌメネコ","n":48},{"k":"ヌメゲコ","n":48},{"k":"天魅狼牙","n":50},{"k":"夜空侑輝","n":51},{"k":"小憩ノア","n":52},{"k":"月詠ハロ","n":53},{"k":"フレディ","n":57},{"k":"コナロウ","n":58},{"k":"ミッチー","n":63},{"k":"咲山ナギ","n":65},{"k":"シャトラ","n":66},{"k":"熊上蒼暉","n":67},{"k":"化ケ猫","n":18},{"k":"葉月蓮","n":28},{"k":"天宮涼","n":38},{"k":"マル爺","n":41},{"k":"アレス","n":47},{"k":"コナ狼","n":58}]};
   window.__SG_APP_VERSION__ = SG_CFG.appVersion || "v3.9";
   window.__SG_BUILD_STAMP__ = SG_CFG.buildStamp || "";
   var __SG_CASH_DENOMS = [10000, 5000, 1000, 500, 100, 50, 10, 5, 1];
@@ -2235,6 +2235,15 @@ var sizeMm = 10;
     for (var i = 0; i < ids.length; i++) { if (defaultSet[ids[i]]) return true; }
     return false;
   }
+  function __sgIsDefaultCatalogProduct(p, guestState, seedIdSet) {
+    if (!p) return false;
+    var defaultSet = __sgBuildDefaultIdSet(guestState, seedIdSet);
+    var ids = __sgCollectIds(p);
+    for (var i = 0; i < ids.length; i++) { if (defaultSet[ids[i]]) return true; }
+    var nm = __sgNormMini(p.name || "");
+    if (nm && (nm.indexOf("シロベア") !== -1 || nm.indexOf("白ベア") !== -1)) return true;
+    return false;
+  }
   async function __sgCaptureAllExistingIds() {
     var src = await __sgLoadProductSources();
     var set = Object.create(null), out = [];
@@ -2252,7 +2261,7 @@ var sizeMm = 10;
       __sgMiniToast("サフガル工房メンバーON：新規追加商品のみ表示します", "indigo");
     } else {
       st.active = false; __sgSaveGuestState(st);
-      __sgMiniToast("通常表示に戻しました（全商品を表示）", "info");
+      __sgMiniToast("通常表示に戻しました（さふがる工房の商品を表示）", "info");
     }
     await window.__sgApplyGuestFilter();
     __sgSyncGuestButtonsAndBanner();
@@ -2273,32 +2282,30 @@ var sizeMm = 10;
     __sgGuestApplying = true;
     try {
       var st = __sgLoadGuestState();
-      var roots = document.querySelectorAll("#register-view, #view-register, #tab-register, #pos-view, #inventory-view, #view-inventory, #tab-inventory, #product-grid, #register-grid, #inventory-list, #pos-grid, .register-grid, .product-grid, .inventory-list, main");
-      var cardSelector = "[data-product-id], [data-id], [data-code], [data-sku], [data-item-id], .product-card, .item-card, .reg-item, .pos-item, .inventory-item, .inventory-row, .product-row, tr";
-      if (!st.active) {
-        __sgWithDomGuard(function () {
-          var prev = document.querySelectorAll("[data-sg-guest-hidden='1']");
-          for (var i = 0; i < prev.length; i++) prev[i].removeAttribute("data-sg-guest-hidden");
-        });
-        __sgSyncGuestButtonsAndBanner();
-        return;
-      }
+      var roots = document.querySelectorAll("#register-view, #view-register, #tab-register, #pos-view, #inventory-view, #view-inventory, #tab-inventory, #products-view, #view-products, #tab-products, #admin-view, #view-admin, #catalog-view, #product-grid, #register-grid, #inventory-list, #products-list, #admin-list, #pos-grid, .register-grid, .product-grid, .inventory-list, .products-list, main");
+      var cardSelector = "[data-product-id], [data-id], [data-code], [data-sku], [data-item-id], .product-card, .item-card, .reg-item, .pos-item, .inventory-item, .inventory-row, .product-row, .admin-item, .admin-row, tr, li";
       var seedSet = __sgBuildSeedIdSet();
       var defaultSet = __sgBuildDefaultIdSet(st, seedSet);
       var src = await __sgLoadProductSources();
       var hiddenIds = Object.create(null), visibleIds = Object.create(null), hiddenNames = Object.create(null), visibleNames = Object.create(null);
       src.master.forEach(function (entry) {
         var p = entry.p; if (!p) return;
-        var nm = String(p.name || "").trim(), ids = __sgCollectIds(p), isHidden = false;
-        for (var i = 0; i < ids.length; i++) { if (defaultSet[ids[i]]) { isHidden = true; break; } }
+        var nm = String(p.name || "").trim(), ids = __sgCollectIds(p);
+        var isDefault = __sgIsDefaultCatalogProduct(p, st, seedSet);
+        var isHidden = st.active ? isDefault : !isDefault;
         if (isHidden) { ids.forEach(function (id) { hiddenIds[id] = true; }); if (nm) hiddenNames[nm] = true; }
         else { ids.forEach(function (id) { visibleIds[id] = true; }); if (nm) visibleNames[nm] = true; }
       });
       src.seedList.forEach(function (p) {
         if (!p) return;
         var nm = String(p.name || "").trim();
-        __sgCollectIds(p).forEach(function (id) { if (!visibleIds[id]) hiddenIds[id] = true; });
-        if (nm && !visibleNames[nm]) hiddenNames[nm] = true;
+        if (st.active) {
+          __sgCollectIds(p).forEach(function (id) { if (!visibleIds[id]) hiddenIds[id] = true; });
+          if (nm && !visibleNames[nm]) hiddenNames[nm] = true;
+        } else {
+          __sgCollectIds(p).forEach(function (id) { visibleIds[id] = true; });
+          if (nm) visibleNames[nm] = true;
+        }
       });
       var hiddenNameList = Object.keys(hiddenNames).filter(function (nm) { return nm.length >= 2 && !visibleNames[nm]; }).sort(function (a, b) { return b.length - a.length; });
       function isProtectedEl(el) {
@@ -2309,7 +2316,7 @@ var sizeMm = 10;
         return false;
       }
       function hasMultipleCardsInside(el) {
-        return el.querySelectorAll("[data-product-id], [data-id], [data-code], .product-card, .item-card").length >= 2;
+        return el.querySelectorAll("[data-product-id], [data-id], [data-code], .product-card, .item-card, .inventory-row, .product-row").length >= 2;
       }
       function getElIds(el) {
         var out = [];
@@ -2334,27 +2341,30 @@ var sizeMm = 10;
                 if (visibleIds[elIds[ei]]) { anyVisible = true; break; }
                 if (hiddenIds[elIds[ei]]) anyHidden = true;
               }
-              matchedHidden = !anyVisible && anyHidden;
+              if (st.active) matchedHidden = !anyVisible && (anyHidden || Boolean(defaultSet[elIds[0]]));
+              else matchedHidden = !anyVisible && anyHidden;
             } else {
               var txt = (el.textContent || "").trim();
-              if (txt && txt.length <= 240) {
+              if (txt && txt.length <= 280) {
+                var normTxt = __sgNormMini(txt);
                 var isVisNamed = false, vKeys = Object.keys(visibleNames);
                 for (var vi = 0; vi < vKeys.length; vi++) { if (vKeys[vi] && txt.indexOf(vKeys[vi]) !== -1) { isVisNamed = true; break; } }
                 if (!isVisNamed) {
                   for (var hi = 0; hi < hiddenNameList.length; hi++) { if (txt.indexOf(hiddenNameList[hi]) !== -1) { matchedHidden = true; break; } }
                 }
+                if (!matchedHidden && st.active && (normTxt.indexOf("シロベア") !== -1 || normTxt.indexOf("白ベア") !== -1)) {
+                  matchedHidden = true;
+                }
               }
             }
-            // ★ デフォルト商品のカード要素（ボタン内のdata-id等から親カードも対象にする）を確実に非表示にする
+            var cardToHide = el.closest(".product-card, .item-card, .reg-item, .pos-item, .inventory-item, .inventory-row, .product-row, .admin-item, .admin-row, tr, li") || el;
+            var targetEl = (!isProtectedEl(cardToHide) && !hasMultipleCardsInside(cardToHide)) ? cardToHide : el;
             if (matchedHidden) {
-              var cardToHide = el.closest(".product-card, .item-card, .reg-item, .pos-item, .inventory-item, .inventory-row, .product-row, tr, li") || el;
-              if (!isProtectedEl(cardToHide) && !hasMultipleCardsInside(cardToHide)) {
-                __sgSetAttrIfDiff(cardToHide, "data-sg-guest-hidden", "1");
-              } else {
-                __sgSetAttrIfDiff(el, "data-sg-guest-hidden", "1");
-              }
+              __sgSetAttrIfDiff(targetEl, "data-sg-guest-hidden", "1");
+            } else if (st.active === false) {
+              __sgSetAttrIfDiff(targetEl, "data-sg-guest-hidden", null);
             } else {
-              __sgSetAttrIfDiff(el, "data-sg-guest-hidden", null);
+              __sgSetAttrIfDiff(targetEl, "data-sg-guest-hidden", null);
             }
           }
         }
@@ -2381,12 +2391,12 @@ var sizeMm = 10;
       var modalBtn = document.getElementById("sg-util-guest-toggle");
       var modalMeta = document.getElementById("sg-util-guest-meta");
       if (modalBtn) {
-        __sgSetTextIfDiff(modalBtn, st.active ? "ON（タップで全商品を表示に戻す）" : "OFF（タップで新規追加商品のみ表示）");
+        __sgSetTextIfDiff(modalBtn, st.active ? "ON（タップでさふがる工房表示に戻す）" : "OFF（タップで新規追加商品のみ表示）");
         modalBtn.style.background = st.active ? "#4f46e5" : "#e2e8f0";
         modalBtn.style.color = st.active ? "#ffffff" : "#0f172a";
       }
       if (modalMeta) {
-        __sgSetTextIfDiff(modalMeta, st.active ? ("デフォルト商品（基準 " + st.snapshotIds.length + " ID）を非表示にし、ON後に新規追加した商品のみ表示中") : "通常モード（すべての商品を表示しています）");
+        __sgSetTextIfDiff(modalMeta, st.active ? ("デフォルト商品（基準 " + st.snapshotIds.length + " ID）を非表示にし、新規追加商品のみ表示中") : "OFFモード（さふがる工房のデフォルト商品を表示中）");
       }
       // ★ 下部に重なって出ていた「解除」バナーは不要なため、残っていれば削除する
       var banner = document.getElementById("sg-guest-banner");
@@ -3820,7 +3830,7 @@ var sizeMm = 10;
         __sgDecorateDepositButtons();
         __sgInjectGuestButtonNextToSoldOut();
         if (SG_CFG.enableInventoryTools !== false) window.__sgInjectInventoryControls();
-        if (__sgLoadGuestState().active) window.__sgApplyGuestFilter();
+        if (SG_CFG.enableGuestMode !== false) window.__sgApplyGuestFilter();
         if (SG_CFG.enableEventBoard !== false) window.__sgRefreshEventPill();
       }, 260);
     }
